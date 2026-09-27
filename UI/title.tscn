@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dypvcjc57tj61"]
+
+[ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://Assets/Audio/theme.wav" id="1_2itqh"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://UI/main_theme.tres" id="1_pa5mj"]
+[ext_resource type="Script" uid="uid://bwckbr3ya6aii" path="res://UI/background.gd" id="2_jgd3k"]
+
+[sub_resource type="Gradient" id="Gradient_pa5mj"]
+offsets = PackedFloat32Array(0, 0.40963855, 0.76506025, 1)
+colors = PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_pa5mj")
+width = 480
+height = 270
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Title" type="CanvasLayer" unique_id=1075666662]
+
+[node name="Control" type="Control" parent="." unique_id=1539987138]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pa5mj")
+
+[node name="Background" type="Sprite2D" parent="Control" unique_id=2047521988]
+position = Vector2(240, 135)
+texture = SubResource("GradientTexture2D_xrivr")
+script = ExtResource("2_jgd3k")
+vibration_rate = 0.5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -29.0
+offset_right = 74.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=114933604]
+visible = false
+layout_mode = 2
+text = "WIP Title: Lavender"
+
+[node name="Button" type="Button" parent="Control/VBoxContainer" unique_id=1515670197]
+unique_name_in_owner = true
+layout_mode = 2
+text = "START GAME"
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer" unique_id=842544509]
+unique_name_in_owner = true
+layout_mode = 2
+text = "LOAD GAME"
+
+[node name="Button3" type="Button" parent="Control/VBoxContainer" unique_id=1187533291]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="Button4" type="Button" parent="Control/VBoxContainer" unique_id=548968097]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+
+[node name="temp_AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1132039452]
+stream = ExtResource("1_2itqh")
+autoplay = true
