@@ -11,7 +11,7 @@ func _ready() -> void:
 	animation_player.play("intro")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not animation_player.is_animation_active():
+	if animation_player.current_animation == "":
 		return
 		
 	if event.is_action_pressed("jump"):
@@ -22,6 +22,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_animation_finished(name : String) -> void:
 	if name == "intro":
 		end_anim()
+		
 
 func end_anim() -> void:
 	spawn_player()
