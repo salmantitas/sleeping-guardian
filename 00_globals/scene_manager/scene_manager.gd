@@ -1,21 +1,38 @@
 extends CanvasLayer
 
+signal load_scene_started
+signal new_scene_ready( target_name : String, offset : Vector2 )
+signal load_scene_finished
+signal scene_entered (uid : String)
+
 var current_scene_uid : String = ""
 
 const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	await get_tree().process_frame
+	load_scene_finished.emit()
+	var current_scene : String = get_tree().current_scene.scene_file_path
+	current_scene_uid = ResourceUID.path_to_uid(current_scene)
+	scene_entered.emit(current_scene_uid)
 
 func transition_scene( new_scene : String, target_area : String, player_offset : Vector2, dir : String) -> void:
-	# todo:
+	
+	get_tree().paused = true
+	
+	load_scene_started.emit()
+	await get_tree().process_frame
 	
 	get_tree().change_scene_to_file(new_scene)
+	current_scene_uid = ResourceUID.path_to_uid(new_scene)
+	scene_entered.emit(current_scene_uid)
 	
-	# todo:
+	await get_tree().scene_changed
+	
+	new_scene_ready.emit(target_area, player_offset)
+	
+	get_tree().paused = false
+	load_scene_finished.emit()
+	
+	# todo: Transition Effects

@@ -1,9 +1,12 @@
+class_name CutsceneManager
 extends Node
 
 const PLAYER = preload("uid://cji1fe3s1tpcw")
 @onready var player_marker: Node2D = $"../PlayerMarker"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var camera_2d: Camera2D = $Camera2D
+
+@export var spawns_player : bool = false 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,7 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_animation_finished(name : String) -> void:
 	if name == "intro":
 		end_anim()
-		
+
 
 func end_anim() -> void:
 	spawn_player()
@@ -37,6 +40,7 @@ func spawn_player() -> void:
 	get_tree().root.add_child(player)
 	player.global_position = player_marker.global_position
 	CameraController.set_camera(camera_2d)
+	GameData.player = player
 	camera_2d.reparent(player)
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera_2d, "zoom", Vector2(2, 2), 1 )

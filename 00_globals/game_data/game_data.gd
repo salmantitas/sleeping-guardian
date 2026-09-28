@@ -3,6 +3,8 @@ extends Node
 var current_chapter : int = 0
 var chapters_dictionary : Dictionary
 
+var player : Player
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	chapters_dictionary = {

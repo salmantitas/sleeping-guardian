@@ -1,15 +1,43 @@
 class_name PlayerMarker
 extends Node2D
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
 	visible = false
+	
+	for c in get_parent().get_children():
+		if c is CutsceneManager:
+			if c.spawns_player:
+				return
+	
+	await get_tree().process_frame
+	
+	spawn_player()
+	assign_camera()
 
+func spawn_player() -> void:
+	
+	# Check if there is no player
+	if GameData.player == null:
+		var player : Player = load("uid://cji1fe3s1tpcw").instantiate()
+		GameData.player = player
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+		get_tree().root.add_child(GameData.player)
+	# Position player in the level
+	GameData.player.global_position = self.global_position
+
+func assign_camera() -> void:
+	if CameraController.camera == null:
+		var new_cam = Camera2D.new()
+		add_child(new_cam)
+		CameraController.camera = new_cam
+		
+	CameraController.camera.reparent(GameData.player)
+	CameraController.camera.global_position = GameData.player.global_position
+	
+	print(CameraController.camera.global_position)
+	
+	queue_free()
