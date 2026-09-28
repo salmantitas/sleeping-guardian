@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bekq8tl68omis"]
+
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="1_cmrfo"]
+
+[node name="MusicAutoTrigger" type="Node" unique_id=1400818422]
+script = ExtResource("1_cmrfo")

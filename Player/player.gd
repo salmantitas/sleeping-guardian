@@ -1,8 +1,10 @@
+class_name Player
 extends CharacterBody2D
 
 @export var speed = 300
-@export var jump_velocity = -400
+@export var jump_velocity = -300
 
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -11,6 +13,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		
 		velocity.y = jump_velocity
 
 	# Get the input direction and handle the movement/deceleration.

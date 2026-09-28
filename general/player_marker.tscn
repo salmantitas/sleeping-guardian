@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://f2yme88a51d3"]
+
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="1_0opva"]
+[ext_resource type="Script" uid="uid://dfo4bmgeaa8al" path="res://general/player_marker.gd" id="1_onog6"]
+
+[node name="PlayerMarker" type="Node2D" unique_id=532627325]
+script = ExtResource("1_onog6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=283991857]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(0, -12)
+texture = ExtResource("1_0opva")

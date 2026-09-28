@@ -14,6 +14,18 @@ config/name="Lavender"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dwfqhihnwancw"
+
+[autoload]
+
+SceneManager="*uid://sa6k5l0bchyc"
+Audio="*uid://ccsi8ilj7c2mu"
+GameData="*uid://ddg52xjmayqfb"
+CameraController="*uid://kmyaxodg0sf7"
+SignalBus="*uid://bvrghxnhtapv4"
+
 [display]
 
 window/size/viewport_width=480
@@ -27,6 +39,8 @@ window/stretch/aspect="expand"
 [layer_names]
 
 2d_physics/layer_1="Walls"
+2d_physics/layer_2="One Way Platforms"
+2d_physics/layer_16="Player"
 
 [physics]
 

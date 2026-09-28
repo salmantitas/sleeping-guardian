@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ccsi8ilj7c2mu"]
+
+[ext_resource type="Script" uid="uid://btwpn1ya4leus" path="res://00_globals/audio/audio.gd" id="1_w2lg2"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_xrivr"]
+
+[node name="Audio" type="Node" unique_id=1310531219]
+script = ExtResource("1_w2lg2")
+
+[node name="Music1" type="AudioStreamPlayer" parent="." unique_id=85102888]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="Music2" type="AudioStreamPlayer" parent="." unique_id=1581196276]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="UI" type="AudioStreamPlayer" parent="." unique_id=1694879053]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamPolyphonic_xrivr")
+max_polyphony = 16
+bus = &"UI"

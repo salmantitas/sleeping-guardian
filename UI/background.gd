@@ -25,4 +25,3 @@ func vibration() -> void:
 	#print( fill_factor )
 	print( fill_vector )
 	gradient_texture.fill_to = fill_to_default + fill_vector
-	
