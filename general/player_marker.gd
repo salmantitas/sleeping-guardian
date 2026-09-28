@@ -8,11 +8,12 @@ func _ready() -> void:
 	
 	visible = false
 	
-	for c in get_parent().get_children():
-		if c is CutsceneManager:
-			if c.spawns_player:
-				return
+	var c : CutsceneManager = get_parent().get_node("CutsceneManager")
 	
+	if c != null:
+		if c.spawns_player:
+			return
+
 	await get_tree().process_frame
 	
 	spawn_player()
