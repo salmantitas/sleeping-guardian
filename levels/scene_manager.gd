@@ -17,6 +17,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("jump"):
 		end_anim()
 		animation_player.stop()
+		animation_player.current_animation = ""
 
 func _on_animation_finished(name : String) -> void:
 	if name == "intro":
