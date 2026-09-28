@@ -11,8 +11,12 @@ func _ready() -> void:
 	animation_player.play("intro")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if not animation_player.is_animation_active():
+		return
+		
+	if event.is_action_pressed("jump"):
 		end_anim()
+		animation_player.stop()
 
 func _on_animation_finished(name : String) -> void:
 	if name == "intro":
