@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody2D
 
 @export var speed = 300
-@export var jump_velocity = -300
+@export var jump_velocity = -250
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
