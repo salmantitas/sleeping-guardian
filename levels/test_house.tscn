@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="4_hjds4"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="4_t5gae"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="5_vbm33"]
-[ext_resource type="Script" uid="uid://cdm33eni18sg4" path="res://levels/scene_manager.gd" id="7_82y8k"]
+[ext_resource type="Script" uid="uid://cdm33eni18sg4" path="res://general/cutscene_manager.gd" id="7_82y8k"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="8_82y8k"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="8_ir6x8"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="8_qqplp"]
@@ -296,7 +296,7 @@ metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 [node name="Lighting" type="Node2D" parent="." unique_id=1707654219]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="Lighting" unique_id=1931377598]
-energy = 0.2
+energy = 0.3
 blend_mode = 1
 
 [node name="PointLight2D" type="PointLight2D" parent="Lighting" unique_id=21269964]
@@ -304,27 +304,28 @@ position = Vector2(176, 193)
 energy = 0.4
 texture = SubResource("GradientTexture2D_vbm33")
 
-[node name="SceneManager" type="Node2D" parent="." unique_id=1935171307]
+[node name="CutsceneManager" type="Node2D" parent="." unique_id=1935171307]
 script = ExtResource("7_82y8k")
+spawns_player = true
 
-[node name="Camera2D" type="Camera2D" parent="SceneManager" unique_id=1648450168]
+[node name="Camera2D" type="Camera2D" parent="CutsceneManager" unique_id=1648450168]
 position = Vector2(162, 205)
 zoom = Vector2(4, 4)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SceneManager" unique_id=1853392308]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CutsceneManager" unique_id=1853392308]
 libraries/ = SubResource("AnimationLibrary_qqplp")
 
-[node name="LavenderSprite" type="Sprite2D" parent="SceneManager" unique_id=676795243]
+[node name="LavenderSprite" type="Sprite2D" parent="CutsceneManager" unique_id=676795243]
 z_index = -1
 position = Vector2(176, 215)
 texture = ExtResource("8_qqplp")
 
-[node name="RoseSprite" type="Sprite2D" parent="SceneManager" unique_id=1460341794]
+[node name="RoseSprite" type="Sprite2D" parent="CutsceneManager" unique_id=1460341794]
 position = Vector2(162, 206)
 rotation = -1.5707964
 texture = ExtResource("8_qqplp")
 
-[node name="Label" type="Label" parent="SceneManager" unique_id=720439499]
+[node name="Label" type="Label" parent="CutsceneManager" unique_id=720439499]
 visible = false
 z_index = 1
 offset_left = 141.0
