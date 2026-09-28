@@ -10,8 +10,12 @@ func _ready() -> void:
 func set_camera(camera_2d : Camera2D) -> void:
 	camera = camera_2d
 
-func set_zoom(value : float, time: float = 1) -> void:
+func assign_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
+
+func set_zoom(value : float, time: float = 1) -> void:
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(camera, "zoom", Vector2(value, value), time)
 
 func _on_camera_limit_update(camera : Camera2D) -> void:
 	return 
@@ -20,7 +24,6 @@ func _on_camera_limit_update(camera : Camera2D) -> void:
 	
 	var new_scale : float = camera_size.x / camera_limit.x 
 	
-	var tween : Tween = get_tree().create_tween()
-	tween.tween_property(camera, "zoom", Vector2(new_scale, new_scale), 1)
+	set_zoom(new_scale)
 	
 	print(camera_size, camera_limit, new_scale)
