@@ -4,7 +4,8 @@ class_name DialogueSystemNode
 extends CanvasLayer
 
 signal finished
-signal dialogue_started
+signal dialogue_started(anim_name : String)
+signal dialogue_ended(anim_name : String)
 
 var is_active : bool = false
 
@@ -53,6 +54,8 @@ func show_dialogue( items : Array[DialogueItem] ) -> void:
 	start_dialogue()
 	
 func hide_dialogue() -> void:
+	var _d : DialogueItem = dialogue_items[dialogue_item_index - 1]
+	play_end_animation(_d)
 	is_active = false
 	dialogue_ui.hide()
 	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
@@ -63,7 +66,7 @@ func start_dialogue() -> void:
 	show_dialogue_button(true)
 	var _d : DialogueItem = dialogue_items[dialogue_item_index]
 	set_dialogue_data(_d)
-	play_animation(_d)
+	play_start_animation(_d)
 	
 
 func show_dialogue_button(_is_visible : bool) -> void:
@@ -79,8 +82,14 @@ func set_dialogue_data(d : DialogueItem) -> void:
 	portrait_sprite.texture = d.npc_info.portrait
 	name_label.text = d.npc_info.npc_name
 
-func play_animation(d : DialogueItem) -> void:
-	if d.anim_name == "":
+func play_start_animation(d : DialogueItem) -> void:
+	if d.start_anim == "":
 		return
-	else:
-		dialogue_started.emit(d.anim_name)
+	
+	dialogue_started.emit(d.start_anim)
+
+func play_end_animation(d : DialogueItem) -> void:
+	if d.end_anim == "":
+		return
+	
+	dialogue_started.emit(d.end_anim)

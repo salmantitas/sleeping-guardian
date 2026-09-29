@@ -8,12 +8,17 @@ const PLAYER = preload("uid://cji1fe3s1tpcw")
 
 @export var spawns_player : bool = false 
 
-@onready var dialogue_interactions: DialogueInteractions = $DialogueInteractions
-
-var animation_index : int = 0
+var dialogues_list : Dictionary[String, DialogueInteractions]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	dialogues_list = {
+		"intro" : %IntroDialogues,
+		"entry" : %EntryDialogues
+	}
+	DialogueSystem.dialogue_started.connect(_dialogue_started)
+	DialogueSystem.dialogue_started.connect(_dialogue_ended)
+	
 	animation_player.animation_finished.connect(_on_animation_finished)
 	animation_player.play("intro")
 
@@ -22,15 +27,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 		
 	if event.is_action_pressed("skip_animation"):
-		end_anim()
 		animation_player.stop()
 		animation_player.current_animation = ""
+		end_anim()
 
 func _on_animation_finished(name : String) -> void:
-	#if name == "intro":
-		#return
-		#animation_player.play("aaah")
-	if name == "aaah":
+	var dialogues : DialogueInteractions = dialogues_list.get(name)
+	if dialogues != null:
+		start_dialogue(dialogues)
+	
+	if name == "jump_in":
 		end_anim()
 
 
@@ -54,9 +60,11 @@ func spawn_player() -> void:
 	player_marker.queue_free()
 	#print("Player created")
 
-func start_dialogue() -> void:
-	DialogueSystem.dialogue_started.connect(_dialogue_started)
-	dialogue_interactions._player_interacted("")
+func start_dialogue(dialogues : DialogueInteractions) -> void:
+	dialogues._player_interacted("")
 
 func _dialogue_started(anim_name : String) -> void:
+	animation_player.play(anim_name)
+
+func _dialogue_ended(anim_name : String) -> void:
 	animation_player.play(anim_name)

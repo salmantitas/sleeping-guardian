@@ -7,6 +7,9 @@ var state : String = "idle"
 var direction : Vector2 = Vector2.LEFT
 var direction_name : String = "left"
 
+@export var run_velocity : float = 100
+@export var gravity_affected : bool = true
+
 @export var npc_resource : NPCResource : set = _set_npc_resource
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -24,6 +27,10 @@ func setup_npc() -> void:
 			sprite_2d.texture = npc_resource.sprite
 
 func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor() and gravity_affected:
+		velocity += get_gravity() * delta
+		
 	move_and_slide()
 
 func update_animation() -> void:
@@ -57,7 +64,13 @@ func _on_interaction_finished() -> void:
 	#behavior = true
 	#behavior
 
-
-
 func _set_npc_resource(_npc : NPCResource) -> void:
 	npc_resource = _npc
+
+func run(_direction : Vector2 = direction, time : float = 1) -> void:
+	velocity.x = run_velocity
+	if direction != _direction:
+		direction = _direction
+		
+	await get_tree().create_timer(time).timeout
+	velocity.x = 0
