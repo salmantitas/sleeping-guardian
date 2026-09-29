@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbdwuy0mijxat"]
 
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_2xp5l"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_nhy3c"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_3i1kj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
@@ -49,10 +49,10 @@ _data = {
 collision_layer = 16384
 collision_mask = 3
 script = ExtResource("1_2xp5l")
+npc_resource = ExtResource("2_3i1kj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=436945305]
 position = Vector2(0, -12)
-texture = ExtResource("2_nhy3c")
 hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241804519]

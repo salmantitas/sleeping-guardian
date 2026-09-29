@@ -3,6 +3,7 @@ class_name DialogueItem
 extends Node
 
 @export var npc_info : NPCResource
+@export var anim_name : String = ""
 
 func _ready() -> void:
 	if Engine.is_editor_hint():

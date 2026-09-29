@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://c1dbwavv6f1tp"]
+
+[ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_mumc3"]
+[ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="1_yj628"]
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_bbrkk"]
+
+[resource]
+script = ExtResource("1_yj628")
+npc_name = "Mother"
+sprite = ExtResource("3_bbrkk")
+portrait = ExtResource("1_mumc3")
+metadata/_custom_type_script = "uid://nbhtg0xflymn"

@@ -4,6 +4,7 @@ class_name DialogueSystemNode
 extends CanvasLayer
 
 signal finished
+signal dialogue_started
 
 var is_active : bool = false
 
@@ -62,6 +63,7 @@ func start_dialogue() -> void:
 	show_dialogue_button(true)
 	var _d : DialogueItem = dialogue_items[dialogue_item_index]
 	set_dialogue_data(_d)
+	play_animation(_d)
 	
 
 func show_dialogue_button(_is_visible : bool) -> void:
@@ -74,5 +76,11 @@ func show_dialogue_button(_is_visible : bool) -> void:
 func set_dialogue_data(d : DialogueItem) -> void:
 	if d is DialogueText:
 		content.text = d.text 
-	#portrait_sprite.texture = d.npc_info.portrait
-	#name_label.text = d.npc_info.npc_name
+	portrait_sprite.texture = d.npc_info.portrait
+	name_label.text = d.npc_info.npc_name
+
+func play_animation(d : DialogueItem) -> void:
+	if d.anim_name == "":
+		return
+	else:
+		dialogue_started.emit(d.anim_name)

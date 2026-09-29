@@ -3,14 +3,30 @@
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_ylu7e"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_a53dn"]
 
+[sub_resource type="Gradient" id="Gradient_g1dw6"]
+offsets = PackedFloat32Array(0, 0.34131736, 1)
+colors = PackedColorArray(0, 0, 0, 0.78431374, 0, 0, 0, 0.5882353, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ylu7e"]
+gradient = SubResource("Gradient_g1dw6")
+width = 12
+height = 8
+fill = 1
+fill_from = Vector2(0.48051947, 0.5194805)
+fill_to = Vector2(0.4848485, 0.017316017)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
 height = 22.0
 
-[node name="Npc" type="CharacterBody2D" unique_id=149670502]
+[node name="Lavender" type="CharacterBody2D" unique_id=149670502]
 collision_layer = 16384
 collision_mask = 3
 script = ExtResource("1_ylu7e")
+
+[node name="ShadowSprite" type="Sprite2D" parent="." unique_id=1975498953]
+position = Vector2(-1, 0)
+texture = SubResource("GradientTexture2D_ylu7e")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=436945305]
 modulate = Color(0.40784314, 0.40784314, 1, 1)

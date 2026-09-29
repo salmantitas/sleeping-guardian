@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://dhjmfikyfr2lt"]
+
+[ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_bpl38"]
+[ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_7bq7y"]
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_ogwqr"]
+
+[resource]
+script = ExtResource("2_7bq7y")
+npc_name = "Player"
+sprite = ExtResource("3_ogwqr")
+portrait = ExtResource("1_bpl38")
+metadata/_custom_type_script = "uid://nbhtg0xflymn"

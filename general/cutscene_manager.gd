@@ -8,6 +8,10 @@ const PLAYER = preload("uid://cji1fe3s1tpcw")
 
 @export var spawns_player : bool = false 
 
+@onready var dialogue_interactions: DialogueInteractions = $DialogueInteractions
+
+var animation_index : int = 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
@@ -17,13 +21,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if animation_player.current_animation == "":
 		return
 		
-	if event.is_action_pressed("action") or event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("skip_animation"):
 		end_anim()
 		animation_player.stop()
 		animation_player.current_animation = ""
 
 func _on_animation_finished(name : String) -> void:
-	if name == "intro":
+	#if name == "intro":
+		#return
+		#animation_player.play("aaah")
+	if name == "aaah":
 		end_anim()
 
 
@@ -46,3 +53,10 @@ func spawn_player() -> void:
 	tween.tween_property(camera_2d, "zoom", Vector2(2, 2), 1 )
 	player_marker.queue_free()
 	#print("Player created")
+
+func start_dialogue() -> void:
+	DialogueSystem.dialogue_started.connect(_dialogue_started)
+	dialogue_interactions._player_interacted("")
+
+func _dialogue_started(anim_name : String) -> void:
+	animation_player.play(anim_name)

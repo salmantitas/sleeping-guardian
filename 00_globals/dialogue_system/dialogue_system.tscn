@@ -157,9 +157,7 @@ text = "NAME"
 
 [node name="PortraitSprite" type="Sprite2D" parent="DialogueUI" unique_id=1777515097]
 position = Vector2(43, 226.00002)
-scale = Vector2(3, 3)
 texture = ExtResource("4_y6lxr")
-hframes = 2
 
 [node name="Timer" type="Timer" parent="DialogueUI" unique_id=910271169]
 

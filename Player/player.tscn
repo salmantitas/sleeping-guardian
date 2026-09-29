@@ -62,6 +62,7 @@ texture = ExtResource("2_rkbax")
 hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161313516]
+visible = false
 position = Vector2(0, -11)
 shape = SubResource("CapsuleShape2D_xrivr")
 
@@ -80,6 +81,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayerInteraction" type="Area2D" parent="." unique_id=1718559815]
+visible = false
 collision_layer = 8192
 collision_mask = 0
 monitoring = false
