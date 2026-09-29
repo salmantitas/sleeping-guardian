@@ -144,4 +144,6 @@ position = Vector2(217, 260)
 [node name="CameraTrigger" parent="." unique_id=2018023214 instance=ExtResource("7_7hlrp")]
 position = Vector2(342, 226)
 scale = Vector2(1, 4)
+zoom_left = 2.0
+zoom_right = 1.0
 size = 8

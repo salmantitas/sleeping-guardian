@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://bsyttxwflih"]
+
+[ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/dialogue/dialogue_interactions.gd" id="1_xblsv"]
+[ext_resource type="Texture2D" uid="uid://jf5wl48mrgyw" path="res://general/dialogue/dialogue_icons.png" id="2_3nudv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_gtp5s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogIcons:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogIcons:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DialogIcons:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -41)]
+}
+
+[sub_resource type="Animation" id="Animation_fdp0c"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogIcons:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogIcons:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bi87j"]
+resource_name = "hide"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogIcons:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogIcons:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -45), Vector2(0, -41)]
+}
+
+[sub_resource type="Animation" id="Animation_fyhhk"]
+resource_name = "show"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogIcons:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogIcons:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -41), Vector2(0, -45)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gtp5s"]
+_data = {
+&"RESET": SubResource("Animation_gtp5s"),
+&"default": SubResource("Animation_fdp0c"),
+&"hide": SubResource("Animation_bi87j"),
+&"show": SubResource("Animation_fyhhk")
+}
+
+[node name="DialogueInteractions" type="Area2D" unique_id=684919507]
+process_mode = 3
+collision_layer = 0
+collision_mask = 8192
+monitorable = false
+script = ExtResource("1_xblsv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1219860174]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_xrivr")
+debug_color = Color(0.41164508, 1.6970049, 1.6065977, 0.277)
+
+[node name="DialogIcons" type="Sprite2D" parent="." unique_id=132470400]
+position = Vector2(0, -41)
+texture = ExtResource("2_3nudv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1724216561]
+libraries/ = SubResource("AnimationLibrary_gtp5s")
+autoplay = &"default"

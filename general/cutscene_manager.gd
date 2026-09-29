@@ -17,7 +17,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if animation_player.current_animation == "":
 		return
 		
-	if event.is_action_pressed("jump"):
+	if event.is_action_pressed("action") or event.is_action_pressed("ui_accept"):
 		end_anim()
 		animation_player.stop()
 		animation_player.current_animation = ""

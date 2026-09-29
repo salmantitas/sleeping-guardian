@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4m6oeuo5tpgf" path="res://player/player.gd" id="1_l8h54"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_rkbax"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_g1dw6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
@@ -45,6 +46,9 @@ _data = {
 &"idle": SubResource("Animation_rkbax")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 32)
+
 [node name="Player" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
@@ -64,3 +68,22 @@ shape = SubResource("CapsuleShape2D_xrivr")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=118978357]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
 autoplay = &"idle"
+
+[node name="InputLabel" type="Label" parent="." unique_id=102194865]
+offset_left = -39.0
+offset_top = -41.0
+offset_right = 41.0
+offset_bottom = -18.0
+theme = ExtResource("3_g1dw6")
+text = "Press"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerInteraction" type="Area2D" parent="." unique_id=1718559815]
+collision_layer = 8192
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerInteraction" unique_id=795957203]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_xrivr")

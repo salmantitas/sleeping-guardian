@@ -5,6 +5,7 @@
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_xrivr"]
 
 [node name="Audio" type="Node" unique_id=1310531219]
+process_mode = 3
 script = ExtResource("1_w2lg2")
 
 [node name="Music1" type="AudioStreamPlayer" parent="." unique_id=85102888]

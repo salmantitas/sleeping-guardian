@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="8_qqplp"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="10_ir6x8"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="11_v1y1v"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="12_fkflh"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="13_yeaad"]
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
@@ -319,5 +321,22 @@ zoom_left = 2.0
 horizontal = false
 size = 5
 
-[node name="Npc" parent="." unique_id=149670502 instance=ExtResource("11_v1y1v")]
+[node name="Mother" parent="." unique_id=149670502 instance=ExtResource("11_v1y1v")]
 position = Vector2(104, 324)
+
+[node name="DialogueArea" parent="Mother" unique_id=684919507 instance=ExtResource("12_fkflh")]
+
+[node name="DialogueText" type="Node" parent="Mother/DialogueArea" unique_id=641562408]
+script = ExtResource("13_yeaad")
+text = "Good morning!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="Mother/DialogueArea" unique_id=661634131]
+script = ExtResource("13_yeaad")
+text = "Don't forget to take your sword!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="Mother/DialogueArea" unique_id=2030411612]
+script = ExtResource("13_yeaad")
+text = "Be back before breakfast!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"

@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://ux0x1h0oda5q"]
+
+[ext_resource type="Script" uid="uid://1ubbm4yfljjt" path="res://00_globals/dialogue_system/dialogue_system.gd" id="1_niyg4"]
+[ext_resource type="Texture2D" uid="uid://dn78g648x4cxg" path="res://00_globals/dialogue_system/text_bubble.png" id="2_7otod"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_vccw2"]
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="4_y6lxr"]
+
+[sub_resource type="Gradient" id="Gradient_niyg4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_niyg4"]
+gradient = SubResource("Gradient_niyg4")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_niyg4"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_7otod")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6lxr"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Animation" id="Animation_y6lxr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5qr15"]
+resource_name = "default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_76b7a"]
+_data = {
+&"RESET": SubResource("Animation_y6lxr"),
+&"default": SubResource("Animation_5qr15")
+}
+
+[node name="DialogueSystem" type="CanvasLayer" unique_id=903232906]
+process_mode = 3
+layer = 0
+script = ExtResource("1_niyg4")
+
+[node name="DialogueUI" type="Control" parent="." unique_id=531226736]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_vccw2")
+
+[node name="TextureRect" type="TextureRect" parent="DialogueUI" unique_id=73763066]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -144.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_niyg4")
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogueUI" unique_id=48172493]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -399.0
+offset_top = -81.0
+offset_right = -15.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_niyg4")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogueUI/PanelContainer" unique_id=1565047657]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "[wave]WAKE UP![/wave]"
+
+[node name="Label" type="Label" parent="DialogueUI" unique_id=302870033]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.028
+anchor_top = 0.622
+anchor_right = 0.1
+anchor_bottom = 0.722
+offset_right = 40.0
+offset_bottom = 16.0
+text = "NAME"
+
+[node name="PortraitSprite" type="Sprite2D" parent="DialogueUI" unique_id=1777515097]
+position = Vector2(43, 226.00002)
+scale = Vector2(3, 3)
+texture = ExtResource("4_y6lxr")
+hframes = 2
+
+[node name="Timer" type="Timer" parent="DialogueUI" unique_id=910271169]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogueUI" unique_id=170788168]
+
+[node name="DialogueProgressIndicator" type="PanelContainer" parent="DialogueUI" unique_id=1583317657]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 244.0
+offset_right = 475.0
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y6lxr")
+
+[node name="Label" type="Label" parent="DialogueUI/DialogueProgressIndicator" unique_id=563807389]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "NEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DialogueUI/DialogueProgressIndicator" unique_id=153047171]
+libraries/ = SubResource("AnimationLibrary_76b7a")
+autoplay = &"default"
