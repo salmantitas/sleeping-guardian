@@ -3,8 +3,8 @@
 class_name CameraTrigger
 extends Node2D
 
-@export var zoom_left : float = 2
-@export var zoom_right : float = 1
+@export var zoom_left : float = 1
+@export var zoom_right : float = 2
 @export var horizontal : bool = true
 
 var player_inside : bool = false
@@ -33,9 +33,7 @@ func _ready() -> void:
 	
 	if Engine.is_editor_hint():
 		return
-	
-	print (box_left_or_top, " ", box_right_or_bottom)
-	
+		
 	area_2d.body_entered.connect(_player_entered)
 	area_2d.body_exited.connect(_player_exited)
 
@@ -50,24 +48,19 @@ func _process(delta: float) -> void:
 	
 	if horizontal:
 		if player_pos_center.x < box_left_or_top:
-			print("Player left of box")
 			return
 		elif player_pos_center.x > box_right_or_bottom:
-			print("Player right of box")
 			return	
 		ratio = (player_pos_center.x - box_left_or_top) / length
 		
 	else:
 		if player_pos_center.y < box_left_or_top:
-			#print("Player above box")
 			return
 		elif player_pos_center.y > box_right_or_bottom:
-			#print("Player below box")
 			return
 		ratio = (player_pos_center.y - box_left_or_top) / length
 		
 	var final_zoom : float = zoom_left + (zoom_right - zoom_left) * ratio
-	print(final_zoom)
 	CameraController.assign_zoom(final_zoom)
 
 func apply_area_settings() -> void:

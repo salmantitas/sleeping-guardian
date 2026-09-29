@@ -38,7 +38,6 @@ func assign_camera() -> void:
 		
 	CameraController.camera.reparent(GameData.player)
 	CameraController.camera.global_position = GameData.player.global_position
-	
-	print(CameraController.camera.global_position)
+
 	
 	queue_free()

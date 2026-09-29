@@ -1,10 +1,12 @@
 class_name Player
 extends CharacterBody2D
 
-@export var speed = 300
+@export var speed = 100
 @export var jump_velocity = -250
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -23,5 +25,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
-
+	
+	if direction > 0:
+		sprite_2d.flip_h = false
+	elif direction < 0:
+		sprite_2d.flip_h = true
 	move_and_slide()

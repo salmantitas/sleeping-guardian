@@ -7,17 +7,60 @@
 radius = 4.0
 height = 22.0
 
+[sub_resource type="Animation" id="Animation_g1dw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_rkbax"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
+_data = {
+&"RESET": SubResource("Animation_g1dw6"),
+&"idle": SubResource("Animation_rkbax")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
 collision_mask = 3
 script = ExtResource("1_l8h54")
-speed = 150
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
+modulate = Color(1, 0.40784314, 0.41568628, 1)
 position = Vector2(0, -12)
 texture = ExtResource("2_rkbax")
+hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161313516]
 position = Vector2(0, -11)
 shape = SubResource("CapsuleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=118978357]
+libraries/ = SubResource("AnimationLibrary_g1dw6")
+autoplay = &"idle"

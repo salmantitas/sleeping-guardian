@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dnkcbie3bd5s4"]
+
+[ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_ylu7e"]
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_a53dn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
+radius = 4.0
+height = 22.0
+
+[node name="Npc" type="CharacterBody2D" unique_id=149670502]
+collision_layer = 16384
+collision_mask = 3
+script = ExtResource("1_ylu7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=436945305]
+modulate = Color(0.40784314, 0.40784314, 1, 1)
+position = Vector2(0, -12)
+texture = ExtResource("2_a53dn")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241804519]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_xrivr")

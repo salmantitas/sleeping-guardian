@@ -3,7 +3,6 @@
 [ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/audio/theme.wav" id="1_2itqh"]
 [ext_resource type="Script" uid="uid://c1gocq60uwdaq" path="res://ui/title.gd" id="1_8lx1x"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_pa5mj"]
-[ext_resource type="Script" uid="uid://bwckbr3ya6aii" path="res://ui/background.gd" id="2_jgd3k"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
 
 [sub_resource type="Gradient" id="Gradient_pa5mj"]
@@ -32,8 +31,6 @@ theme = ExtResource("1_pa5mj")
 [node name="Background" type="Sprite2D" parent="Control" unique_id=2047521988]
 position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_xrivr")
-script = ExtResource("2_jgd3k")
-vibration_rate = 0.5
 
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
 layout_mode = 1
