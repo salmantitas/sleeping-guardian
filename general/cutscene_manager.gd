@@ -7,6 +7,7 @@ const PLAYER = preload("uid://cji1fe3s1tpcw")
 @onready var camera_2d: Camera2D = $Camera2D
 
 @export var spawns_player : bool = false 
+@onready var lavender: NPC = $"../NPCs/Lavender"
 
 var dialogues_list : Dictionary[String, DialogueInteractions]
 
@@ -29,7 +30,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skip_animation"):
 		animation_player.stop()
 		animation_player.current_animation = ""
-		end_anim()
+		end_anim_skip()
 
 func _on_animation_finished(name : String) -> void:
 	var dialogues : DialogueInteractions = dialogues_list.get(name)
@@ -39,10 +40,28 @@ func _on_animation_finished(name : String) -> void:
 	if name == "jump_in":
 		end_anim()
 
+func end_anim_skip() -> void:
+	#setup_lavender()
+	spawn_player()
+	$".".hide()
 
 func end_anim() -> void:
 	spawn_player()
 	$".".hide()
+
+func setup_lavender() -> void:
+	lavender.z_index = 1
+	lavender.set_collision_mask_value(1, true)
+	lavender.set_collision_mask_value(2, true)
+	lavender.gravity_affected = true
+	lavender.global_position = Vector2(112, 244)
+	await get_tree().process_frame
+	lavender_run()
+	lavender.process_mode = Node.PROCESS_MODE_INHERIT
+
+func lavender_run() -> void:
+	lavender.run(Vector2(168,0))
+	
 
 func spawn_player() -> void:
 	#print(name, " ended")

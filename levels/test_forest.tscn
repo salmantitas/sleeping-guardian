@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b60yqlcedsqh3"]
 
-[ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background.png" id="1_dyjdx"]
-[ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/tile_set.tres" id="2_wlnj5"]
+[ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background/background.png" id="1_dyjdx"]
+[ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="2_wlnj5"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="4_w6esx"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="5_dyjdx"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_p0hob"]

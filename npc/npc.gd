@@ -14,6 +14,9 @@ var direction_name : String = "left"
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
+
+#var target : Vector2
+
 func _ready() -> void:
 	setup_npc()
 	if Engine.is_editor_hint():
@@ -30,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor() and gravity_affected:
 		velocity += get_gravity() * delta
-		
+	
 	move_and_slide()
 
 func update_animation() -> void:
@@ -67,10 +70,7 @@ func _on_interaction_finished() -> void:
 func _set_npc_resource(_npc : NPCResource) -> void:
 	npc_resource = _npc
 
-func run(_direction : Vector2 = direction, time : float = 1) -> void:
-	velocity.x = run_velocity
-	if direction != _direction:
-		direction = _direction
-		
-	await get_tree().create_timer(time).timeout
-	velocity.x = 0
+func run(_target : Vector2) -> void:
+	#target = target
+	velocity.x = 0# run_velocity
+	#direction = global_position.direction_to(target)

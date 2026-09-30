@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cfakdu1pybjwj"]
+
+[ext_resource type="Texture2D" uid="uid://bddssja4e61hg" path="res://levels/background/alcove.png" id="1_6r7lo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtrv1"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mbd1"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wma1"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x5kf"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fy5a4"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqcyp"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ustst"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in4yp"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t48c7"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(256, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erbyp"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(288, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxdmh"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(320, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3g3x"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(352, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7gpw"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(384, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i500q"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(416, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rr7ts"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(448, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2al35"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(480, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipgeu"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(512, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8feh5"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(544, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm806"]
+atlas = ExtResource("1_6r7lo")
+region = Rect2(576, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtrv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mbd1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wma1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0x5kf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fy5a4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqcyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ustst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in4yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t48c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erbyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxdmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3g3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7gpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i500q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rr7ts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2al35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipgeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8feh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm806")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Alcove" type="AnimatedSprite2D" unique_id=1052214143]
+position = Vector2(8, 16)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+autoplay = "default"
+frame_progress = 0.19596554

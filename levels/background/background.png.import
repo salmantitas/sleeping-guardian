@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dve5djpa4mo38"
-path="res://.godot/imported/tileset.png-e8c31d62badf8873ea1ad70282e506b2.ctex"
+uid="uid://cvuae38f2fl7f"
+path="res://.godot/imported/background.png-0fc2d38396bd744664b40c37d350a593.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/tileset.png"
-dest_files=["res://.godot/imported/tileset.png-e8c31d62badf8873ea1ad70282e506b2.ctex"]
+source_file="res://levels/background/background.png"
+dest_files=["res://.godot/imported/background.png-0fc2d38396bd744664b40c37d350a593.ctex"]
 
 [params]
 
