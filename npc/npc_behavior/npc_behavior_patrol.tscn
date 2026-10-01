@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmmsgyf4mk382"]
+
+[ext_resource type="Script" uid="uid://bam1jgjy83qh6" path="res://npc/npc_behavior/npc_behavior_patrol.gd" id="1_afs8f"]
+
+[node name="NpcBehaviorPatrol" type="Node2D" unique_id=672317289]
+script = ExtResource("1_afs8f")

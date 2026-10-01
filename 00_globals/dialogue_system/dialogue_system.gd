@@ -67,7 +67,6 @@ func start_dialogue() -> void:
 	var _d : DialogueItem = dialogue_items[dialogue_item_index]
 	set_dialogue_data(_d)
 	play_start_animation(_d)
-	
 
 func show_dialogue_button(_is_visible : bool) -> void:
 	dialogue_progress_indicator.visible = _is_visible
@@ -92,4 +91,4 @@ func play_end_animation(d : DialogueItem) -> void:
 	if d.end_anim == "":
 		return
 	
-	dialogue_started.emit(d.end_anim)
+	dialogue_ended.emit(d.end_anim)

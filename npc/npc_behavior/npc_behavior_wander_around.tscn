@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://puqq2vywiiab"]
+
+[ext_resource type="Script" uid="uid://bom87eh4phica" path="res://npc/npc_behavior/npc_behavior_wander_around.gd" id="1_pe4ub"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 80.0
+
+[node name="NpcWanderAroundBehavior" type="Node2D" unique_id=1997067265]
+script = ExtResource("1_pe4ub")
+return_time = null
+return_speed = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1708005792]
+shape = SubResource("CircleShape2D_xrivr")
+debug_color = Color(0.6627451, 0.50980395, 0.14117648, 0.22352941)
+
+[node name="ReturnTimer" type="Timer" parent="." unique_id=1871093392]
+wait_time = 5.0

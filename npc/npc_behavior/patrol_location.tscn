@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://qspge6ii65am"]
+
+[ext_resource type="Script" uid="uid://cyiflombtsqwu" path="res://npc/npc_behavior/patrol_location.gd" id="1_ct4ss"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_i5k86"]
+
+[sub_resource type="Gradient" id="Gradient_4bsxb"]
+offsets = PackedFloat32Array(0.4491018, 0.61077845, 0.7724551)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_4bsxb")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PatrolLocation" type="Node2D" unique_id=1415335547]
+show_behind_parent = true
+script = ExtResource("1_ct4ss")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1449936046]
+self_modulate = Color(1, 1, 1, 0.38039216)
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="Line2D" type="Line2D" parent="Sprite2D" unique_id=11305471]
+points = PackedVector2Array(0, 0, 10, 0)
+width = 1.0
+default_color = Color(1, 1, 1, 0.5882353)
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=2055852933]
+offset_left = -19.0
+offset_top = -4.0
+offset_right = 21.0
+offset_bottom = 19.0
+theme = ExtResource("1_i5k86")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+
+[node name="WaitTimeLabel" type="Label" parent="Sprite2D" unique_id=1541985991]
+offset_left = -27.0
+offset_top = 13.0
+offset_right = 37.0
+offset_bottom = 36.0
+theme = ExtResource("1_i5k86")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 8
+text = "wait: 0.0s"
+horizontal_alignment = 1

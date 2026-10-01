@@ -64,13 +64,13 @@ func get_music_player(index : int ) -> AudioStreamPlayer:
 		return music_2
 
 func fade_track_out( player : AudioStreamPlayer) -> void:
-	var tween = create_tween()
+	var tween : Tween = create_tween()
 	music_tweens.append(tween)
 	tween.tween_property(player, "volume_linear", 0.0, 1.5)
 	tween.tween_callback( player.stop )
 
 func fade_track_in( player : AudioStreamPlayer) -> void:
-	var tween = create_tween()
+	var tween : Tween = create_tween()
 	music_tweens.append(tween)
 	tween.tween_property(player, "volume_linear", 1.0, 1)
 

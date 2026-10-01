@@ -18,7 +18,7 @@ func _ready() -> void:
 		"entry" : %EntryDialogues
 	}
 	DialogueSystem.dialogue_started.connect(_dialogue_started)
-	DialogueSystem.dialogue_started.connect(_dialogue_ended)
+	DialogueSystem.dialogue_ended.connect(_dialogue_ended)
 	
 	animation_player.animation_finished.connect(_on_animation_finished)
 	animation_player.play("intro")

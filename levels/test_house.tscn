@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="13_yeaad"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender.tres" id="14_5eo4o"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="15_73ro7"]
+[ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_8ag83"]
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
@@ -456,7 +457,8 @@ modulate = Color(1, 0.40784314, 0.41568628, 1)
 position = Vector2(162, 206)
 rotation = -1.5707964
 texture = ExtResource("8_qqplp")
-hframes = 2
+hframes = 6
+vframes = 2
 
 [node name="IntroDialogues" type="Area2D" parent="CutsceneManager" unique_id=1730303699]
 unique_name_in_owner = true
@@ -501,27 +503,6 @@ size = 5
 
 [node name="NPCs" type="Node2D" parent="." unique_id=35837598]
 
-[node name="Mother" parent="NPCs" unique_id=149670502 instance=ExtResource("11_v1y1v")]
-position = Vector2(106, 323.93378)
-
-[node name="DialogueArea" parent="NPCs/Mother" unique_id=825902650 instance=ExtResource("12_fkflh")]
-
-[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=641562408]
-script = ExtResource("13_yeaad")
-text = "Good morning! Did you sleep well?"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=661634131]
-script = ExtResource("13_yeaad")
-text = "I've had better..."
-npc_info = ExtResource("15_73ro7")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=2030411612]
-script = ExtResource("13_yeaad")
-text = "Be back before breakfast!"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
 [node name="Lavender" parent="NPCs" unique_id=802482995 instance=ExtResource("11_v1y1v")]
 process_mode = 3
 modulate = Color(0.40784314, 0.40784314, 1, 1)
@@ -530,3 +511,30 @@ position = Vector2(112, 245)
 collision_mask = 2
 gravity_affected = false
 npc_resource = ExtResource("14_5eo4o")
+
+[node name="Mother" parent="NPCs" unique_id=149670502 instance=ExtResource("11_v1y1v")]
+position = Vector2(128, 323.93378)
+
+[node name="DialogueArea" parent="NPCs/Mother" unique_id=684919507 instance=ExtResource("12_fkflh")]
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=710494666]
+script = ExtResource("13_yeaad")
+text = "Good morning! Did you sleep well?"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1887090560]
+script = ExtResource("13_yeaad")
+text = "I've had better..."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=671163979]
+script = ExtResource("13_yeaad")
+text = "Be back before breakfast!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="NpcWanderAroundBehavior" parent="NPCs/Mother" unique_id=1997067265 instance=ExtResource("16_8ag83")]
+return_time = 10.0
+return_speed = 60.0
+wander_range = 80
+wander_speed = 40.0

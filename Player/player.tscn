@@ -45,10 +45,29 @@ tracks/0/keys = {
 "values": [0, 1]
 }
 
+[sub_resource type="Animation" id="Animation_rgyib"]
+resource_name = "walk"
+length = 1.8
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
 _data = {
 &"RESET": SubResource("Animation_g1dw6"),
-&"idle": SubResource("Animation_rkbax")
+&"idle": SubResource("Animation_rkbax"),
+&"walk": SubResource("Animation_rgyib")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
@@ -66,7 +85,8 @@ script = ExtResource("1_l8h54")
 modulate = Color(1, 0.40784314, 0.41568628, 1)
 position = Vector2(0, -12)
 texture = ExtResource("2_rkbax")
-hframes = 2
+hframes = 6
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161313516]
 position = Vector2(0, -11)

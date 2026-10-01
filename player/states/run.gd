@@ -5,7 +5,7 @@ func init() -> void:
 	pass
 
 func enter() -> void:
-	#player.animation_player.play("run")
+	player.animation_player.play("walk")
 	pass
 	
 func exit() -> void:

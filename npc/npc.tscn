@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_2xp5l"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_3i1kj"]
+[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_3i1kj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
@@ -39,10 +40,29 @@ tracks/0/keys = {
 "values": [0, 1]
 }
 
+[sub_resource type="Animation" id="Animation_o6cys"]
+resource_name = "walk"
+length = 1.8
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3i1kj"]
 _data = {
 &"RESET": SubResource("Animation_3i1kj"),
-&"idle": SubResource("Animation_nhy3c")
+&"idle": SubResource("Animation_nhy3c"),
+&"walk": SubResource("Animation_o6cys")
 }
 
 [node name="Npc" type="CharacterBody2D" unique_id=149670502]
@@ -53,7 +73,9 @@ npc_resource = ExtResource("2_3i1kj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=436945305]
 position = Vector2(0, -12)
-hframes = 2
+texture = ExtResource("3_3i1kj")
+hframes = 6
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241804519]
 position = Vector2(0, -11)

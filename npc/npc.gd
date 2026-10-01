@@ -3,9 +3,12 @@
 class_name NPC
 extends CharacterBody2D
 
+signal do_behavior_enabled
+
 var state : String = "idle"
 var direction : Vector2 = Vector2.LEFT
 var direction_name : String = "left"
+var do_behavior : bool = true
 
 @export var run_velocity : float = 100
 @export var gravity_affected : bool = true
@@ -22,7 +25,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	gather_interactibles()
-	#behavior
+	do_behavior_enabled.emit()
 
 func setup_npc() -> void:
 	if npc_resource:
@@ -37,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func update_animation() -> void:
-	animation_player.play("idle")
+	animation_player.play( state )
 
 func update_direction(target_position : Vector2) -> void:
 	direction = global_position.direction_to(target_position)
