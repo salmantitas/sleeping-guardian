@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender.tres" id="14_5eo4o"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="15_73ro7"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_8ag83"]
+[ext_resource type="PackedScene" uid="uid://dwaymjoff6707" path="res://general/interactible.tscn" id="17_s55d7"]
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
@@ -399,7 +400,7 @@ tile_set = ExtResource("1_7mqka")
 
 [node name="FurnitureLayer" type="TileMapLayer" parent="." unique_id=1928320520]
 position = Vector2(0, 4)
-tile_map_data = PackedByteArray("AAAEAA4AAAAKAAsAAAAFAA0AAAAHAAoAAAAFAA4AAAAHAAsAAAAGAA0AAAAIAAoAAAAGAA4AAAAIAAsAAAAHAA0AAAAJAAoAAAAHAA4AAAAJAAsAAAAPABIAAAALAAoAAAAPABMAAAALAAsAAAAQABIAAAAMAAoAAAAQABMAAAAMAAsAAAARABMAAAAKAAsAAAAEABMAAAAJAAwAAAAFABMAAAAKAAwAAAADABMAAAAHAAwAAAAGABMAAAAIAAwAAAAIAA0AAAANAAsAAAANABIAAAALAAwAAAANABMAAAALAA0AAAAOABIAAAAMAAwAAAAOABMAAAAMAA0AAAA=")
+tile_map_data = PackedByteArray("AAAEAA4AAAAKAAsAAAAFAA0AAAAHAAoAAAAFAA4AAAAHAAsAAAAGAA4AAAAIAAsAAAAHAA4AAAAJAAsAAAAPABIAAAALAAoAAAAPABMAAAALAAsAAAAQABIAAAAMAAoAAAAQABMAAAAMAAsAAAARABMAAAAKAAsAAAAEABMAAAAJAAwAAAAFABMAAAAKAAwAAAADABMAAAAHAAwAAAAGABMAAAAIAAwAAAAIAA0AAAANAAsAAAANABIAAAALAAwAAAANABMAAAALAA0AAAAOABIAAAAMAAwAAAAOABMAAAAMAA0AAAARABIAAAANAAwAAAA=")
 tile_set = ExtResource("1_7mqka")
 
 [node name="StairsLayer" type="TileMapLayer" parent="." unique_id=2134323159]
@@ -519,18 +520,51 @@ position = Vector2(128, 323.93378)
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=710494666]
 script = ExtResource("13_yeaad")
-text = "Good morning! Did you sleep well?"
+text = "Good morning, sweetie! "
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1887090560]
 script = ExtResource("13_yeaad")
-text = "I've had better..."
+text = "Morning, mum..."
 npc_info = ExtResource("15_73ro7")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=671163979]
 script = ExtResource("13_yeaad")
-text = "Be back before breakfast!"
+text = "Did you sleep well?"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=712611361]
+script = ExtResource("13_yeaad")
+text = "Mostly. I have to go."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1110892824]
+script = ExtResource("13_yeaad")
+text = "Bestie's waiting for me."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=2141077177]
+script = ExtResource("13_yeaad")
+text = "Sure. Be back before breakfast!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1280589803]
+script = ExtResource("13_yeaad")
+text = "And remember to take your sword."
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1263105065]
+script = ExtResource("13_yeaad")
+text = "Actually, take mine."
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=341521001]
+script = ExtResource("13_yeaad")
+text = "You're old enough to handle it."
+quest_index = 1
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="NpcWanderAroundBehavior" parent="NPCs/Mother" unique_id=1997067265 instance=ExtResource("16_8ag83")]
@@ -538,3 +572,15 @@ return_time = 10.0
 return_speed = 60.0
 wander_range = 80
 wander_speed = 40.0
+
+[node name="Interactibles" type="Node2D" parent="." unique_id=1708486756]
+
+[node name="Interactible" parent="Interactibles" unique_id=611818475 instance=ExtResource("17_s55d7")]
+position = Vector2(136, 220)
+width = 1
+height = 1
+
+[node name="Interactible2" parent="Interactibles" unique_id=486281185 instance=ExtResource("17_s55d7")]
+position = Vector2(280, 300)
+width = 1
+height = 1

@@ -312,6 +312,7 @@ texture = ExtResource("1_1wt4b")
 18:13/0 = 0
 19:13/0 = 0
 19:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:12/0 = 0
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_u2poj"]
 scenes/1/scene = ExtResource("2_8pjng")

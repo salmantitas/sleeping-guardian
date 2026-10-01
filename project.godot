@@ -26,6 +26,7 @@ GameData="*uid://ddg52xjmayqfb"
 CameraController="*uid://kmyaxodg0sf7"
 SignalBus="*uid://bvrghxnhtapv4"
 DialogueSystem="*uid://ux0x1h0oda5q"
+QuestManager="*uid://b5r5cjbrj23kk"
 
 [debug]
 
