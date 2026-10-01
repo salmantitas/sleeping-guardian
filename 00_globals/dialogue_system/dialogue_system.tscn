@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://1ubbm4yfljjt" path="res://00_globals/dialogue_system/dialogue_system.gd" id="1_niyg4"]
 [ext_resource type="Texture2D" uid="uid://dn78g648x4cxg" path="res://00_globals/dialogue_system/text_bubble.png" id="2_7otod"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_vccw2"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="4_y6lxr"]
+[ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="4_y6lxr"]
 
 [sub_resource type="Gradient" id="Gradient_niyg4"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -102,7 +102,6 @@ layer = 0
 script = ExtResource("1_niyg4")
 
 [node name="DialogueUI" type="Control" parent="." unique_id=531226736]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -156,7 +155,8 @@ offset_bottom = 16.0
 text = "NAME"
 
 [node name="PortraitSprite" type="Sprite2D" parent="DialogueUI" unique_id=1777515097]
-position = Vector2(43, 226.00002)
+position = Vector2(43, 221)
+scale = Vector2(2, 2)
 texture = ExtResource("4_y6lxr")
 
 [node name="Timer" type="Timer" parent="DialogueUI" unique_id=910271169]

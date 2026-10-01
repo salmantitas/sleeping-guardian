@@ -25,6 +25,7 @@ func _ready() -> void:
 			get_parent().remove_child( self )
 			return
 		return
+	dialogue_ui.hide()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if is_active == false:
