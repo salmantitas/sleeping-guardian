@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://b5r5cjbrj23kk"]
+
+[ext_resource type="Script" uid="uid://b67x0rf8du1fa" path="res://00_globals/quest_manager/quest_manager.gd" id="1_0i03h"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_qwf5q"]
+[ext_resource type="Texture2D" uid="uid://dn78g648x4cxg" path="res://00_globals/dialogue_system/text_bubble.png" id="3_ler5a"]
+
+[sub_resource type="Animation" id="Animation_y6lxr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -101)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/RichTextLabel:theme_override_colors/default_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cb7gc"]
+resource_name = "quest_completed"
+length = 2.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -101), Vector2(0, 0), Vector2(0, 0), Vector2(0, -101)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/RichTextLabel:theme_override_colors/default_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0.1404, 0.54, 0.1404, 1), Color(0.1404, 0.54, 0.1404, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u0qv7"]
+resource_name = "quest_updated"
+length = 2.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -101), Vector2(0, 0), Vector2(0, 0), Vector2(0, -101)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/RichTextLabel:theme_override_colors/default_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1i41f"]
+_data = {
+&"RESET": SubResource("Animation_y6lxr"),
+&"quest_completed": SubResource("Animation_cb7gc"),
+&"quest_updated": SubResource("Animation_u0qv7")
+}
+
+[sub_resource type="Gradient" id="Gradient_niyg4"]
+offsets = PackedFloat32Array(0.53892213, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2ksx"]
+gradient = SubResource("Gradient_niyg4")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3twcg"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_ler5a")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[node name="QuestManager" type="CanvasLayer" unique_id=806621893]
+script = ExtResource("1_0i03h")
+
+[node name="QuestUI" type="Control" parent="." unique_id=628721013]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -101.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_qwf5q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="QuestUI" unique_id=1848218377]
+libraries/ = SubResource("AnimationLibrary_1i41f")
+
+[node name="TextureRect" type="TextureRect" parent="QuestUI" unique_id=1695162240]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 142.0
+grow_horizontal = 2
+texture = SubResource("GradientTexture2D_h2ksx")
+
+[node name="PanelContainer" type="PanelContainer" parent="QuestUI" unique_id=1154090861]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_right = 192.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_3twcg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="QuestUI/PanelContainer" unique_id=559748885]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "Get your mother's sword"
+visible_characters_behavior = 1

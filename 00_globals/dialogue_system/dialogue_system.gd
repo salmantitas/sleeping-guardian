@@ -52,7 +52,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			text_in_progress = false
 			show_next_dialogue_button()
 			return
+		
+		check_for_quests()
+		
 		dialogue_item_index += 1
+		
 		if dialogue_item_index < dialogue_items.size():
 			start_dialogue()
 		else:
@@ -117,6 +121,10 @@ func play_end_animation(d : DialogueItem) -> void:
 		return
 	
 	dialogue_ended.emit(d.end_anim)
+
+func check_for_quests() -> void:
+	if dialogue_items[dialogue_item_index].quest_index > 0:
+		QuestManager.update_quest()
 
 func start_timer() -> void:
 	timer.wait_time = text_speed

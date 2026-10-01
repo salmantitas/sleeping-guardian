@@ -1,0 +1,34 @@
+extends CanvasLayer
+
+var main_quests : Array[String]
+var main_quest_index : int
+var completed_quests : Dictionary[int, bool]
+
+@onready var quest_ui: Control = $QuestUI
+@onready var animation_player: AnimationPlayer = $QuestUI/AnimationPlayer
+@onready var rich_text_label: RichTextLabel = $QuestUI/PanelContainer/RichTextLabel
+
+func _ready() -> void:
+	quest_ui.hide()
+	main_quests = [
+		"",
+		"Take your mother's sword"
+	]
+	
+	main_quest_index = 0
+
+func update_quest() -> void:
+	main_quest_index += 1
+	quest_ui.show()
+	rich_text_label.text = main_quests[main_quest_index]
+	animation_player.play("quest_updated")
+	
+
+func complete_quest() -> void:
+	quest_ui.show()
+	rich_text_label.text = main_quests[main_quest_index]
+	animation_player.play("quest_completed")
+	animation_player.animation_finished.connect(_on_quest_completed_animation)
+	
+func _on_quest_completed_animation(name : String) -> void:
+	update_quest()
