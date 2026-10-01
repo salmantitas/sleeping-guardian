@@ -58,17 +58,16 @@ func gather_interactibles() -> void:
 			
 func _on_player_interacted() -> void:
 	update_direction( GameData.player.global_position)
-	#state
-	#velocity
-	#animation
-	#behavior = false
+	state = "idle"
+	velocity = Vector2.ZERO
+	update_animation()
+	do_behavior = false
 	
 func _on_interaction_finished() -> void:
-	pass
-	#state
-	#animation
-	#behavior = true
-	#behavior
+	state = "idle"
+	update_animation()
+	do_behavior = true
+	do_behavior_enabled.emit()
 
 func _set_npc_resource(_npc : NPCResource) -> void:
 	npc_resource = _npc
