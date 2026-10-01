@@ -398,7 +398,7 @@ tile_map_data = PackedByteArray("AAD//xAAAAADAAUAAAAAABAAAAADAAUAAAABABAAAAADAAU
 tile_set = ExtResource("1_7mqka")
 
 [node name="FurnitureLayer" type="TileMapLayer" parent="." unique_id=1928320520]
-position = Vector2(0, 3)
+position = Vector2(0, 4)
 tile_map_data = PackedByteArray("AAAEAA4AAAAKAAsAAAAFAA0AAAAHAAoAAAAFAA4AAAAHAAsAAAAGAA0AAAAIAAoAAAAGAA4AAAAIAAsAAAAHAA0AAAAJAAoAAAAHAA4AAAAJAAsAAAAPABIAAAALAAoAAAAPABMAAAALAAsAAAAQABIAAAAMAAoAAAAQABMAAAAMAAsAAAARABMAAAAKAAsAAAAEABMAAAAJAAwAAAAFABMAAAAKAAwAAAADABMAAAAHAAwAAAAGABMAAAAIAAwAAAAIAA0AAAANAAsAAAANABIAAAALAAwAAAANABMAAAALAA0AAAAOABIAAAAMAAwAAAAOABMAAAAMAA0AAAA=")
 tile_set = ExtResource("1_7mqka")
 
@@ -417,10 +417,10 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=859665532]
 z_index = 256
-position = Vector2(30, 70)
+position = Vector2(32, 118)
 script = ExtResource("4_t5gae")
-width = 344
-height = 344
+width = 280
+height = 280
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1707654219]

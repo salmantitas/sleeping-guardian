@@ -9,4 +9,5 @@ script = ExtResource("2_7bq7y")
 npc_name = "Player"
 sprite = ExtResource("3_ogwqr")
 portrait = ExtResource("1_bpl38")
+dialogue_audio_pitch = 0.5
 metadata/_custom_type_script = "uid://nbhtg0xflymn"

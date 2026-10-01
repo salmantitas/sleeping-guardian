@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dn78g648x4cxg" path="res://00_globals/dialogue_system/text_bubble.png" id="2_7otod"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_vccw2"]
 [ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="4_y6lxr"]
+[ext_resource type="Script" uid="uid://b60h33qc1qqna" path="res://00_globals/dialogue_system/dialogue_portrait.gd" id="5_5qr15"]
 
 [sub_resource type="Gradient" id="Gradient_niyg4"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -142,6 +143,7 @@ layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 text = "[wave]WAKE UP![/wave]"
+visible_characters_behavior = 1
 
 [node name="Label" type="Label" parent="DialogueUI" unique_id=302870033]
 layout_mode = 1
@@ -158,10 +160,15 @@ text = "NAME"
 position = Vector2(43, 221)
 scale = Vector2(2, 2)
 texture = ExtResource("4_y6lxr")
+hframes = 2
+script = ExtResource("5_5qr15")
 
 [node name="Timer" type="Timer" parent="DialogueUI" unique_id=910271169]
+one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogueUI" unique_id=170788168]
+max_polyphony = 6
+bus = &"SFX"
 
 [node name="DialogueProgressIndicator" type="PanelContainer" parent="DialogueUI" unique_id=1583317657]
 layout_mode = 0
