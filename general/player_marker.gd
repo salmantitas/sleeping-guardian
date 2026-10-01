@@ -1,6 +1,8 @@
 class_name PlayerMarker
 extends Node2D
 
+@export var starting_camera_zoom : float = -1
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -38,6 +40,7 @@ func assign_camera() -> void:
 		
 	CameraController.camera.reparent(GameData.player)
 	CameraController.camera.global_position = GameData.player.global_position
-
+	if starting_camera_zoom > 0:
+		CameraController.assign_zoom(starting_camera_zoom)
 	
 	queue_free()
