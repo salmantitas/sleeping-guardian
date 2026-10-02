@@ -2,5 +2,87 @@
 
 [ext_resource type="Script" uid="uid://cwmt5k2aicyh0" path="res://00_globals/scene_manager/scene_manager.gd" id="1_yrwsn"]
 
+[sub_resource type="Gradient" id="Gradient_pa5mj"]
+offsets = PackedFloat32Array(0, 0.40963852, 0.76506025, 1)
+colors = PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yrwsn"]
+gradient = SubResource("Gradient_pa5mj")
+width = 480
+height = 270
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_xeycy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4l508"]
+resource_name = "end"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 1, 0.06738634, 0.0863605, 0.12976913, 1, 0.083168626, 0.114528105, 0.1579085, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 1, 0.08398431, 0.115330726, 0.15895425, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yrwsn"]
+resource_name = "start"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 1, 0.08398431, 0.115330726, 0.15895425, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 1, 0.06738634, 0.0863605, 0.12976913, 1, 0.083168626, 0.114528105, 0.1579085, 1), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xeycy"]
+_data = {
+&"RESET": SubResource("Animation_xeycy"),
+&"end": SubResource("Animation_4l508"),
+&"start": SubResource("Animation_yrwsn")
+}
+
 [node name="SceneManager" type="CanvasLayer" unique_id=1947451995]
+process_mode = 3
+layer = 2
 script = ExtResource("1_yrwsn")
+
+[node name="Fade" type="Control" parent="." unique_id=1242146106]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="Fade" unique_id=1240673769]
+position = Vector2(240, 135)
+texture = SubResource("GradientTexture2D_yrwsn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1792558209]
+libraries/ = SubResource("AnimationLibrary_xeycy")

@@ -5,12 +5,16 @@ signal new_scene_ready( target_name : String, offset : Vector2 )
 signal load_scene_finished
 signal scene_entered (uid : String)
 
+@onready var fade: Control = $Fade
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 var current_scene_uid : String = ""
 
 const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	fade.hide()
 	await get_tree().process_frame
 	load_scene_finished.emit()
 	var current_scene : String = get_tree().current_scene.scene_file_path
@@ -22,6 +26,11 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	get_tree().paused = true
 	
 	load_scene_started.emit()
+	
+	fade.show()
+	animation_player.play("start")
+	
+	await animation_player.animation_finished
 	await get_tree().process_frame
 	
 	get_tree().change_scene_to_file(new_scene)
@@ -32,7 +41,7 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	
 	new_scene_ready.emit(target_area, player_offset)
 	
+	animation_player.play("end")
+	await animation_player.animation_finished
 	get_tree().paused = false
 	load_scene_finished.emit()
-	
-	# todo: Transition Effects
