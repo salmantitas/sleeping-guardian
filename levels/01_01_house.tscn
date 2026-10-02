@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://cdm33eni18sg4" path="res://general/cutscene_manager.gd" id="7_82y8k"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="8_82y8k"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="8_qqplp"]
-[ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/dialogue/dialogue_interactions.gd" id="9_73ro7"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="10_ir6x8"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="11_v1y1v"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="12_fkflh"]
@@ -495,10 +494,8 @@ texture = ExtResource("8_qqplp")
 hframes = 6
 vframes = 3
 
-[node name="IntroDialogues" type="Area2D" parent="CutsceneManager" unique_id=1730303699]
+[node name="IntroDialogues" parent="CutsceneManager" unique_id=1455957897 instance=ExtResource("12_fkflh")]
 unique_name_in_owner = true
-script = ExtResource("9_73ro7")
-metadata/_custom_type_script = "uid://dhpx2xrevcsii"
 
 [node name="DialogueText" type="Node" parent="CutsceneManager/IntroDialogues" unique_id=249332125]
 script = ExtResource("13_yeaad")
@@ -514,10 +511,8 @@ start_anim = "aaah"
 end_anim = "entry"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="EntryDialogues" type="Area2D" parent="CutsceneManager" unique_id=1149489044]
+[node name="EntryDialogues" parent="CutsceneManager" unique_id=312945905 instance=ExtResource("12_fkflh")]
 unique_name_in_owner = true
-script = ExtResource("9_73ro7")
-metadata/_custom_type_script = "uid://dhpx2xrevcsii"
 
 [node name="DialogueText" type="Node" parent="CutsceneManager/EntryDialogues" unique_id=1663432050]
 script = ExtResource("13_yeaad")

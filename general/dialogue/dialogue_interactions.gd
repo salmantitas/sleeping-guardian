@@ -7,7 +7,6 @@ signal player_interacted
 signal finished
 
 @export var enabled : bool = true
-
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var label: Label = $Label
 
@@ -42,7 +41,7 @@ func update_dialogue_items() -> void:
 	if label == null:
 		return
 	
-	if label.visible:
+	if SignalBus.player_interacted.is_connected(_player_interacted):
 		animation_player.play("hide")
 		SignalBus.player_interacted.disconnect( _player_interacted)
 		SignalBus.input_hint_changed.emit("")
@@ -83,7 +82,8 @@ func _on_area_exited(_area : Area2D) -> void:
 		return
 		
 	animation_player.play("hide")
-	SignalBus.player_interacted.disconnect( _player_interacted)
+	if SignalBus.player_interacted.is_connected(_player_interacted):
+		SignalBus.player_interacted.disconnect( _player_interacted)
 	SignalBus.input_hint_changed.emit("")
 		
 	#if quest_prerequisite == -1:
