@@ -9,6 +9,8 @@ const PLAYER = preload("uid://cji1fe3s1tpcw")
 @export var spawns_player : bool = false 
 @onready var lavender: NPC = $"../NPCs/Lavender"
 
+var player_marker_cleaned : bool = false
+
 var dialogues_list : Dictionary[String, DialogueInteractions]
 
 # Called when the node enters the scene tree for the first time.
@@ -64,6 +66,9 @@ func lavender_run() -> void:
 	
 
 func spawn_player() -> void:
+	if player_marker_cleaned:
+		return
+	
 	#print(name, " ended")
 		
 	#await get_tree().process_frame
@@ -77,6 +82,8 @@ func spawn_player() -> void:
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera_2d, "zoom", Vector2(2, 2), 1 )
 	player_marker.queue_free()
+	
+	player_marker_cleaned = true
 	#print("Player created")
 
 func start_dialogue(dialogues : DialogueInteractions) -> void:
