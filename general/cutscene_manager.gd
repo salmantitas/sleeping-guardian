@@ -41,7 +41,7 @@ func _on_animation_finished(name : String) -> void:
 		end_anim()
 
 func end_anim_skip() -> void:
-	#setup_lavender()
+	lavender.queue_free()
 	spawn_player()
 	$".".hide()
 

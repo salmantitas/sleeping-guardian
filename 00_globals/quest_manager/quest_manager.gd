@@ -12,7 +12,7 @@ func _ready() -> void:
 	quest_ui.hide()
 	main_quests = [
 		"",
-		"Take your mother's sword"
+		"Take your sword"
 	]
 	
 	main_quest_index = 0

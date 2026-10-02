@@ -558,17 +558,12 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1280589803]
 script = ExtResource("13_yeaad")
-text = "And remember to take your sword."
+text = "I probably don't have to remind you."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1263105065]
 script = ExtResource("13_yeaad")
-text = "Actually, take mine."
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=341521001]
-script = ExtResource("13_yeaad")
-text = "You're old enough to handle it."
+text = "But don't forget to take your sword."
 quest_index = 1
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -576,23 +571,25 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 return_time = 10.0
 return_speed = 60.0
 wander_range = 80
-wander_speed = 40.0
+wander_speed = 30.0
+wander_duration = 2.0
+idle_duration = 2.0
 
 [node name="Interactibles" type="Node2D" parent="." unique_id=1708486756]
 
-[node name="DialogueInteractions" parent="Interactibles" unique_id=1547332360 instance=ExtResource("12_fkflh")]
+[node name="WoodenSword" parent="Interactibles" unique_id=1547332360 instance=ExtResource("12_fkflh")]
 position = Vector2(136, 243)
 
-[node name="DialogueText" type="Node" parent="Interactibles/DialogueInteractions" unique_id=1448614536]
+[node name="DialogueText" type="Node" parent="Interactibles/WoodenSword" unique_id=1448614536]
 script = ExtResource("13_yeaad")
 text = "It's a wooden sword. My training sword."
 npc_info = ExtResource("15_73ro7")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions2" parent="Interactibles" unique_id=2126899578 instance=ExtResource("12_fkflh")]
+[node name="RealSword" parent="Interactibles" unique_id=2126899578 instance=ExtResource("12_fkflh")]
 position = Vector2(279, 324)
 
-[node name="DialogueText" type="Node" parent="Interactibles/DialogueInteractions2" unique_id=1097102357]
+[node name="DialogueText" type="Node" parent="Interactibles/RealSword" unique_id=1097102357]
 script = ExtResource("13_yeaad")
 text = "It's a real sword. My mother's sword."
 npc_info = ExtResource("15_73ro7")
