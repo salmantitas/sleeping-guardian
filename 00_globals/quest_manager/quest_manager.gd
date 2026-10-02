@@ -23,15 +23,18 @@ func update_quest(new_quest_index : int = 0) -> void:
 	else: 
 		main_quest_index = new_quest_index
 	quest_ui.show()
-	rich_text_label.text = main_quests[main_quest_index]
+	rich_text_label.text = get_current_quest_text()
 	animation_player.play("quest_updated")
 	
 
 func complete_quest() -> void:
 	quest_ui.show()
-	rich_text_label.text = main_quests[main_quest_index]
+	rich_text_label.text = get_current_quest_text()
 	animation_player.play("quest_completed")
 	animation_player.animation_finished.connect(_on_quest_completed_animation)
 	
 func _on_quest_completed_animation(name : String) -> void:
 	update_quest()
+
+func get_current_quest_text() -> String:
+	return main_quests[main_quest_index]

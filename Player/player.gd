@@ -41,8 +41,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if Input.is_action_pressed("action"):
 		SignalBus.player_interacted.emit("")
-	
-	# Pause
+	elif event.is_action_pressed( "pause"):
+		get_tree().paused = true
+		var pause_menu : PauseMenu = load("uid://cf7mha8mguh3o").instantiate()
+		add_child(pause_menu)
+		return
 	
 	change_state( current_state.handle_input(event))
 	

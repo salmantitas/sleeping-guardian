@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://cf7mha8mguh3o"]
+
+[ext_resource type="Script" uid="uid://b80tg53a23tuo" path="res://ui/pause_menu/pause_menu.gd" id="1_jbgdu"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_mnjdh"]
+
+[sub_resource type="Gradient" id="Gradient_pa5mj"]
+offsets = PackedFloat32Array(0, 0.40963852, 0.76506025, 1)
+colors = PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mg8bu"]
+gradient = SubResource("Gradient_pa5mj")
+width = 480
+height = 270
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_mnjdh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/PausedLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/QuestLabel:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mg8bu"]
+resource_name = "pause"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/PausedLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/QuestLabel:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jbgdu"]
+resource_name = "unpause"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/PausedLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mnjdh"]
+_data = {
+&"RESET": SubResource("Animation_mnjdh"),
+&"pause": SubResource("Animation_mg8bu"),
+&"unpause": SubResource("Animation_jbgdu")
+}
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1215022372]
+process_mode = 3
+script = ExtResource("1_jbgdu")
+
+[node name="Control" type="Control" parent="." unique_id=2115611136]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="Control" unique_id=1943736836]
+position = Vector2(240, 135)
+texture = SubResource("GradientTexture2D_mg8bu")
+
+[node name="PausedLabel" type="Label" parent="Control" unique_id=1316028864]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -31.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mnjdh")
+text = "PAUSED"
+
+[node name="QuestLabel" type="Label" parent="Control" unique_id=1452002746]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -0.5
+offset_right = 216.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mnjdh")
+text = "QUEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2053995679]
+libraries/ = SubResource("AnimationLibrary_mnjdh")
