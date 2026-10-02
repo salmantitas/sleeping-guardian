@@ -419,6 +419,26 @@ tile_set = ExtResource("1_7mqka")
 position = Vector2(39, 316)
 quest_prerequisite = 2
 
+[node name="DialogueInteractions" parent="RoomLayout/Door" unique_id=684919507 instance=ExtResource("12_fkflh")]
+position = Vector2(-4, 8)
+quest_prerequisite = 0
+
+[node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions" unique_id=871577697]
+script = ExtResource("13_yeaad")
+text = "I should talk to Mother before leaving."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="RoomLayout/Door" unique_id=551815064 instance=ExtResource("12_fkflh")]
+position = Vector2(-4, 8)
+quest_prerequisite = 1
+
+[node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions2" unique_id=2023137681]
+script = ExtResource("13_yeaad")
+text = "Sword... can't forget my sword."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("3_cevit")]
 visible = false
 position = Vector2(24, 308)
@@ -530,7 +550,7 @@ npc_resource = ExtResource("14_5eo4o")
 [node name="Mother" parent="NPCs" unique_id=149670502 instance=ExtResource("11_v1y1v")]
 position = Vector2(128, 323.93378)
 
-[node name="DialogueArea" parent="NPCs/Mother" unique_id=684919507 instance=ExtResource("12_fkflh")]
+[node name="DialogueArea" parent="NPCs/Mother" unique_id=575631839 instance=ExtResource("12_fkflh")]
 quest_prerequisite = 0
 quest_index = 1
 

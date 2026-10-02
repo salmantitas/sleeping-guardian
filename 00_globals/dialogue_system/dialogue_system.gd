@@ -105,7 +105,7 @@ func show_next_dialogue_button(_is_visible : bool = true) -> void:
 
 func set_dialogue_data(d : DialogueItem) -> void:
 	if d is DialogueText:
-		content.text = d.text 
+		content.text = d.text
 	portrait_sprite.texture = d.npc_info.portrait
 	portrait_sprite.audio_pitch_base = d.npc_info.dialogue_audio_pitch
 	name_label.text = d.npc_info.npc_name
