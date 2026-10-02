@@ -13,36 +13,87 @@ signal finished
 
 var dialogue_items : Array[DialogueItem]
 
+# 2 vars for quest_indexing. One as a pre_requisite.
+@export var quest_prerequisite : int = -1
+@export var quest_index : int = -1
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
-	for c in get_children():
-		if c is DialogueItem:
-			dialogue_items.append(c)
+	#QuestManager.quest_updated.connect(update_dialogue_items)
+	
+	hide()
+	update_dialogue_items()
 	
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 
+func update_dialogue_items() -> void:
+	dialogue_items = []
+	for c in get_children():
+		if c is DialogueItem:
+			dialogue_items.append(c)
+			#if c.quest_prerequisite == -1:
+				#dialogue_items.append(c)
+			#elif c.quest_prerequisite == QuestManager.main_quest_index:
+				#dialogue_items.append(c)
+	
+	if label == null:
+		return
+	
+	if label.visible:
+		animation_player.play("hide")
+		SignalBus.player_interacted.disconnect( _player_interacted)
+		SignalBus.input_hint_changed.emit("")
+	
 func _on_area_entered(_area : Area2D) -> void:
 	if enabled == false or dialogue_items.size() == 0:
 		return
-		
-	animation_player.play("show")
-	SignalBus.input_hint_changed.emit("E")
-	SignalBus.player_interacted.connect( _player_interacted)
+	
+	show()
+	
+	if quest_prerequisite == -1:
+		animation_player.play("show")
+		SignalBus.input_hint_changed.emit("E")
+		SignalBus.player_interacted.connect( _player_interacted)
+	elif quest_prerequisite == QuestManager.main_quest_index:
+		animation_player.play("show")
+		SignalBus.input_hint_changed.emit("E")
+		SignalBus.player_interacted.connect( _player_interacted)
+	elif quest_prerequisite < QuestManager.main_quest_index:
+		queue_free()
 
 func _player_interacted(_s : String) -> void:
+	if enabled == false or dialogue_items.size() == 0:
+		return
+	
+	if dialogue_items.size() == 0:
+		return
+	
 	player_interacted.emit()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	
 	DialogueSystem.show_dialogue( dialogue_items )
 	DialogueSystem.finished.connect(_on_dialog_finished)
 
 func _on_area_exited(_area : Area2D) -> void:
+	if enabled == false or dialogue_items.size() == 0:
+		return
+		
 	animation_player.play("hide")
 	SignalBus.player_interacted.disconnect( _player_interacted)
 	SignalBus.input_hint_changed.emit("")
+		
+	#if quest_prerequisite == -1:
+		#animation_player.play("hide")
+		#SignalBus.player_interacted.disconnect( _player_interacted)
+		#SignalBus.input_hint_changed.emit("")
+	#elif quest_prerequisite == QuestManager.main_quest_index:
+		#animation_player.play("hide")
+		#SignalBus.player_interacted.disconnect( _player_interacted)
+		#SignalBus.input_hint_changed.emit("")
 
 func _get_configuration_warnings() -> PackedStringArray:
 	if not _check_for_dialogue_items():
@@ -60,3 +111,11 @@ func _check_for_dialogue_items() -> bool:
 func _on_dialog_finished() -> void:
 	DialogueSystem.finished.disconnect(_on_dialog_finished)
 	finished.emit()
+	if quest_index > 0:
+		QuestManager.update_quest()
+		animation_player.play("hide")
+		enabled = false
+		await animation_player.animation_finished
+		SignalBus.player_interacted.disconnect( _player_interacted)
+		SignalBus.input_hint_changed.emit("")
+		queue_free()

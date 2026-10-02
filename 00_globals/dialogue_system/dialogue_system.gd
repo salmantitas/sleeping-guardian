@@ -53,7 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_next_dialogue_button()
 			return
 		
-		check_for_quests()
+		#check_for_quests()
 		
 		dialogue_item_index += 1
 		

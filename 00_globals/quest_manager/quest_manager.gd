@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal quest_updated
+
 var main_quests : Array[String]
 var main_quest_index : int
 var completed_quests : Dictionary[int, bool]
@@ -12,7 +14,8 @@ func _ready() -> void:
 	quest_ui.hide()
 	main_quests = [
 		"",
-		"Take your sword"
+		"Take your sword",
+		"Go out and meet Bestie"
 	]
 	
 	main_quest_index = 0
@@ -25,6 +28,7 @@ func update_quest(new_quest_index : int = 0) -> void:
 	quest_ui.show()
 	rich_text_label.text = get_current_quest_text()
 	animation_player.play("quest_updated")
+	quest_updated.emit()
 	
 
 func complete_quest() -> void:
@@ -35,6 +39,7 @@ func complete_quest() -> void:
 	
 func _on_quest_completed_animation(name : String) -> void:
 	update_quest()
+	animation_player.animation_finished.disconnect(_on_quest_completed_animation)
 
 func get_current_quest_text() -> String:
 	return main_quests[main_quest_index]

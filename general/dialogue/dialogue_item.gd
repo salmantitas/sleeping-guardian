@@ -5,7 +5,6 @@ extends Node
 @export var npc_info : NPCResource
 @export var start_anim : String = ""
 @export var end_anim : String = ""
-@export var quest_index : int = -1
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
