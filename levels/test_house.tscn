@@ -660,3 +660,9 @@ script = ExtResource("13_yeaad")
 text = "It's a real sword. My mother's sword."
 npc_info = ExtResource("15_73ro7")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="Interactibles/RealSword" unique_id=327728907]
+script = ExtResource("13_yeaad")
+text = "Shame she won't let me use it."
+npc_info = ExtResource("15_73ro7")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
