@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfakdu1pybjwj"]
 
 [ext_resource type="Texture2D" uid="uid://j0e30adidscg" path="res://levels/background/door.png" id="1_yau8i"]
+[ext_resource type="Script" uid="uid://c2aumpvwxicwp" path="res://levels/background/door.gd" id="2_eb4xp"]
 
 [sub_resource type="Animation" id="Animation_eb4xp"]
 length = 0.001
@@ -126,6 +127,7 @@ size = Vector2(4, 32)
 texture = ExtResource("1_yau8i")
 offset = Vector2(0, -8)
 hframes = 4
+script = ExtResource("2_eb4xp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=360392477]
 libraries/ = SubResource("AnimationLibrary_eb4xp")
@@ -134,5 +136,6 @@ libraries/ = SubResource("AnimationLibrary_eb4xp")
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=695302758]
+visible = false
 position = Vector2(-6, -8)
 shape = SubResource("RectangleShape2D_yau8i")
