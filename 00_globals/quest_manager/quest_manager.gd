@@ -17,8 +17,11 @@ func _ready() -> void:
 	
 	main_quest_index = 0
 
-func update_quest() -> void:
-	main_quest_index += 1
+func update_quest(new_quest_index : int = 0) -> void:
+	if new_quest_index == 0:
+		main_quest_index += 1
+	else: 
+		main_quest_index = new_quest_index
 	quest_ui.show()
 	rich_text_label.text = main_quests[main_quest_index]
 	animation_player.play("quest_updated")

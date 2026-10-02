@@ -123,8 +123,9 @@ func play_end_animation(d : DialogueItem) -> void:
 	dialogue_ended.emit(d.end_anim)
 
 func check_for_quests() -> void:
-	if dialogue_items[dialogue_item_index].quest_index > 0:
-		QuestManager.update_quest()
+	var quest_index : int = dialogue_items[dialogue_item_index].quest_index
+	if quest_index > 0:
+		QuestManager.update_quest(quest_index)
 
 func start_timer() -> void:
 	timer.wait_time = text_speed
