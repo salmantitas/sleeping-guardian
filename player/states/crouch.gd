@@ -7,7 +7,6 @@ func init() -> void:
 	pass
 
 func enter() -> void:
-	print("Crouching")
 	player.animation_player.play("crouch")
 	
 	player.collision_stand.disabled = true

@@ -17,6 +17,8 @@ extends CharacterBody2D
 @export var max_fall_velocity : float = 600
 #endregion
 
+var controls_frozen : bool = false
+
 #region /// State Machine Variables
 var states : Array[PlayerState]
 var current_state : PlayerState :
@@ -37,6 +39,10 @@ func _ready() -> void:
 	#SignalBus.input_hint_changed.connect(_input_hint_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
+	
+	if controls_frozen:
+		return
+	
 	# Variable Height Jump
 	if event.is_action_released("jump") and velocity.y < 0:
 		velocity.y *= 0.5
@@ -66,6 +72,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# END DEBUG
 
 func _process(delta: float) -> void:
+	if controls_frozen:
+		velocity.x = 0
+		return
+		
 	update_direction()
 	change_state( current_state.process(delta) )
 
@@ -143,3 +153,6 @@ func update_direction() -> void:
 func _input_hint_changed(hint : String) -> void:
 	input_label.show()
 	input_label.text = hint
+
+func freeze_controls(freeze : bool = true) -> void:
+	controls_frozen = freeze

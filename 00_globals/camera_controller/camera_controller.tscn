@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://x6amcp86fk0a"]
+
+[ext_resource type="Script" uid="uid://kmyaxodg0sf7" path="res://00_globals/camera_controller/camera_controller.gd" id="1_ett8g"]
+
+[node name="CameraController" type="Node" unique_id=767470718]
+process_mode = 3
+script = ExtResource("1_ett8g")

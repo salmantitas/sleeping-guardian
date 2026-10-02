@@ -23,10 +23,10 @@ buses/default_bus_layout="uid://dwfqhihnwancw"
 SceneManager="*uid://sa6k5l0bchyc"
 Audio="*uid://ccsi8ilj7c2mu"
 GameData="*uid://ddg52xjmayqfb"
-CameraController="*uid://kmyaxodg0sf7"
 SignalBus="*uid://bvrghxnhtapv4"
 DialogueSystem="*uid://ux0x1h0oda5q"
 QuestManager="*uid://b5r5cjbrj23kk"
+CameraController="*uid://x6amcp86fk0a"
 
 [debug]
 

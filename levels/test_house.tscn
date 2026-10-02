@@ -586,10 +586,19 @@ wander_duration = 2.0
 idle_duration = 2.0
 
 [node name="DialogueInteractions" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("12_fkflh")]
-quest_prerequisite = 2
+quest_prerequisite = 1
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1739803138]
 script = ExtResource("13_yeaad")
+text = "Go on, get your sword."
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1849062221 instance=ExtResource("12_fkflh")]
+quest_prerequisite = 2
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1029675428]
+script = ExtResource("13_yeaad")
+text = "Go on, on your way now!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="Interactibles" type="Node2D" parent="." unique_id=1708486756]
@@ -597,6 +606,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="Sword" parent="Interactibles" unique_id=809309942 instance=ExtResource("18_fs6tp")]
 position = Vector2(135, 220)
 quest_prerequisite = 1
+request_camera_focus = true
 
 [node name="WoodenSword" parent="Interactibles/Sword" unique_id=1547332360 instance=ExtResource("12_fkflh")]
 visible = false
