@@ -7,20 +7,19 @@ func init() -> void:
 	pass
 
 func enter() -> void:
-	player.sprite.scale.y = 0.5
-	#player.animation_player.play("crouch")
+	print("Crouching")
+	player.animation_player.play("crouch")
 	
-	#player.collision_stand.disabled = true
-	#player.collision_crouch.disabled = false
-	#
+	player.collision_stand.disabled = true
+	player.collision_crouch.disabled = false
+	
 	#player.da_stand.disabled = true
 	#player.da_crouch.disabled = false
 	
 func exit() -> void:
-	player.sprite.scale.y = 1
-	#player.collision_stand.set_deferred("disabled", false)
-	#player.collision_crouch.set_deferred("disabled", true)
-	#
+	player.collision_stand.set_deferred("disabled", false)
+	player.collision_crouch.set_deferred("disabled", true)
+	
 	#player.da_stand.set_deferred("disabled", false)
 	#player.da_crouch.set_deferred("disabled", true)
 

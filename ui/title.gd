@@ -18,6 +18,7 @@ func _on_animation_finished(name : String) -> void:
 
 func _on_start_button_pressed() -> void:
 	GameData.current_chapter = 1
+	QuestManager.main_quest_index = 0
 	SceneManager.transition_scene(CHAPTER_DISPLAY, "", Vector2.ZERO, "up")
 
 func _on_quit_button_pressed() -> void:
