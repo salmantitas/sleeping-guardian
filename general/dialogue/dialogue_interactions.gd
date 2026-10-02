@@ -9,6 +9,7 @@ signal finished
 @export var enabled : bool = true
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var label: Label = $Label
 
 var dialogue_items : Array[DialogueItem]
 

@@ -32,7 +32,7 @@ var gravity_multiplier : float = 1
 func _ready() -> void:
 	initialize_states()
 	input_label.hide()
-	SignalBus.input_hint_changed.connect(_input_hint_changed)
+	#SignalBus.input_hint_changed.connect(_input_hint_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Variable Height Jump

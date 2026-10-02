@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsyttxwflih"]
 
 [ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/dialogue/dialogue_interactions.gd" id="1_xblsv"]
-[ext_resource type="Texture2D" uid="uid://jf5wl48mrgyw" path="res://general/dialogue/dialogue_icons.png" id="2_3nudv"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_32xo6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -11,7 +11,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("DialogIcons:visible")
+tracks/0/path = NodePath("Label:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -23,7 +23,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DialogIcons:modulate")
+tracks/1/path = NodePath("Label:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -35,14 +35,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("DialogIcons:position")
+tracks/2/path = NodePath("Label:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -41)]
+"values": [Vector2(-8, -47)]
 }
 
 [sub_resource type="Animation" id="Animation_fdp0c"]
@@ -50,7 +50,7 @@ resource_name = "default"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("DialogIcons:visible")
+tracks/0/path = NodePath("Label:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -62,7 +62,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DialogIcons:modulate")
+tracks/1/path = NodePath("Label:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,26 +78,26 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("DialogIcons:modulate")
+tracks/0/path = NodePath("Label:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Vector2(-4, -40), Vector2(-4, -35)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DialogIcons:position")
+tracks/1/path = NodePath("Label:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -45), Vector2(0, -41)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_fyhhk"]
@@ -106,7 +106,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("DialogIcons:modulate")
+tracks/0/path = NodePath("Label:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -118,14 +118,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("DialogIcons:position")
+tracks/1/path = NodePath("Label:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -41), Vector2(0, -45)]
+"values": [Vector2(-4, -35), Vector2(-4, -40)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gtp5s"]
@@ -148,9 +148,13 @@ position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_xrivr")
 debug_color = Color(0.41164508, 1.6970049, 1.6065977, 0.277)
 
-[node name="DialogIcons" type="Sprite2D" parent="." unique_id=132470400]
-position = Vector2(0, -41)
-texture = ExtResource("2_3nudv")
+[node name="Label" type="Label" parent="." unique_id=1414155908]
+offset_left = -8.0
+offset_top = -47.0
+offset_bottom = -39.0
+theme = ExtResource("2_32xo6")
+theme_override_font_sizes/font_size = 8
+text = "E"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1724216561]
 libraries/ = SubResource("AnimationLibrary_gtp5s")
