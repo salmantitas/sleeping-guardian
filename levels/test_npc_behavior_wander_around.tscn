@@ -126,6 +126,5 @@ text = "Be back before breakfast!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="NpcWanderAroundBehavior" parent="NPCs/Mother" unique_id=1997067265 instance=ExtResource("12_8g1se")]
-return_time = 5.0
 return_speed = 60.0
-wander_range = 80
+wander_range = 70

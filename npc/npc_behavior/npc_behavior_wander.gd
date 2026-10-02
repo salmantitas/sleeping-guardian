@@ -25,8 +25,9 @@ func _process(delta: float) -> void:
 		return
 	
 	if abs( global_position.distance_to(original_position)) > wander_range:
-		npc.velocity *= -1
-		npc.direction *= -1
+		var dir_to_area : Vector2 = direction_to(original_position)
+		npc.direction = dir_to_area
+		npc.velocity = wander_speed * dir_to_area
 		npc.update_direction( global_position + npc.direction)
 	
 func start() -> void:
@@ -42,6 +43,16 @@ func start() -> void:
 		return
 	npc.state = "walk"
 	var _direction : Vector2 = DIRECTIONS[ randi_range(0,1) ]
+	
+	#if abs( global_position.distance_to(original_position)) > wander_range:
+		#var dir_to_area : Vector2 = direction_to(original_position)
+		#var best_directions : Array[float]
+		#for d in DIRECTIONS:
+			#best_directions.append( d.dot( dir_to_area))
+			#print(best_directions)
+		#_direction = DIRECTIONS [best_directions.find( best_directions.max())]
+		#_direction = dir_to_area
+	
 	npc.direction = _direction
 	npc.velocity = wander_speed * _direction
 	npc.update_direction( global_position + _direction)

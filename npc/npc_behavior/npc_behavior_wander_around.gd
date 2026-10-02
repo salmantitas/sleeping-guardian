@@ -1,3 +1,5 @@
+@tool
+
 class_name NPCBehaviorWanderAround
 extends NPCBehaviorWander
 
@@ -17,8 +19,14 @@ func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	
+	if abs( global_position.distance_to(original_position)) > wander_range:
+		var dir_to_area : Vector2 = direction_to(original_position)
+		npc.direction = dir_to_area
+		npc.velocity = wander_speed * dir_to_area
+		npc.update_direction( global_position + npc.direction)
+	
 	if returning:
-		print("Returning")
+		
 		if abs(  global_position.distance_to(original_position)) < 8:
 			print("Returned")
 			returning = false
@@ -26,15 +34,16 @@ func _process(_delta: float) -> void:
 			start()
 			return
 	
-	if abs( global_position.distance_to(original_position)) > wander_range:
-		npc.velocity *= -1
-		npc.direction *= -1
-		npc.update_direction( global_position + npc.direction)
+	#if abs( global_position.distance_to(original_position)) > wander_range:
+		#npc.velocity *= -1
+		#npc.direction *= -1
+		#npc.update_direction( global_position + npc.direction)
 	
 func _return_to_origin() -> void:
 	if Engine.is_editor_hint():
 		return
-		
+	
+	print("Returning")
 	# RETURN PHASE
 	returning = true
 	npc.state = "walk"
