@@ -9,6 +9,7 @@ size = Vector2(16, 16)
 script = ExtResource("1_wo21n")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1897616636]
+scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 8192
 monitorable = false
