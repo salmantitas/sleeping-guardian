@@ -122,6 +122,11 @@ visible = false
 layout_mode = 2
 text = "WIP Title: Lavender"
 
+[node name="ContinueButton" type="Button" parent="Control/MainButtonsContainer" unique_id=961111925]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CONTINUE"
+
 [node name="StartButton" type="Button" parent="Control/MainButtonsContainer" unique_id=1515670197]
 unique_name_in_owner = true
 layout_mode = 2
@@ -152,4 +157,5 @@ script = ExtResource("5_k1m56")
 track = ExtResource("1_2itqh")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
+[connection signal="pressed" from="Control/MainButtonsContainer/ContinueButton" to="Control/MainButtonsContainer/ContinueButton" method="_on_pressed"]
 [connection signal="pressed" from="Control/MainButtonsContainer/StartButton" to="Control/MainButtonsContainer/StartButton" method="_on_pressed"]
