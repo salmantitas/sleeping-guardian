@@ -10,5 +10,5 @@ script = ExtResource("1_onog6")
 modulate = Color(0, 0, 1, 1)
 position = Vector2(0, -12)
 texture = ExtResource("1_0opva")
-hframes = 6
-vframes = 3
+hframes = 8
+vframes = 4
