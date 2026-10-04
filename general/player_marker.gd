@@ -2,10 +2,15 @@ class_name PlayerMarker
 extends Node2D
 
 @export var starting_camera_zoom : float = -1
+@export var player_version : String
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		if player_version != "":
+			var player : Player = load(player_version).instantiate()
+			sprite_2d.texture = player.sprite.texture
 		return
 	
 	visible = false
@@ -25,7 +30,11 @@ func spawn_player() -> void:
 	
 	# Check if there is no player
 	if GameData.player == null:
-		var player : Player = load("uid://cji1fe3s1tpcw").instantiate()
+		var player : Player
+		if player_version == "":
+			player = load("uid://cji1fe3s1tpcw").instantiate()
+		else:
+			player = load(player_version).instantiate()
 		GameData.player = player
 
 		get_tree().root.add_child(GameData.player)

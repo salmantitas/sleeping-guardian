@@ -1,5 +1,6 @@
 @tool
 
+class_name NPCBehaviorPatrol
 extends NPCBehavior
 
 const COLORS : Array[Color] = [ 

@@ -8,12 +8,12 @@
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="5_vbm33"]
 [ext_resource type="Script" uid="uid://cdm33eni18sg4" path="res://general/cutscene_manager.gd" id="7_82y8k"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="8_82y8k"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="8_qqplp"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="10_ir6x8"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="11_hxihs"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="11_v1y1v"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="12_fkflh"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="13_yeaad"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender.tres" id="14_5eo4o"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="14_5eo4o"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="15_73ro7"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_8ag83"]
 [ext_resource type="PackedScene" uid="uid://b2eeb181tfxkj" path="res://levels/background/sword.tscn" id="18_fs6tp"]
@@ -487,10 +487,9 @@ zoom = Vector2(3.5, 3.5)
 libraries/ = SubResource("AnimationLibrary_qqplp")
 
 [node name="RoseSprite" type="Sprite2D" parent="CutsceneManager" unique_id=1460341794]
-modulate = Color(1, 0.40784314, 0.41568628, 1)
 position = Vector2(104, 227)
 rotation = -1.5707964
-texture = ExtResource("8_qqplp")
+texture = ExtResource("11_hxihs")
 hframes = 8
 vframes = 4
 
@@ -535,7 +534,6 @@ size = 5
 
 [node name="Lavender" parent="NPCs" unique_id=802482995 instance=ExtResource("11_v1y1v")]
 process_mode = 3
-modulate = Color(0.40784314, 0.40784314, 1, 1)
 z_index = -1
 position = Vector2(112, 245)
 collision_mask = 2
@@ -543,7 +541,7 @@ gravity_affected = false
 npc_resource = ExtResource("14_5eo4o")
 
 [node name="Mother" parent="NPCs" unique_id=149670502 instance=ExtResource("11_v1y1v")]
-position = Vector2(128, 323.93378)
+position = Vector2(128, 319.99136)
 
 [node name="DialogueArea" parent="NPCs/Mother" unique_id=575631839 instance=ExtResource("12_fkflh")]
 quest_prerequisite = 0

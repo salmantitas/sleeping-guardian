@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://cji1fe3s1tpcw"]
 
-[ext_resource type="Script" uid="uid://b4m6oeuo5tpgf" path="res://player/player.gd" id="1_l8h54"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_rkbax"]
-[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_g1dw6"]
-[ext_resource type="Script" uid="uid://ddf7r2550lue4" path="res://player/states/idle.gd" id="4_yw30f"]
-[ext_resource type="Script" uid="uid://df3mnc8sxd455" path="res://player/states/run.gd" id="5_qjkh3"]
-[ext_resource type="Script" uid="uid://dfycn207jkbpm" path="res://player/states/jump.gd" id="6_g6k8r"]
-[ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_boad6"]
-[ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_rgyib"]
+[ext_resource type="Script" uid="uid://b4m6oeuo5tpgf" path="res://player/player.gd" id="1_u8n11"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="2_xkeke"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_5vlj5"]
+[ext_resource type="Script" uid="uid://ddf7r2550lue4" path="res://player/states/idle.gd" id="4_r1u67"]
+[ext_resource type="Script" uid="uid://df3mnc8sxd455" path="res://player/states/run.gd" id="5_6mrhh"]
+[ext_resource type="Script" uid="uid://dfycn207jkbpm" path="res://player/states/jump.gd" id="6_7rx6s"]
+[ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_ci03e"]
+[ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_0n02l"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
-radius = 4.0
-height = 28.0
+radius = 3.0
+height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgyib"]
-radius = 4.0
-height = 24.0
+radius = 3.0
+height = 16.0
 
 [sub_resource type="Animation" id="Animation_g1dw6"]
 length = 0.001
@@ -46,7 +46,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [24]
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_rkbax"]
@@ -97,10 +97,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8, 9, 10, 11, 12, 13, 14, 15]
+"values": [0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
@@ -117,39 +117,38 @@ size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
 
-[node name="Player" type="CharacterBody2D" unique_id=966350828]
+[node name="Player_Ch_1" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
 collision_mask = 3
-script = ExtResource("1_l8h54")
+script = ExtResource("1_u8n11")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
-modulate = Color(1, 0.40784314, 0.41568628, 1)
 position = Vector2(0, -12)
-texture = ExtResource("2_rkbax")
+texture = ExtResource("2_xkeke")
 hframes = 8
 vframes = 4
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1161313516]
-visible = false
-position = Vector2(0, -10)
+position = Vector2(-1, -11)
 shape = SubResource("CapsuleShape2D_xrivr")
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=892344363]
-visible = false
-position = Vector2(0, -8)
+position = Vector2(-1, -8)
 shape = SubResource("CapsuleShape2D_rgyib")
+disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=118978357]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
 autoplay = &"idle"
 
 [node name="InputLabel" type="Label" parent="." unique_id=102194865]
+visible = false
 offset_left = -39.0
 offset_top = -41.0
 offset_right = 41.0
 offset_bottom = -18.0
-theme = ExtResource("3_g1dw6")
+theme = ExtResource("3_5vlj5")
 text = "Press"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -174,20 +173,20 @@ collision_mask = 2
 
 [node name="Idle" type="Node" parent="States" unique_id=1269592343]
 unique_name_in_owner = true
-script = ExtResource("4_yw30f")
+script = ExtResource("4_r1u67")
 
 [node name="Run" type="Node" parent="States" unique_id=728318086]
 unique_name_in_owner = true
-script = ExtResource("5_qjkh3")
+script = ExtResource("5_6mrhh")
 
 [node name="Jump" type="Node" parent="States" unique_id=914086304]
 unique_name_in_owner = true
-script = ExtResource("6_g6k8r")
+script = ExtResource("6_7rx6s")
 
 [node name="Fall" type="Node" parent="States" unique_id=1377563208]
 unique_name_in_owner = true
-script = ExtResource("7_boad6")
+script = ExtResource("7_ci03e")
 
 [node name="Crouch" type="Node" parent="States" unique_id=989269399]
 unique_name_in_owner = true
-script = ExtResource("8_rgyib")
+script = ExtResource("8_0n02l")

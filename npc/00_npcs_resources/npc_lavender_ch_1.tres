@@ -2,11 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_wwdeg"]
 [ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_0ldf4"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_sh22l"]
+[ext_resource type="Texture2D" uid="uid://diu2sfmyjwpcc" path="res://npc/bestie_chapter_1.png" id="3_rsujr"]
 
 [resource]
 script = ExtResource("2_0ldf4")
 npc_name = "Bestie"
-sprite = ExtResource("3_sh22l")
+sprite = ExtResource("3_rsujr")
 portrait = ExtResource("1_wwdeg")
 metadata/_custom_type_script = "uid://nbhtg0xflymn"

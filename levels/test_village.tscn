@@ -3,7 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://cgxukcrs50scw" path="res://levels/background/village_tiles.tscn" id="3_7hlrp"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="3_uw18i"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="4_no2sk"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="5_uw18i"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="6_7hlrp"]
+[ext_resource type="PackedScene" uid="uid://cnctjyowuaryh" path="res://npc/npc_behavior/npc_behavior_wander.tscn" id="6_ckfx4"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="6_mmxm8"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="7_7hlrp"]
+[ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="7_ckfx4"]
+[ext_resource type="PackedScene" uid="uid://cmmsgyf4mk382" path="res://npc/npc_behavior/npc_behavior_patrol.tscn" id="8_npn0e"]
+[ext_resource type="PackedScene" uid="uid://qspge6ii65am" path="res://npc/npc_behavior/patrol_location.tscn" id="9_ikfu2"]
 
 [node name="TestRoom" type="Node2D" unique_id=1029720771]
 
@@ -29,3 +36,54 @@ scale = Vector2(1, 4)
 zoom_left = 2.0
 zoom_right = 1.0
 size = 20
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1650384755]
+
+[node name="Npc" parent="Node2D" unique_id=149670502 instance=ExtResource("5_uw18i")]
+position = Vector2(282, 255.94208)
+
+[node name="NpcWanderBehavior" parent="Node2D/Npc" unique_id=1997067265 instance=ExtResource("6_ckfx4")]
+position = Vector2(-1, -12.942078)
+wander_range = 64
+wander_speed = 50.0
+wander_duration = 1.0
+idle_duration = 1.0
+
+[node name="Npc2" parent="Node2D" unique_id=2082088811 instance=ExtResource("5_uw18i")]
+position = Vector2(380, 256)
+
+[node name="NpcWanderAroundBehavior" parent="Node2D/Npc2" unique_id=1558714975 instance=ExtResource("7_ckfx4")]
+
+[node name="Npc3" parent="Node2D" unique_id=1575878715 instance=ExtResource("5_uw18i")]
+position = Vector2(662, 255.94208)
+
+[node name="NpcBehaviorPatrol" parent="Node2D/Npc3" unique_id=672317289 instance=ExtResource("8_npn0e")]
+position = Vector2(-625, 0)
+
+[node name="PatrolLocation" parent="Node2D/Npc3/NpcBehaviorPatrol" unique_id=1415335547 instance=ExtResource("9_ikfu2")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(65, -12)
+wait_time = 1.0
+target_position = Vector2(102, 243.94208)
+
+[node name="PatrolLocation2" parent="Node2D/Npc3/NpcBehaviorPatrol" unique_id=525722666 instance=ExtResource("9_ikfu2")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(206, -10)
+wait_time = 2.0
+target_position = Vector2(243, 245.94208)
+
+[node name="PatrolLocation3" parent="Node2D/Npc3/NpcBehaviorPatrol" unique_id=413207557 instance=ExtResource("9_ikfu2")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(400, -10)
+wait_time = 3.0
+target_position = Vector2(437, 245.94208)
+
+[node name="PatrolLocation4" parent="Node2D/Npc3/NpcBehaviorPatrol" unique_id=313696175 instance=ExtResource("9_ikfu2")]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(604, -10)
+wait_time = 4.0
+target_position = Vector2(641, 245.94208)
+
+[node name="Lavender" parent="Node2D" unique_id=815108327 instance=ExtResource("6_7hlrp")]
+position = Vector2(137, 204)
+npc_resource = ExtResource("6_mmxm8")
