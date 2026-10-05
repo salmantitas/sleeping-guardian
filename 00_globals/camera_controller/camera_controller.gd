@@ -45,3 +45,22 @@ func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : f
 	new_camera.queue_free()
 	
 	GameData.player.freeze_controls(false)
+
+func reset_camera_on_player(time : float = 0.5) -> void:
+	var camera : Camera2D = get_viewport().get_camera_2d()
+	camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	if not camera:
+		return
+	
+	if camera.get_parent() == GameData.player:
+		return
+	
+	camera.reparent(GameData.player)
+	var tween : Tween = create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(camera, "position", Vector2.ZERO, time)
+	
+	await tween.finished
+	camera.process_mode = Node.PROCESS_MODE_INHERIT
