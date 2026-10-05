@@ -42,8 +42,8 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	
-	if controls_frozen:
-		return
+	#if controls_frozen:
+		#return
 	
 	# Variable Height Jump
 	if event.is_action_released("toggle_walk"):
@@ -78,9 +78,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# END DEBUG
 
 func _process(delta: float) -> void:
-	if controls_frozen:
-		velocity.x = 0
-		return
+	#if controls_frozen:
+		#velocity.x = 0
+		#return
 		
 	update_direction()
 	change_state( current_state.process(delta) )
@@ -140,21 +140,24 @@ func update_direction() -> void:
 	var y_axis : float = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
 	
-	if previous_direction.x != direction.x:
-		#attack_area.flip( direction.x )
-		if direction.x < 0:
-			#LEFT
-			sprite.flip_h = true
-			#attack_sprite.flip_h = true
-			#attack_sprite.position.x = -7
-		elif direction.x > 0:
-			#RIGHT
-			sprite.flip_h = false
-			#attack_sprite.flip_h = false
-			#attack_sprite.position.x = 7
+	set_direction()
 		
 		
 	#moving.emit(direction.x)
+
+func set_direction() -> void:
+	#if previous_direction.x != direction.x:
+		#attack_area.flip( direction.x )
+	if direction.x < 0:
+		#LEFT
+		sprite.flip_h = true
+		#attack_sprite.flip_h = true
+		#attack_sprite.position.x = -7
+	elif direction.x > 0:
+		#RIGHT
+		sprite.flip_h = false
+		#attack_sprite.flip_h = false
+		#attack_sprite.position.x = 7
 
 func _input_hint_changed(hint : String) -> void:
 	input_label.show()

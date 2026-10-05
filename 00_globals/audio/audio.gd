@@ -132,3 +132,7 @@ func ui_success() -> void:
 func ui_error() -> void:
 	play_ui_audio( ui_error_audio )
 #endregion
+
+func get_current_track() -> AudioStream:
+	var current_player : AudioStreamPlayer = get_music_player(current_track)
+	return current_player.stream
