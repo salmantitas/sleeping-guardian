@@ -76,9 +76,10 @@ func spawn_player() -> void:
 	var player : Player = PLAYER.instantiate()
 	get_tree().root.add_child(player)
 	player.global_position = player_marker.global_position
-	CameraController.set_camera(camera_2d)
 	GameData.player = player
-	camera_2d.reparent(player)
+	CameraController.set_camera(camera_2d)
+	CameraController.reset_camera_on_player()
+	#camera_2d.reparent(player)
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera_2d, "zoom", Vector2(2, 2), 1 )
 	player_marker.queue_free()
