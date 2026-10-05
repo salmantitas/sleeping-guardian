@@ -75,7 +75,7 @@ func physics_process(_delta: float) -> PlayerState:
 			return jump
 		return idle
 	
-	player.velocity.x = player.direction.x * player.move_speed
+	player.velocity.x = player.direction.x * player._get_move_speed()
 	return next_state
 
 func set_jump_frame() -> void:

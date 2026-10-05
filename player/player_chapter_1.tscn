@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="2_xkeke"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_5vlj5"]
 [ext_resource type="Script" uid="uid://ddf7r2550lue4" path="res://player/states/idle.gd" id="4_r1u67"]
-[ext_resource type="Script" uid="uid://df3mnc8sxd455" path="res://player/states/run.gd" id="5_6mrhh"]
+[ext_resource type="Script" uid="uid://df3mnc8sxd455" path="res://player/states/move.gd" id="5_6mrhh"]
 [ext_resource type="Script" uid="uid://dfycn207jkbpm" path="res://player/states/jump.gd" id="6_7rx6s"]
 [ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_ci03e"]
 [ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_0n02l"]
@@ -122,6 +122,7 @@ z_index = 1
 collision_layer = 32768
 collision_mask = 3
 script = ExtResource("1_u8n11")
+run_speed = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
 position = Vector2(0, -12)
@@ -175,7 +176,7 @@ collision_mask = 2
 unique_name_in_owner = true
 script = ExtResource("4_r1u67")
 
-[node name="Run" type="Node" parent="States" unique_id=728318086]
+[node name="Move" type="Node" parent="States" unique_id=728318086]
 unique_name_in_owner = true
 script = ExtResource("5_6mrhh")
 

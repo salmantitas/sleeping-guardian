@@ -13,8 +13,10 @@ extends CharacterBody2D
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 
 #region /// Export Variables
-@export var move_speed : float = 100
+@export var walk_speed : float = 50
+@export var run_speed : float = 50
 @export var max_fall_velocity : float = 600
+@export var walk_toggled : bool = true
 #endregion
 
 var controls_frozen : bool = false
@@ -42,6 +44,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if controls_frozen:
 		return
+	
+	# Variable Height Jump
+	if event.is_action_released("toggle_walk"):
+		walk_toggled = !walk_toggled
 	
 	# Variable Height Jump
 	if event.is_action_released("jump") and velocity.y < 0:
@@ -156,3 +162,9 @@ func _input_hint_changed(hint : String) -> void:
 
 func freeze_controls(freeze : bool = true) -> void:
 	controls_frozen = freeze
+
+func _get_move_speed() -> float:
+	if walk_toggled:
+		return walk_speed
+	else: 
+		return run_speed 

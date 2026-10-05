@@ -1,12 +1,14 @@
-class_name PlayerStateRun 
+class_name PlayerStateMove 
 extends PlayerState
 
 func init() -> void:
 	pass
 
 func enter() -> void:
-	player.animation_player.play("walk")
-	pass
+	if player.walk_toggled:
+		player.animation_player.play("walk")
+	else:
+		player.animation_player.play("run")
 	
 func exit() -> void:
 	pass
@@ -34,7 +36,7 @@ func process(_delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = player.direction.x * player.move_speed
+	player.velocity.x = player.direction.x * player._get_move_speed()
 	
 	if player.is_on_floor() == false:
 		return fall

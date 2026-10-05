@@ -8,7 +8,7 @@ var next_state : PlayerState
 # references to all states
 
 @onready var idle: Node = %Idle
-@onready var run: Node = %Run
+@onready var move: Node = %Move
 @onready var jump: Node = %Jump
 @onready var fall: Node = %Fall
 @onready var crouch: Node = %Crouch
