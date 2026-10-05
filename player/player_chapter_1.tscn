@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dfycn207jkbpm" path="res://player/states/jump.gd" id="6_7rx6s"]
 [ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_ci03e"]
 [ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_0n02l"]
+[ext_resource type="Script" uid="uid://cnhtoww7q2skq" path="res://player/states/cutscene.gd" id="9_xkeke"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 3.0
@@ -191,3 +192,7 @@ script = ExtResource("7_ci03e")
 [node name="Crouch" type="Node" parent="States" unique_id=989269399]
 unique_name_in_owner = true
 script = ExtResource("8_0n02l")
+
+[node name="Cutscene" type="Node" parent="States" unique_id=693616136]
+unique_name_in_owner = true
+script = ExtResource("9_xkeke")
