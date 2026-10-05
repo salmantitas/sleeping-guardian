@@ -1,0 +1,78 @@
+@tool
+class_name CutsceneActionPlayer extends CutsceneAction
+
+enum Method {DURATION, SPEED}
+
+@export var anim_name : String = "walk"
+@export_enum("left", "right") var finished_direction : String = "left"  
+@export var reset_camera_to_player : bool = true
+
+@export var timing_method : Method = Method.DURATION
+@export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
+@export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
+
+@export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
+@export_range(10, 1000, 1, "px/s") var move_speed : float = 100
+@export var scale_animation_with_movement : bool = true
+@export var animation_speed_factor : float = 100
+
+var start_location : Vector2 = Vector2.ZERO
+var target_location : Vector2 = Vector2.ZERO
+var move_direction : Vector2 = Vector2.ZERO
+var distance_to_target : float = 0
+
+func _ready() -> void:
+	target_location = global_position
+
+func play() -> void:
+	var player : Player = GameData.player
+	
+	start_location = player.global_position
+	
+	distance_to_target = start_location.distance_to(target_location)
+	move_direction = start_location.direction_to(move_direction)
+	
+	player.direction = move_direction
+	player.set_direction()
+	player.animation_player.play( anim_name )
+	
+	if reset_camera_to_player:
+		CameraController.reset_camera_on_player()
+	
+	if timing_method == Method.SPEED:
+		move_duration = distance_to_target / move_speed
+	else:
+		move_speed = distance_to_target / move_duration
+		
+	if scale_animation_with_movement:
+		var anim_speed_scale : float = move_speed / animation_speed_factor
+		player.animation_player.speed_scale = anim_speed_scale
+		
+	var tween : Tween = create_tween()
+	tween.set_ease(easing_method)
+	tween.set_trans(transition_type)
+	tween.tween_property(player, "global_position", target_location, move_duration)
+	
+	tween.tween_callback(_on_tween_finished)
+
+func _draw() -> void:
+	if Engine.is_editor_hint():
+		draw_circle( Vector2.ZERO, 3, Color.GREEN)
+		draw_circle( Vector2.ZERO, 10, Color(0, 1,0,0.5), false, 1.0 )
+
+func _on_tween_finished() -> void:
+	var player : Player = GameData.player
+	player.animation_player.speed_scale = 1
+	player.direction = get_facing_direction()
+	player.set_direction()
+	player.animation_player.play("idle")
+	finished.emit()
+
+func get_facing_direction() -> Vector2:
+	match finished_direction:
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+		_:
+			return Vector2.LEFT

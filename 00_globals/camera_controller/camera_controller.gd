@@ -4,7 +4,6 @@ signal camera_in_position
 
 var camera: Camera2D
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	SignalBus.camera_limit_updated.connect(_on_camera_limit_update)
@@ -47,11 +46,15 @@ func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : f
 	GameData.player.freeze_controls(false)
 
 func reset_camera_on_player(time : float = 0.5) -> void:
-	var camera : Camera2D = get_viewport().get_camera_2d()
+	if camera:
+		pass
+	else:
+		camera = get_viewport().get_camera_2d()
+	
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	if not camera:
-		return
+	#if not camera:
+		#return
 	
 	if camera.get_parent() == GameData.player:
 		return

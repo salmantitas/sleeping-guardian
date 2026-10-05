@@ -3,14 +3,13 @@
 class_name DialogueSystemNode
 extends CanvasLayer
 
+signal started
 signal finished
 signal letter_added(letter : String)
 
-signal dialogue_started(anim_name : String)
-signal dialogue_ended(anim_name : String)
-
 var is_active : bool = false
 var text_in_progress : bool = false
+var watching_cutscene : bool = false
 
 var text_speed : float = 0.02
 var text_length : int = 0
@@ -42,6 +41,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_active == false:
 		return
 	
+	if watching_cutscene:
+		skip_cutscene()
+	
 	if (
 		event.is_action_pressed("action") or
 		event.is_action_pressed("ui_accept")
@@ -55,40 +57,62 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		#check_for_quests()
 		
-		dialogue_item_index += 1
-		
-		if dialogue_item_index < dialogue_items.size():
-			start_dialogue()
-		else:
-			hide_dialogue()
-		
+		advance_dialogue()
+
+func advance_dialogue() -> void:
+	dialogue_item_index += 1
+	if dialogue_item_index < dialogue_items.size():
+		start_dialogue()
+	else:
+		hide_dialogue()	
 
 func show_dialogue( items : Array[DialogueItem] ) -> void:
 	is_active = true
-	dialogue_ui.show()
+	
+	if items:
+		if items[0] is DialogueCutscene:
+			dialogue_ui.hide()
+		else:	
+			dialogue_ui.show()
+		for i in items:
+			if i is DialogueCutscene:
+				$CutsceneUI/AnimationPlayer.play("start")
+	
 	dialogue_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	dialogue_items = items
 	dialogue_item_index = 0
 	
 	get_tree().paused = true
+	#started.emit()
 	await get_tree().process_frame
-	start_dialogue()
+	
+	if dialogue_items.size() != 0:
+		start_dialogue()
+	else:
+		hide_dialogue()		
 	
 func hide_dialogue() -> void:
 	var _d : DialogueItem = dialogue_items[dialogue_item_index - 1]
-	play_end_animation(_d)
+	#play_end_animation(_d)
 	is_active = false
 	dialogue_ui.hide()
 	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().paused = false
 	finished.emit()
+	
+	CameraController.reset_camera_on_player()
+	$CutsceneUI/AnimationPlayer.play("end")
 
 func start_dialogue() -> void:
 	show_next_dialogue_button(false)
 	var _d : DialogueItem = dialogue_items[dialogue_item_index]
-	set_dialogue_data(_d)
-	play_start_animation(_d)
+	
+	if _d is DialogueText:
+		set_dialogue_data(_d)
+	elif _d is DialogueCutscene:
+		start_dialogue_cutscene(_d)
+	#play_start_animation(_d)
 	
 	content.visible_characters = 0
 	text_length = content.get_total_character_count()
@@ -103,6 +127,17 @@ func show_next_dialogue_button(_is_visible : bool = true) -> void:
 	else:
 		next_label.text = "EXIT"
 
+func start_dialogue_cutscene(_d : DialogueCutscene) -> void:
+	watching_cutscene = true
+	_d.play()
+	dialogue_ui.hide()
+	
+	await _d.finished
+	
+	dialogue_ui.show()
+	watching_cutscene = false
+	advance_dialogue()
+
 func set_dialogue_data(d : DialogueItem) -> void:
 	if d is DialogueText:
 		content.text = d.text
@@ -110,22 +145,14 @@ func set_dialogue_data(d : DialogueItem) -> void:
 	portrait_sprite.audio_pitch_base = d.npc_info.dialogue_audio_pitch
 	name_label.text = d.npc_info.npc_name
 
-func play_start_animation(d : DialogueItem) -> void:
-	if d.start_anim == "":
-		return
-	
-	dialogue_started.emit(d.start_anim)
-
-func play_end_animation(d : DialogueItem) -> void:
-	if d.end_anim == "":
-		return
-	
-	dialogue_ended.emit(d.end_anim)
-
 func check_for_quests() -> void:
 	var quest_index : int = dialogue_items[dialogue_item_index].quest_index
 	if quest_index > 0:
 		QuestManager.update_quest(quest_index)
+
+func skip_cutscene() -> void:
+	# todo
+	return
 
 func start_timer() -> void:
 	timer.wait_time = text_speed
@@ -135,7 +162,6 @@ func start_timer() -> void:
 	elif ', '.contains(_char):
 		timer.wait_time *= 2
 	timer.start()
-
 
 func _on_timer_timeout() -> void:
 	content.visible_characters += 1

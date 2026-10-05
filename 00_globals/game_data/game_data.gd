@@ -8,7 +8,7 @@ var player : Player
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	chapters_dictionary = {
-		1 : "uid://gna07xqicnug"
+		1 : "uid://rwsyx4kgo5hu"
 	}
 
 func get_next_scene_uid() -> String:

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ccx1su2kb8vm4"]
+
+[ext_resource type="Script" uid="uid://ujxujxqvyl81" path="res://general/cutscene_trigger/cutscene_trigger.gd" id="1_fbo37"]
+
+[node name="AreaTrigger" type="Area2D" unique_id=1663972647]
+collision_layer = 0
+collision_mask = 32768
+script = ExtResource("1_fbo37")

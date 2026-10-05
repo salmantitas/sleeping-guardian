@@ -5,6 +5,8 @@ extends Node2D
 @export var player_version : String
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
+@export var spawn_visibility : bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -14,16 +16,17 @@ func _ready() -> void:
 		return
 	
 	visible = false
+
+	await get_tree().process_frame
 	
-	var c : CutsceneManager = get_parent().get_node("CutsceneManager")
+	spawn_player()
+	
+	var c : CutsceneTrigger = get_parent().get_node("IntroCutscene")
 	
 	if c != null:
 		if c.spawns_player:
 			return
 
-	await get_tree().process_frame
-	
-	spawn_player()
 	assign_camera()
 
 func spawn_player() -> void:
@@ -36,14 +39,14 @@ func spawn_player() -> void:
 		else:
 			player = load(player_version).instantiate()
 		GameData.player = player
-
+		player.visible = spawn_visibility
 		get_tree().root.add_child(GameData.player)
 	# Position player in the level
 	GameData.player.global_position = self.global_position
 
 func assign_camera() -> void:
 	if CameraController.camera == null:
-		var new_cam = Camera2D.new()
+		var new_cam : Camera2D = Camera2D.new()
 		add_child(new_cam)
 		CameraController.camera = new_cam
 		

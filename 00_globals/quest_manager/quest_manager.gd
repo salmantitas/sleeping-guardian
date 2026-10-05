@@ -37,7 +37,7 @@ func complete_quest() -> void:
 	animation_player.play("quest_completed")
 	animation_player.animation_finished.connect(_on_quest_completed_animation)
 	
-func _on_quest_completed_animation(name : String) -> void:
+func _on_quest_completed_animation(_name : String) -> void:
 	update_quest()
 	animation_player.animation_finished.disconnect(_on_quest_completed_animation)
 

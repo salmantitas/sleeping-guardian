@@ -12,6 +12,7 @@ var next_state : PlayerState
 @onready var jump: Node = %Jump
 @onready var fall: Node = %Fall
 @onready var crouch: Node = %Crouch
+@onready var cutscene: PlayerStateCutscene = %Cutscene
 
 #endregion
 

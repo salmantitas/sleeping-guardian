@@ -38,7 +38,7 @@ func _ready() -> void:
 	area_2d.body_exited.connect(_player_exited)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not player_inside:
 		return
 	
