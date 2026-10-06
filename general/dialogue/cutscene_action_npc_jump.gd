@@ -14,6 +14,7 @@ enum Method {DURATION, SPEED}
 @export var animation_speed_factor : float = 40
 
 @export var wait_frames : int = 20
+@export var mask_reactivation_distance : float = 10
 
 var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
@@ -59,7 +60,7 @@ func get_move_direction() -> void:
 		move_direction = npc.global_position.direction_to( target_location )
 
 func calculate_distance_to_target() -> float:
-	return npc.global_position.distance_to(target_location)
+	return abs(npc.global_position.y - target_location.y)
 
 func do_jump() -> void:
 	npc.velocity.y = -jump_velocity
@@ -73,9 +74,10 @@ func _on_tween_finished() -> void:
 	npc.velocity.y = npc.get_gravity().y
 	
 	while not npc.is_on_floor():
-		await get_tree().process_frame
-		if calculate_distance_to_target() < 10:
+		if calculate_distance_to_target() <= mask_reactivation_distance:
 			npc.set_collision_mask_value(2, true)
+		await get_tree().process_frame
+		
 	
 	for i in wait_frames:
 		await get_tree().process_frame
