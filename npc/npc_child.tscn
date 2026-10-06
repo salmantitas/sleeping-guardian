@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_a2l40"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_lh73w"]
-[ext_resource type="Texture2D" uid="uid://diu2sfmyjwpcc" path="res://npc/bestie_chapter_1.png" id="3_a2l40"]
+[ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_a2l40"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 3.0
@@ -55,7 +55,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [9, 10, 11, 12, 13, 14, 15, 16]
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3i1kj"]

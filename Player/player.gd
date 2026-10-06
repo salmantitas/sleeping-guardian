@@ -14,12 +14,12 @@ extends CharacterBody2D
 
 #region /// Export Variables
 @export var walk_speed : float = 50
-@export var run_speed : float = 50
+@export var run_speed : float = 100
 @export var max_fall_velocity : float = 600
 @export var walk_toggled : bool = true
 #endregion
 
-var controls_frozen : bool = false
+#var controls_frozen : bool = false
 
 #region /// State Machine Variables
 var states : Array[PlayerState]
@@ -163,8 +163,8 @@ func _input_hint_changed(hint : String) -> void:
 	input_label.show()
 	input_label.text = hint
 
-func freeze_controls(freeze : bool = true) -> void:
-	controls_frozen = freeze
+#func freeze_controls(freeze : bool = true) -> void:
+	#controls_frozen = freeze
 
 func _get_move_speed() -> float:
 	if walk_toggled:
