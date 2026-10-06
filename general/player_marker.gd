@@ -7,6 +7,8 @@ extends Node2D
 
 @export var spawn_visibility : bool = true
 
+@export var facing_right : bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -40,9 +42,16 @@ func spawn_player() -> void:
 			player = load(player_version).instantiate()
 		GameData.player = player
 		player.visible = spawn_visibility
+		
 		get_tree().root.add_child(GameData.player)
+		
+		if not facing_right:
+			player.direction = Vector2.LEFT
+			player.set_direction()
 	# Position player in the level
 	GameData.player.global_position = self.global_position
+	
+	
 
 func assign_camera() -> void:
 	if CameraController.camera == null:
