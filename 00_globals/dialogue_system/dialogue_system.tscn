@@ -283,22 +283,21 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -144.0
+offset_top = -90.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = SubResource("GradientTexture2D_niyg4")
 
 [node name="PanelContainer" type="PanelContainer" parent="DialogueUI" unique_id=48172493]
+modulate = Color(1, 1, 1, 0.90000004)
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -399.0
-offset_top = -81.0
-offset_right = -15.0
-offset_bottom = -17.0
+anchors_preset = -1
+anchor_left = 0.937
+anchor_top = 0.944
+anchor_right = 0.968
+anchor_bottom = 0.944
+offset_left = -384.0
+offset_top = -48.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_niyg4")
@@ -306,6 +305,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_niyg4")
 [node name="RichTextLabel" type="RichTextLabel" parent="DialogueUI/PanelContainer" unique_id=1565047657]
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
 bbcode_enabled = true
 text = "[wave]WAKE UP![/wave]"
 visible_characters_behavior = 1
@@ -313,12 +317,14 @@ visible_characters_behavior = 1
 [node name="Label" type="Label" parent="DialogueUI" unique_id=302870033]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.028
-anchor_top = 0.622
-anchor_right = 0.1
+anchor_left = 0.139
+anchor_top = 0.702
+anchor_right = 0.147
 anchor_bottom = 0.722
 offset_right = 40.0
 offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 text = "NAME"
 
 [node name="PortraitSprite" type="Sprite2D" parent="DialogueUI" unique_id=1777515097]
@@ -337,9 +343,9 @@ bus = &"SFX"
 
 [node name="DialogueProgressIndicator" type="PanelContainer" parent="DialogueUI" unique_id=1583317657]
 layout_mode = 0
-offset_left = 435.0
+offset_left = 453.0
 offset_top = 244.0
-offset_right = 475.0
+offset_right = 471.0
 offset_bottom = 260.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_y6lxr")
 
@@ -347,7 +353,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_y6lxr")
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 8
-text = "NEXT"
+text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -43,6 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if watching_cutscene:
 		skip_cutscene()
+		return
 	
 	if (
 		event.is_action_pressed("action") or
@@ -122,10 +123,7 @@ func start_dialogue() -> void:
 
 func show_next_dialogue_button(_is_visible : bool = true) -> void:
 	dialogue_progress_indicator.visible = _is_visible
-	if (dialogue_item_index + 1) < dialogue_items.size():
-		next_label.text = "NEXT"
-	else:
-		next_label.text = "EXIT"
+	next_label.text = "E"  # set to action button
 
 func start_dialogue_cutscene(_d : DialogueCutscene) -> void:
 	watching_cutscene = true
