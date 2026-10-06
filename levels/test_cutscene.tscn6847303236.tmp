@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b8ilym3doy6e2"]
+
+[ext_resource type="PackedScene" uid="uid://cgxukcrs50scw" path="res://levels/background/village_tiles.tscn" id="1_jc37q"]
+[ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_o8qt1"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="6_jsgwq"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="7_7stgl"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="8_o8qt1"]
+[ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="9_jc37q"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_jsgwq"]
+[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="10_3p7dg"]
+[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="12_jsgwq"]
+
+[sub_resource type="Animation" id="Animation_o8qt1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_au4q7"]
+resource_name = "fade_to_black"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.5]
+}
+
+[sub_resource type="Animation" id="Animation_jsgwq"]
+resource_name = "fade_to_normal"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3p7dg"]
+_data = {
+&"RESET": SubResource("Animation_o8qt1"),
+&"fade_to_black": SubResource("Animation_au4q7"),
+&"fade_to_normal": SubResource("Animation_jsgwq")
+}
+
+[node name="TestCutscene" type="Node2D" unique_id=1029720771]
+
+[node name="VillageTiles" parent="." unique_id=1593090514 instance=ExtResource("1_jc37q")]
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=1687233382]
+z_index = 256
+position = Vector2(0, 70)
+script = ExtResource("5_o8qt1")
+width = 728
+height = 216
+metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
+
+[node name="PlayerMarker" parent="." unique_id=532627325 instance=ExtResource("6_jsgwq")]
+position = Vector2(217, 260)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=540644982]
+
+[node name="Npc" parent="NPCs" unique_id=149670502 instance=ExtResource("7_7stgl")]
+position = Vector2(249, 255.99248)
+
+[node name="DialogueInteractions" parent="NPCs/Npc" unique_id=684919507 instance=ExtResource("8_o8qt1")]
+
+[node name="DialogueCutscene_Jump" type="Node" parent="NPCs/Npc/DialogueInteractions" unique_id=1270464176]
+script = ExtResource("9_jsgwq")
+npc_info = ExtResource("10_3p7dg")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCJump" type="Node2D" parent="NPCs/Npc/DialogueInteractions/DialogueCutscene_Jump" unique_id=1986698769 node_paths=PackedStringArray("npc")]
+position = Vector2(173, 250)
+script = ExtResource("9_jc37q")
+npc = NodePath("../../..")
+metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+
+[node name="CutsceneActionNPCJump2" type="Node2D" parent="NPCs/Npc/DialogueInteractions/DialogueCutscene_Jump" unique_id=1229226815 node_paths=PackedStringArray("npc")]
+position = Vector2(266, 252)
+script = ExtResource("9_jc37q")
+npc = NodePath("../../..")
+metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+
+[node name="Npc2" parent="NPCs" unique_id=337292789 instance=ExtResource("7_7stgl")]
+position = Vector2(81, 257)
+
+[node name="DialogueInteractions" parent="NPCs/Npc2" unique_id=1169804403 instance=ExtResource("8_o8qt1")]
+
+[node name="DialogueCutscene_Move" type="Node" parent="NPCs/Npc2/DialogueInteractions" unique_id=1841996469]
+script = ExtResource("9_jsgwq")
+npc_info = ExtResource("10_3p7dg")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="NPCs/Npc2/DialogueInteractions/DialogueCutscene_Move" unique_id=1653690443 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(126, 249)
+script = ExtResource("12_jsgwq")
+timing_method = 2
+object_to_move = NodePath("../../..")
+move_speed = 50.0
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=356266860]
+libraries/ = SubResource("AnimationLibrary_3p7dg")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1674951681]
+energy = 0.0
+blend_mode = 1

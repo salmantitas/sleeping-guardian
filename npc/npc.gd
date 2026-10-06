@@ -18,6 +18,8 @@ var do_behavior : bool = true
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
+var interaction_finished_override
+
 #var target : Vector2
 
 func _ready() -> void:
@@ -26,18 +28,32 @@ func _ready() -> void:
 		return
 	gather_interactibles()
 	do_behavior_enabled.emit()
+	
+	interaction_finished_override = func() -> void :
+		pass
 
 func setup_npc() -> void:
 	if npc_resource:
 		if sprite_2d:
 			sprite_2d.texture = npc_resource.sprite
 
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	if name == "Lavender":
+		print(animation_player.current_animation_position)
+	
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	# Add the gravity.
 	if not is_on_floor() and gravity_affected:
 		velocity += get_gravity() * delta
 	
 	move_and_slide()
+	
+	
 
 func update_animation() -> void:
 	animation_player.play( state )
@@ -68,6 +84,7 @@ func _on_interaction_finished() -> void:
 	update_animation()
 	do_behavior = true
 	do_behavior_enabled.emit()
+	interaction_finished_override.call()
 
 func _set_npc_resource(_npc : NPCResource) -> void:
 	npc_resource = _npc
