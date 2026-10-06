@@ -1,6 +1,8 @@
 extends Node
 
+signal camera_pan_started
 signal camera_in_position
+signal camera_pan_ended
 
 var camera: Camera2D
 
@@ -28,7 +30,8 @@ func _on_camera_limit_update(camera : Camera2D) -> void:
 	set_zoom(new_scale)
 
 func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : float = 1) -> void:
-	GameData.player.freeze_controls()
+	camera_pan_started.emit()
+	#GameData.player.freeze_controls()
 	var new_camera : Camera2D = camera.duplicate()
 	new_camera.global_position = camera.global_position
 	add_child(new_camera)
@@ -43,7 +46,8 @@ func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : f
 	camera.make_current()
 	new_camera.queue_free()
 	
-	GameData.player.freeze_controls(false)
+	camera_pan_ended.emit()
+	#GameData.player.freeze_controls(false)
 
 func reset_camera_on_player(time : float = 0.5) -> void:
 	if camera:

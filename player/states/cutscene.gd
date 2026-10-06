@@ -2,8 +2,10 @@ class_name PlayerStateCutscene
 extends PlayerState
 
 func init() -> void:
-	DialogueSystem.started.connect(_on_dialogue_started)
-	DialogueSystem.finished.connect(_on_dialogue_finished)
+	DialogueSystem.started.connect(_on_cutscene_started)
+	DialogueSystem.finished.connect(_on_cutscene_finished)
+	CameraController.camera_pan_started.connect(_on_cutscene_started)
+	CameraController.camera_pan_ended.connect(_on_cutscene_finished)
 
 func enter() -> void:
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -29,8 +31,8 @@ func physics_process(_delta: float) -> PlayerState:
 		
 	return next_state
 
-func _on_dialogue_started() -> void:
+func _on_cutscene_started() -> void:
 	player.change_state(self)
 
-func _on_dialogue_finished() -> void:
+func _on_cutscene_finished() -> void:
 	player.change_state(idle)
