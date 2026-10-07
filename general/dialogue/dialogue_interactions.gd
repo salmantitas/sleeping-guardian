@@ -14,7 +14,7 @@ var dialogue_items : Array[DialogueItem]
 
 # 2 vars for quest_indexing. One as a pre_requisite.
 @export var quest_prerequisite : int = -1
-@export var quest_index : int = -1
+@export var next_quest_index : int = -1
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -52,7 +52,7 @@ func _on_area_entered(_area : Area2D) -> void:
 	
 	show()
 	
-	if quest_prerequisite == -1:
+	if quest_prerequisite == -1: #No prerequisites, can be interacted whenever
 		animation_player.play("show")
 		SignalBus.input_hint_changed.emit("E")
 		SignalBus.player_interacted.connect( _player_interacted)
@@ -111,8 +111,9 @@ func _check_for_dialogue_items() -> bool:
 func _on_dialog_finished() -> void:
 	DialogueSystem.finished.disconnect(_on_dialog_finished)
 	finished.emit()
-	if quest_index > 0:
-		QuestManager.update_quest()
+	if next_quest_index > 0:
+		
+		QuestManager.update_quest(next_quest_index)
 		animation_player.play("hide")
 		enabled = false
 		await animation_player.animation_finished

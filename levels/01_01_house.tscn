@@ -446,7 +446,7 @@ tile_set = ExtResource("1_uiejl")
 
 [node name="Door" parent="RoomLayout" unique_id=663190247 instance=ExtResource("2_5jakh")]
 position = Vector2(39, 316)
-quest_prerequisite = 2
+quest_prerequisite = 10
 
 [node name="DialogueInteractions" parent="RoomLayout/Door" unique_id=684919507 instance=ExtResource("3_h3fg3")]
 position = Vector2(-4, 8)
@@ -454,13 +454,23 @@ quest_prerequisite = 0
 
 [node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions" unique_id=871577697]
 script = ExtResource("4_3x1vv")
+text = "I should talk to Mother and take my sword first."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions3" parent="RoomLayout/Door" unique_id=2042343200 instance=ExtResource("3_h3fg3")]
+position = Vector2(-4, 8)
+quest_prerequisite = 1
+
+[node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions3" unique_id=1733080155]
+script = ExtResource("4_3x1vv")
 text = "I should talk to Mother before leaving."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueInteractions2" parent="RoomLayout/Door" unique_id=551815064 instance=ExtResource("3_h3fg3")]
 position = Vector2(-4, 8)
-quest_prerequisite = 1
+quest_prerequisite = 2
 
 [node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions2" unique_id=2023137681]
 script = ExtResource("4_3x1vv")
@@ -469,9 +479,8 @@ npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("6_t1luq")]
-visible = false
 position = Vector2(24, 308)
-target_level = "uid://dlej1l17r6itt"
+target_level = "uid://cgka6y12mdsek"
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1048534341]
 script = ExtResource("7_0cluf")
@@ -560,53 +569,6 @@ npc_resource = ExtResource("12_t1alf")
 [node name="Mother" parent="NPCs" unique_id=149670502 instance=ExtResource("15_11kso")]
 position = Vector2(128, 319.99136)
 
-[node name="DialogueArea" parent="NPCs/Mother" unique_id=575631839 instance=ExtResource("3_h3fg3")]
-quest_prerequisite = 0
-quest_index = 1
-
-[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=710494666]
-script = ExtResource("4_3x1vv")
-text = "Good morning, sweetie! "
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1887090560]
-script = ExtResource("4_3x1vv")
-text = "Morning, mum..."
-npc_info = ExtResource("5_c5r8j")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=671163979]
-script = ExtResource("4_3x1vv")
-text = "Did you sleep well?"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=712611361]
-script = ExtResource("4_3x1vv")
-text = "Mostly. I have to go."
-npc_info = ExtResource("5_c5r8j")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1110892824]
-script = ExtResource("4_3x1vv")
-text = "Bestie's waiting for me."
-npc_info = ExtResource("5_c5r8j")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=2141077177]
-script = ExtResource("4_3x1vv")
-text = "Sure. Be back before breakfast!"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1280589803]
-script = ExtResource("4_3x1vv")
-text = "I probably don't have to remind you."
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueArea" unique_id=1263105065]
-script = ExtResource("4_3x1vv")
-text = "But don't forget to take your sword."
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
 [node name="NpcWanderAroundBehavior" parent="NPCs/Mother" unique_id=1997067265 instance=ExtResource("16_r7t7l")]
 return_time = 10.0
 return_speed = 60.0
@@ -615,18 +577,102 @@ wander_speed = 30.0
 wander_duration = 2.0
 idle_duration = 2.0
 
-[node name="DialogueInteractions" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("3_h3fg3")]
-quest_prerequisite = 1
+[node name="DialogueInteractions1" parent="NPCs/Mother" unique_id=575631839 instance=ExtResource("3_h3fg3")]
+quest_prerequisite = 0
+next_quest_index = 2
 
-[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1739803138]
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=710494666]
+script = ExtResource("4_3x1vv")
+text = "Good morning, sweetie! "
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1887090560]
+script = ExtResource("4_3x1vv")
+text = "Morning, mum..."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=671163979]
+script = ExtResource("4_3x1vv")
+text = "Did you sleep well?"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=712611361]
+script = ExtResource("4_3x1vv")
+text = "Mostly. I have to go."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1110892824]
+script = ExtResource("4_3x1vv")
+text = "Bestie's waiting for me."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=2141077177]
+script = ExtResource("4_3x1vv")
+text = "Sure. Be back before breakfast!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1280589803]
+script = ExtResource("4_3x1vv")
+text = "I probably don't have to remind you."
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1263105065]
+script = ExtResource("4_3x1vv")
+text = "But don't forget to take your sword."
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions4" parent="NPCs/Mother" unique_id=2010168071 instance=ExtResource("3_h3fg3")]
+quest_prerequisite = 1
+next_quest_index = 10
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=626621361]
+script = ExtResource("4_3x1vv")
+text = "Good morning, sweetie! "
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=829132016]
+script = ExtResource("4_3x1vv")
+text = "Morning, mum..."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1822349443]
+script = ExtResource("4_3x1vv")
+text = "Did you sleep well?"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1489019922]
+script = ExtResource("4_3x1vv")
+text = "Mostly. I have to go."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1159240269]
+script = ExtResource("4_3x1vv")
+text = "Bestie's waiting for me."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=598011392]
+script = ExtResource("4_3x1vv")
+text = "Sure. Be back before breakfast!"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("3_h3fg3")]
+quest_prerequisite = 2
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1739803138]
 script = ExtResource("4_3x1vv")
 text = "Go on, get your sword."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1849062221 instance=ExtResource("3_h3fg3")]
-quest_prerequisite = 2
+[node name="DialogueInteractions3" parent="NPCs/Mother" unique_id=1849062221 instance=ExtResource("3_h3fg3")]
+quest_prerequisite = 10
 
-[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1029675428]
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions3" unique_id=1029675428]
 script = ExtResource("4_3x1vv")
 text = "Go on, on your way now!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
@@ -635,13 +681,15 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="Sword" parent="Interactibles" unique_id=809309942 instance=ExtResource("17_h8ake")]
 position = Vector2(135, 220)
-quest_prerequisite = 1
+quest_prerequisite = 2
 request_camera_focus = true
+freeing_condition = Array[int]([1, 10])
 
 [node name="WoodenSword" parent="Interactibles/Sword" unique_id=1547332360 instance=ExtResource("3_h3fg3")]
 visible = false
 position = Vector2(0, 15)
 quest_prerequisite = 0
+next_quest_index = 1
 
 [node name="DialogueText" type="Node" parent="Interactibles/Sword/WoodenSword" unique_id=1448614536]
 script = ExtResource("4_3x1vv")
@@ -649,11 +697,17 @@ text = "It's a wooden sword. My training sword."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
+[node name="DialogueText2" type="Node" parent="Interactibles/Sword/WoodenSword" unique_id=9811620]
+script = ExtResource("4_3x1vv")
+text = "I should take it."
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
 [node name="WoodenSword2" parent="Interactibles/Sword" unique_id=1057516622 instance=ExtResource("3_h3fg3")]
 visible = false
 position = Vector2(0, 15)
-quest_prerequisite = 1
-quest_index = 2
+quest_prerequisite = 2
+next_quest_index = 10
 
 [node name="DialogueText" type="Node" parent="Interactibles/Sword/WoodenSword2" unique_id=1462709096]
 script = ExtResource("4_3x1vv")
