@@ -19,7 +19,7 @@ extends CharacterBody2D
 @export var walk_toggled : bool = true
 #endregion
 
-#var controls_frozen : bool = false
+var controls_frozen : bool = false
 
 #region /// State Machine Variables
 var states : Array[PlayerState]
@@ -38,12 +38,16 @@ var gravity_multiplier : float = 1
 func _ready() -> void:
 	initialize_states()
 	input_label.hide()
+	
+	DialogueSystem.started.connect(_on_dialogue_started)
+	DialogueSystem.finished.connect(_on_dialogue_finished)
+	
 	#SignalBus.input_hint_changed.connect(_input_hint_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	
-	#if controls_frozen:
-		#return
+	if controls_frozen:
+		return
 	
 	# Variable Height Jump
 	if event.is_action_released("toggle_walk"):
@@ -78,9 +82,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# END DEBUG
 
 func _process(delta: float) -> void:
-	#if controls_frozen:
-		#velocity.x = 0
-		#return
+	if controls_frozen:
+		velocity.x = 0
+		return
 		
 	update_direction()
 	change_state( current_state.process(delta) )
@@ -171,3 +175,9 @@ func _get_move_speed() -> float:
 		return walk_speed
 	else: 
 		return run_speed 
+
+func _on_dialogue_started() -> void:
+	controls_frozen = true
+	
+func _on_dialogue_finished() -> void:
+	controls_frozen = false
