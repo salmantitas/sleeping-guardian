@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2m07528ynifn"]
+
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_35smu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("1_35smu")
+region = Rect2(224, 240, 16, 16)
+
+[node name="Box" type="Sprite2D" unique_id=2052664441]
+texture = SubResource("AtlasTexture_xrivr")

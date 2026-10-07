@@ -9,6 +9,11 @@
 [ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_ci03e"]
 [ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_0n02l"]
 [ext_resource type="Script" uid="uid://cnhtoww7q2skq" path="res://player/states/cutscene.gd" id="9_xkeke"]
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="10_5vlj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
+atlas = ExtResource("10_5vlj5")
+region = Rect2(211, 176, 9, 16)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 3.0
@@ -125,6 +130,13 @@ collision_mask = 3
 script = ExtResource("1_u8n11")
 walk_speed = 60.0
 run_speed = 90.0
+
+[node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
+
+[node name="SwordSprite" type="Sprite2D" parent="SwordPivot" unique_id=190483559]
+position = Vector2(-0.99999976, -10)
+rotation = -0.705113
+texture = SubResource("AtlasTexture_xkeke")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
 position = Vector2(0, -12)

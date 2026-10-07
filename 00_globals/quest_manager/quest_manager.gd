@@ -21,19 +21,27 @@ func setup_quests() -> void:
 	
 	var description1 : String = "Go out and meet Bestie"
 	var description2 : String = "Take your sword"
-	var not_started : int = 0 # Needs to take sword and talk to mom
-	var sword_taken : int = 1
-	var spoken_to_mum : int = 2
-	var out_of_house : int = 10
+	var quest_not_started : int = 0 # Needs to take sword and talk to mom
+	var quest_sword_taken : int = 1
+	var quest_spoken_to_mum : int = 2
+	var quest_out_of_house : int = 10
+	var quest_go_to_forest : int = 20
+	var quest_forest_blocked : int = 30
+	var quest_got_across : int = 40
 	
 	main_quests = {
-		not_started: description1,
-		sword_taken: description1,
-		spoken_to_mum: description2,
-		out_of_house : description1
+		quest_not_started: description1,
+		quest_sword_taken: description1,
+		quest_spoken_to_mum: description2,
+		quest_out_of_house : description1,
+		quest_go_to_forest: "Go to the forest",
+		quest_forest_blocked: "Find a way into the forest",
+		quest_got_across: "Go to the forest"
 	}
 
 func update_quest(new_quest_index : int) -> void:
+	if new_quest_index == main_quest_index:
+		return
 	#if new_quest_index == 0:
 		#main_quest_index += 1
 	#else: 

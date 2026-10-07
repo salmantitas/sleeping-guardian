@@ -39,6 +39,10 @@ func _ready() -> void:
 	initialize_states()
 	input_label.hide()
 	
+	if QuestManager.main_quest_index == 0:
+		$SwordPivot.hide()
+	
+	QuestManager.quest_updated.connect(_on_quest_updated)
 	DialogueSystem.started.connect(_on_dialogue_started)
 	DialogueSystem.finished.connect(_on_dialogue_finished)
 	
@@ -155,11 +159,13 @@ func set_direction() -> void:
 	if direction.x < 0:
 		#LEFT
 		sprite.flip_h = true
+		$SwordPivot.scale.x = -1
 		#attack_sprite.flip_h = true
 		#attack_sprite.position.x = -7
 	elif direction.x > 0:
 		#RIGHT
 		sprite.flip_h = false
+		$SwordPivot.scale.x = 1
 		#attack_sprite.flip_h = false
 		#attack_sprite.position.x = 7
 
@@ -169,6 +175,10 @@ func _input_hint_changed(hint : String) -> void:
 
 #func freeze_controls(freeze : bool = true) -> void:
 	#controls_frozen = freeze
+
+func _on_quest_updated() -> void:
+	if QuestManager.main_quest_index == 1 or QuestManager.main_quest_index == 10:
+		$SwordPivot.show()
 
 func _get_move_speed() -> float:
 	if walk_toggled:

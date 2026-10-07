@@ -8,6 +8,7 @@ extends Node2D
 @export var spawn_visibility : bool = true
 
 @export var facing_right : bool = true
+@export var quest : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -51,6 +52,8 @@ func spawn_player() -> void:
 	# Position player in the level
 	GameData.player.global_position = self.global_position
 	
+	if quest != 0:
+		QuestManager.update_quest(quest)
 	
 
 func assign_camera() -> void:

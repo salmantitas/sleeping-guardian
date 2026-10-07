@@ -13,7 +13,8 @@ signal finished
 var dialogue_items : Array[DialogueItem]
 
 # 2 vars for quest_indexing. One as a pre_requisite.
-@export var quest_prerequisite : int = -1
+@export var quest_prerequisites : Array[int] = [-1]
+#@export var quest_prerequisite : int = -1
 @export var next_quest_index : int = -1
 
 func _ready() -> void:
@@ -52,15 +53,16 @@ func _on_area_entered(_area : Area2D) -> void:
 	
 	show()
 	
-	if quest_prerequisite == -1: #No prerequisites, can be interacted whenever
+	if quest_prerequisites[0] == -1:
+	#if quest_prerequisite == -1: #No prerequisites, can be interacted whenever
 		animation_player.play("show")
 		SignalBus.input_hint_changed.emit("E")
 		SignalBus.player_interacted.connect( _player_interacted)
-	elif quest_prerequisite == QuestManager.main_quest_index:
+	elif check_prereqs_met():
 		animation_player.play("show")
 		SignalBus.input_hint_changed.emit("E")
 		SignalBus.player_interacted.connect( _player_interacted)
-	elif quest_prerequisite < QuestManager.main_quest_index:
+	elif prereqs_past():
 		queue_free()
 
 func _player_interacted(_s : String) -> void:
@@ -115,8 +117,29 @@ func _on_dialog_finished() -> void:
 		
 		QuestManager.update_quest(next_quest_index)
 		animation_player.play("hide")
-		enabled = false
 		await animation_player.animation_finished
-		SignalBus.player_interacted.disconnect( _player_interacted)
 		SignalBus.input_hint_changed.emit("")
-		queue_free()
+		if quest_prerequisites[0] > -1:
+			if prereqs_past():
+				enabled = false
+				SignalBus.player_interacted.disconnect( _player_interacted)
+				queue_free()
+
+func check_prereqs_met() -> bool:
+	var prereqs_met : bool = false
+	
+	for prereq in quest_prerequisites:
+		if QuestManager.main_quest_index == prereq:
+			prereqs_met = true
+			break
+	
+	return prereqs_met
+
+func prereqs_past() -> bool:
+	var prereqs_past : bool = false
+	
+	for prereq in quest_prerequisites:
+		if QuestManager.main_quest_index > prereq:
+			prereqs_past = prereqs_past and true
+	
+	return prereqs_past

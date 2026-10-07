@@ -2,10 +2,10 @@
 
 [node name="ParallaxFog" type="Parallax2D" unique_id=119102692]
 repeat_size = Vector2(480, 270)
-repeat_times = 3
+repeat_times = 2
 
 [node name="Fog" type="ColorRect" parent="." unique_id=1186237126]
 custom_minimum_size = Vector2(480, 270)
 offset_right = 480.0
 offset_bottom = 270.0
-color = Color(1, 1, 1, 0.039215688)
+color = Color(0.9, 0.9, 0.9, 0.019607844)
