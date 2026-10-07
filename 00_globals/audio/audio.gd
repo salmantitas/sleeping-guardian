@@ -91,7 +91,7 @@ func set_reverb ( type : REVERB_TYPE ) -> void:
 	
 
 func play_spatial_sound( 
-	audio : AudioStream, pos : Vector2, ignore_pool : bool = false, was_player : bool = false, volume : float = 0.5
+	audio : AudioStream, pos : Vector2, pitch_shift : float = 0, was_player : bool = false, volume : float = 0.5, ignore_pool : bool = false
 	) -> void:
 	if ignore_pool:
 		var audio_player_2d : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
@@ -100,11 +100,13 @@ func play_spatial_sound(
 		audio_player_2d.global_position = pos
 		audio_player_2d.stream = audio
 		audio_player_2d.finished.connect( audio_player_2d.queue_free)
+		audio_player_2d.pitch_scale = randf_range(1 - pitch_shift, 1 + pitch_shift )
 		audio_player_2d.play()
 	else:
 		var audio_player_2d : AudioStreamPlayer2D = audio_pool[audio_index]
 		audio_player_2d.global_position = pos
 		audio_player_2d.stream = audio
+		audio_player_2d.pitch_scale = randf_range(1 - pitch_shift, 1 + pitch_shift )
 		audio_player_2d.play()
 		audio_index = wrapi( audio_index + 1, 0, 32)
 
