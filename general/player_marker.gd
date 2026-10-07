@@ -52,8 +52,8 @@ func spawn_player() -> void:
 	# Position player in the level
 	GameData.player.global_position = self.global_position
 	
-	if quest != 0:
-		QuestManager.update_quest(quest)
+	if quest >= 0:
+		QuestManager.update_quest(quest, true)
 	
 
 func assign_camera() -> void:

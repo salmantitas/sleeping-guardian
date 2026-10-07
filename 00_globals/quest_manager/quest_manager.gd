@@ -15,7 +15,7 @@ func _ready() -> void:
 	setup_quests()
 	
 	
-	main_quest_index = 0
+	main_quest_index = -100
 
 func setup_quests() -> void:
 	
@@ -39,27 +39,32 @@ func setup_quests() -> void:
 		quest_got_across: "Go to the forest"
 	}
 
-func update_quest(new_quest_index : int) -> void:
+func update_quest(new_quest_index : int, show_popup : bool) -> void:
 	if new_quest_index == main_quest_index:
 		return
 	#if new_quest_index == 0:
 		#main_quest_index += 1
 	#else: 
 	main_quest_index = new_quest_index
-	quest_ui.show()
-	rich_text_label.text = get_current_quest_text()
-	animation_player.play("quest_updated")
+	
+	if show_popup:
+		quest_ui.show()
+		rich_text_label.text = get_current_quest_text()
+		animation_player.play("quest_updated")
 	quest_updated.emit()
 	
 
-func complete_quest(next_quest : int) -> void:
-	quest_ui.show()
-	rich_text_label.text = get_current_quest_text()
-	animation_player.play("quest_completed")
-	animation_player.animation_finished.connect(_on_quest_completed_animation, next_quest)
+func complete_quest(next_quest : int, show_popup : bool) -> void:
+	if show_popup:
+		quest_ui.show()
+		rich_text_label.text = get_current_quest_text()
+		animation_player.play("quest_completed")
+		animation_player.animation_finished.connect(_on_quest_completed_animation.bind(next_quest, show_popup))
+	else:
+		update_quest(next_quest, show_popup)
 	
-func _on_quest_completed_animation(_name : String, next_quest : int) -> void:
-	update_quest(next_quest)
+func _on_quest_completed_animation(_name : String, next_quest : int, show_popup : bool) -> void:
+	update_quest(next_quest, show_popup)
 	animation_player.animation_finished.disconnect(_on_quest_completed_animation)
 
 func get_current_quest_text() -> String:

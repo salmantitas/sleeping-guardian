@@ -417,7 +417,7 @@ _data = {
 &"jump_in": SubResource("Animation_s55d7")
 }
 
-[node name="TestRoom" type="Node2D" unique_id=1029720771]
+[node name="House" type="Node2D" unique_id=1029720771]
 
 [node name="BlueSky" type="Sprite2D" parent="." unique_id=248927414]
 z_index = -2
@@ -451,6 +451,7 @@ quest_prerequisite = 10
 [node name="DialogueInteractions" parent="RoomLayout/Door" unique_id=684919507 instance=ExtResource("3_h3fg3")]
 position = Vector2(-4, 8)
 quest_prerequisites = Array[int]([0])
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions" unique_id=871577697]
 script = ExtResource("4_3x1vv")
@@ -461,6 +462,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="DialogueInteractions3" parent="RoomLayout/Door" unique_id=2042343200 instance=ExtResource("3_h3fg3")]
 position = Vector2(-4, 8)
 quest_prerequisites = Array[int]([1])
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions3" unique_id=1733080155]
 script = ExtResource("4_3x1vv")
@@ -471,6 +473,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="DialogueInteractions2" parent="RoomLayout/Door" unique_id=551815064 instance=ExtResource("3_h3fg3")]
 position = Vector2(-4, 8)
 quest_prerequisites = Array[int]([2])
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="RoomLayout/Door/DialogueInteractions2" unique_id=2023137681]
 script = ExtResource("4_3x1vv")
@@ -519,6 +522,8 @@ process_mode = 3
 [node name="IntroDialogues" parent="CutsceneManager" unique_id=1455957897 instance=ExtResource("3_h3fg3")]
 unique_name_in_owner = true
 position = Vector2(837, 251)
+next_quest_index = 0
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="CutsceneManager/IntroDialogues" unique_id=249332125]
 script = ExtResource("4_3x1vv")
@@ -537,6 +542,8 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="EntryDialogues" parent="CutsceneManager" unique_id=312945905 instance=ExtResource("3_h3fg3")]
 unique_name_in_owner = true
 position = Vector2(819, 360)
+next_quest_index = 0
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="CutsceneManager/EntryDialogues" unique_id=1663432050]
 script = ExtResource("4_3x1vv")
@@ -580,6 +587,7 @@ idle_duration = 2.0
 [node name="DialogueInteractions1" parent="NPCs/Mother" unique_id=575631839 instance=ExtResource("3_h3fg3")]
 quest_prerequisites = Array[int]([0])
 next_quest_index = 2
+show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=710494666]
 script = ExtResource("4_3x1vv")
@@ -627,6 +635,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="DialogueInteractions4" parent="NPCs/Mother" unique_id=2010168071 instance=ExtResource("3_h3fg3")]
 quest_prerequisites = Array[int]([1])
 next_quest_index = 10
+show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=626621361]
 script = ExtResource("4_3x1vv")
@@ -663,6 +672,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("3_h3fg3")]
 quest_prerequisites = Array[int]([2])
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1739803138]
 script = ExtResource("4_3x1vv")
@@ -671,6 +681,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueInteractions3" parent="NPCs/Mother" unique_id=1849062221 instance=ExtResource("3_h3fg3")]
 quest_prerequisites = Array[int]([10])
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions3" unique_id=1029675428]
 script = ExtResource("4_3x1vv")
@@ -689,6 +700,7 @@ freeing_condition = Array[int]([1, 10])
 position = Vector2(0, 15)
 quest_prerequisites = Array[int]([0])
 next_quest_index = 1
+show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="Interactibles/Sword/WoodenSword" unique_id=1448614536]
 script = ExtResource("4_3x1vv")
@@ -706,6 +718,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 position = Vector2(0, 15)
 quest_prerequisites = Array[int]([2])
 next_quest_index = 10
+show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="Interactibles/Sword/WoodenSword2" unique_id=1462709096]
 script = ExtResource("4_3x1vv")
@@ -716,6 +729,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="RealSword" parent="Interactibles" unique_id=2126899578 instance=ExtResource("3_h3fg3")]
 visible = false
 position = Vector2(279, 324)
+show_quest_popup = null
 
 [node name="DialogueText" type="Node" parent="Interactibles/RealSword" unique_id=1097102357]
 script = ExtResource("4_3x1vv")
@@ -756,6 +770,8 @@ vframes = 4
 [node name="DialogueInteractions" parent="IntroCutscene" unique_id=962300509 instance=ExtResource("3_h3fg3")]
 visible = false
 position = Vector2(-241, -44)
+next_quest_index = 0
+show_quest_popup = null
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=81835885]
 script = ExtResource("18_h3fg3")

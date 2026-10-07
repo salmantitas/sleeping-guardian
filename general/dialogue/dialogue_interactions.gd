@@ -16,6 +16,7 @@ var dialogue_items : Array[DialogueItem]
 @export var quest_prerequisites : Array[int] = [-1]
 #@export var quest_prerequisite : int = -1
 @export var next_quest_index : int = -1
+@export var show_quest_popup : bool = true
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -113,9 +114,11 @@ func _check_for_dialogue_items() -> bool:
 func _on_dialog_finished() -> void:
 	DialogueSystem.finished.disconnect(_on_dialog_finished)
 	finished.emit()
-	if next_quest_index > 0:
-		
-		QuestManager.update_quest(next_quest_index)
+	if next_quest_index >= 0:
+		if next_quest_index == 0:
+			QuestManager.update_quest(next_quest_index, show_quest_popup)
+		else:
+			QuestManager.complete_quest(next_quest_index, show_quest_popup)
 		animation_player.play("hide")
 		await animation_player.animation_finished
 		SignalBus.input_hint_changed.emit("")
