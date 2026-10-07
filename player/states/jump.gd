@@ -2,13 +2,16 @@ class_name PlayerStateJump
 extends PlayerState
 
 @export var jump_velocity : float = 250
+@export var audio : AudioStream = load("uid://b5ggeegk427pv")
+@export var pitch_shift : float = 0.1
 #const AUDIO_JUMP = preload("uid://dbrjtobxxoni2")
 
 func init() -> void:
 	pass
 
 func enter() -> void:
-	#if player.is_on_floor():	
+	if player.is_on_floor():	
+		Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 		#VisualEffects.jump_dust( player.global_position )
 	#else:
 		#VisualEffects.hit_dust( player.global_position )
@@ -66,7 +69,7 @@ func do_jump() -> void:
 	
 	#player.jump_count += 1
 	player.velocity.y = -jump_velocity
-	#Audio.play_spatial_sound(AUDIO_JUMP, player.global_position,  false, true, 0.25)
+	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 
 func set_jump_frame() -> void:
 	return

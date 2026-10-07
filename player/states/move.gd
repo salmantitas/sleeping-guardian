@@ -1,10 +1,19 @@
 class_name PlayerStateMove 
 extends PlayerState
 
+@export var audio_timer : float = 0.4
+@export var audio_time : float = 0
+@export var audio : AudioStream = load("uid://bmcug4mpn1cek")
+@export var pitch_shift : float = 0.1 
+
 func init() -> void:
 	pass
 
 func enter() -> void:
+	
+	audio_time = 0
+	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
+	
 	if player.walk_toggled:
 		player.animation_player.play("walk")
 	else:
@@ -28,7 +37,13 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		#return morph
 	return next_state
 
-func process(_delta: float) -> PlayerState:
+func process(delta: float) -> PlayerState:
+	audio_time += delta / (player.walk_speed / player._get_move_speed() )
+	
+	if audio_time >= audio_timer:
+		audio_time = 0
+		Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
+	
 	if player.direction.x == 0:
 		return idle
 	elif player.direction.y > 0.5:

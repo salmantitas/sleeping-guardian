@@ -1,14 +1,15 @@
 class_name PlayerStateFall
 extends PlayerState
 
+@export var audio : AudioStream = load("uid://bp53ts51adhfu")
+@export var pitch_shift : float = 0.1
+
 @export var fall_gravity_multiplier : float = 1.165
 @export var coyote_time : float = 0.125
 @export var jump_buffer_time : float = 0.2
 
 var coyote_timer : float = 0
 var buffer_timer : float = 0
-
-#const AUDIO_LAND = preload("uid://cg4l8ntp265vl")
 
 func init() -> void:
 	pass
@@ -67,7 +68,7 @@ func process(delta: float) -> PlayerState:
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
 		#VisualEffects.land_dust(player.global_position)
-		#Audio.play_spatial_sound(AUDIO_LAND, player.global_position,  false, true, 0.5)
+		Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 				
 		#player.add_debug_indicator(Color.RED)
 		if buffer_timer > 0:
