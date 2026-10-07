@@ -30,7 +30,7 @@ func play() -> void:
 	start_location = player.global_position
 	
 	distance_to_target = start_location.distance_to(target_location)
-	move_direction = start_location.direction_to(move_direction)
+	move_direction = start_location.direction_to(target_location)
 	
 	player.direction = move_direction
 	player.set_direction()
@@ -51,7 +51,7 @@ func play() -> void:
 	var tween : Tween = create_tween()
 	tween.set_ease(easing_method)
 	tween.set_trans(transition_type)
-	tween.tween_property(player, "global_position", target_location, move_duration)
+	tween.tween_property(player, "global_position:x", target_location.x, move_duration)
 	
 	tween.tween_callback(_on_tween_finished)
 

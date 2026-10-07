@@ -44,7 +44,7 @@ func play() -> void:
 			var tween : Tween = create_tween()
 			tween.set_ease(easing_method)
 			tween.set_trans(transition_type)
-			tween.tween_property(object_to_move, "global_position", target_location, move_duration)
+			tween.tween_property(object_to_move, "global_position:x", target_location.x, move_duration)
 			
 			tween.tween_callback(_on_tween_finished_2)
 			
@@ -67,7 +67,7 @@ func play() -> void:
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)
 		tween.set_trans(transition_type)
-		tween.tween_property(object_to_move, "global_position", target_location, move_duration)
+		tween.tween_property(object_to_move, "global_position:x", target_location.x, move_duration)
 		
 		tween.tween_callback(_on_tween_finished)
 		

@@ -75,9 +75,9 @@ func show_dialogue( items : Array[DialogueItem] ) -> void:
 			dialogue_ui.hide()
 		else:	
 			dialogue_ui.show()
-		for i in items:
-			if i is DialogueCutscene:
-				$CutsceneUI/AnimationPlayer.play("start")
+		#for i in items:
+			#if i is DialogueCutscene:
+				#$CutsceneUI/AnimationPlayer.play("start")
 	
 	dialogue_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	
@@ -85,7 +85,7 @@ func show_dialogue( items : Array[DialogueItem] ) -> void:
 	dialogue_item_index = 0
 	
 	get_tree().paused = true
-	#started.emit()
+	started.emit()
 	await get_tree().process_frame
 	
 	if dialogue_items.size() != 0:
@@ -95,7 +95,6 @@ func show_dialogue( items : Array[DialogueItem] ) -> void:
 	
 func hide_dialogue() -> void:
 	var _d : DialogueItem = dialogue_items[dialogue_item_index - 1]
-	#play_end_animation(_d)
 	is_active = false
 	dialogue_ui.hide()
 	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
@@ -103,7 +102,7 @@ func hide_dialogue() -> void:
 	finished.emit()
 	
 	CameraController.reset_camera_on_player()
-	$CutsceneUI/AnimationPlayer.play("end")
+	#$CutsceneUI/AnimationPlayer.play("end")
 
 func start_dialogue() -> void:
 	show_next_dialogue_button(false)
@@ -113,7 +112,6 @@ func start_dialogue() -> void:
 		set_dialogue_data(_d)
 	elif _d is DialogueCutscene:
 		start_dialogue_cutscene(_d)
-	#play_start_animation(_d)
 	
 	content.visible_characters = 0
 	text_length = content.get_total_character_count()
