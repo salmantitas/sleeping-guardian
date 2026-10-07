@@ -28,7 +28,6 @@ func _process(_delta: float) -> void:
 	if returning:
 		
 		if abs(  global_position.distance_to(original_position)) < 8:
-			print("Returned")
 			returning = false
 			return_timer.start()
 			start()
@@ -43,7 +42,6 @@ func _return_to_origin() -> void:
 	if Engine.is_editor_hint():
 		return
 	
-	print("Returning")
 	# RETURN PHASE
 	returning = true
 	npc.state = "walk"

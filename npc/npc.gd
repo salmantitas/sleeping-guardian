@@ -40,10 +40,7 @@ func setup_npc() -> void:
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	
-	if name == "Lavender":
-		print(animation_player.current_animation_position)
-	
+		
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
