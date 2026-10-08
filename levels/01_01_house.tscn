@@ -7,11 +7,11 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="5_c5r8j"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="6_t1luq"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_0cluf"]
-[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="8_lcb4f"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://Assets/Audio/village_theme.wav" id="8_lcb4f"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_4eep8"]
-[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="11_2w3d3"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://Player/player_chapter_1.png" id="11_2w3d3"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="12_t1alf"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="13_ovwsr"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="13_ovwsr"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="14_c5mfg"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="15_11kso"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_r7t7l"]
@@ -488,12 +488,11 @@ track = ExtResource("8_lcb4f")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=859665532]
-visible = false
 z_index = 256
 position = Vector2(32, 118)
 script = ExtResource("9_4eep8")
 width = 280
-height = 280
+height = 248
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1707654219]
