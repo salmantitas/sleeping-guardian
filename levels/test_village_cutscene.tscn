@@ -169,14 +169,15 @@ position = Vector2(157, 226)
 script = ExtResource("17_04nig")
 jump_velocity = 200.0
 npc = NodePath("../../../../NPCs/Lavender")
-mask_reactivation_distance = 15.0
+wait_frames = 15
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="CutsceneActionNPCJump2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1774264487 node_paths=PackedStringArray("npc")]
 position = Vector2(171, 254)
 script = ExtResource("17_04nig")
-jump_velocity = 190.0
+jump_velocity = 150.0
 npc = NodePath("../../../../NPCs/Lavender")
+mask_reactivation_distance = 0.0
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1614470453]

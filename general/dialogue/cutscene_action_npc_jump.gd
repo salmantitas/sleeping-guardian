@@ -23,6 +23,15 @@ var distance_to_target : float = 0
 func _ready() -> void:
 	target_location = global_position
 
+func _physics_process(_delta: float) -> void:
+	if npc.velocity.y <= 0:
+		return
+	
+	if npc.get_collision_mask_value(2) == true:
+		return
+	if calculate_distance_to_target() <= mask_reactivation_distance:
+		npc.set_collision_mask_value(2, true)
+
 func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -73,12 +82,6 @@ func _draw() -> void:
 func _on_tween_finished() -> void:
 	npc.velocity.y = npc.get_gravity().y
 	
-	while not npc.is_on_floor():
-		if calculate_distance_to_target() <= mask_reactivation_distance:
-			npc.set_collision_mask_value(2, true)
-		await get_tree().process_frame
-		
-	
 	for i in wait_frames:
 		await get_tree().process_frame
 		
@@ -92,3 +95,4 @@ func _on_tween_finished() -> void:
 	npc.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	finished.emit()
+	queue_free()
