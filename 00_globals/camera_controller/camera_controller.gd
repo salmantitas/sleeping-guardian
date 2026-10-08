@@ -12,7 +12,6 @@ func _ready() -> void:
 
 func set_camera(camera_2d : Camera2D) -> void:
 	camera = camera_2d
-	camera.position_smoothing_enabled = true
 
 func assign_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
@@ -63,9 +62,9 @@ func reset_camera_on_player(time : float = 0.5) -> void:
 		#return
 	
 	if camera.get_parent() == GameData.player:
-		return
-	
-	camera.reparent(GameData.player)
+		pass
+	else:
+		camera.reparent(GameData.player)
 	var tween : Tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_QUAD)

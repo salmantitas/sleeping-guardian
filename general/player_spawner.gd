@@ -1,7 +1,8 @@
-class_name PlayerMarker
+class_name PlayerSpawner
 extends Node2D
 
 @export var starting_camera_zoom : float = -1
+@export var camera_offset : Vector2 = Vector2.ZERO
 @export var player_version : String
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
@@ -61,12 +62,15 @@ func assign_camera() -> void:
 		var new_cam : Camera2D = Camera2D.new()
 		add_child(new_cam)
 		CameraController.set_camera(new_cam)
+		CameraController.camera.reparent(GameData.player)
 	
+	CameraController.reset_camera_on_player()
 	CameraController.camera.position_smoothing_enabled = false
-	CameraController.camera.global_position = GameData.player.global_position	
-	CameraController.camera.reparent(GameData.player)
+	#CameraController.camera.global_position = GameData.player.global_position	
+	#CameraController.camera.reparent(GameData.player)
 	if starting_camera_zoom > 0:
 		CameraController.assign_zoom(starting_camera_zoom)
+	CameraController.camera.offset = camera_offset	
 	
 	await get_tree().process_frame
 	CameraController.camera.position_smoothing_enabled = true

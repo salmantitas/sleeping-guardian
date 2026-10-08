@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://f2yme88a51d3"]
 
-[ext_resource type="Script" uid="uid://dfo4bmgeaa8al" path="res://general/player_marker.gd" id="1_onog6"]
-[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="2_onog6"]
+[ext_resource type="Script" uid="uid://dfo4bmgeaa8al" path="res://general/player_spawner.gd" id="1_onog6"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://Player/player_chapter_1.png" id="2_onog6"]
 
-[node name="PlayerMarker" type="Node2D" unique_id=532627325]
+[node name="PlayerSpawner" type="Node2D" unique_id=532627325]
 script = ExtResource("1_onog6")
 player_version = "uid://cji1fe3s1tpcw"
 
