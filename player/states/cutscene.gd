@@ -10,6 +10,7 @@ func init() -> void:
 func enter() -> void:
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	player.animation_player.play("idle")
+	player.gravity_multiplier = fall.fall_gravity_multiplier
 	#player.jump_count = 0
 	#player.dash_count = 0
 	
@@ -22,12 +23,12 @@ func handle_input( _event : InputEvent ) -> PlayerState:
 	return null
 
 func process(_delta: float) -> PlayerState:
-	player.velocity = Vector2.ZERO
+	player.velocity.x = 0
 	
 	return null
 
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity = Vector2.ZERO
+	player.velocity.x = 0
 		
 	return next_state
 
