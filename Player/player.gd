@@ -18,10 +18,10 @@ extends CharacterBody2D
 #region /// Export Variables
 @export var walk_speed : float = 60
 @export var run_speed : float = 90
-@export var walk_acceleration : float = 4
-@export var run_acceleration : float = 60
-@export var walk_deceleration : float = 60
-@export var run_deceleration : float = 40
+#@export var walk_acceleration : float = 4
+#@export var run_acceleration : float = 60
+#@export var walk_deceleration : float = 60
+#@export var run_deceleration : float = 40
 @export var walk_toggled : bool = true
 
 @export var max_fall_velocity : float = 600
@@ -213,17 +213,17 @@ func _get_move_speed() -> float:
 	else: 
 		return run_speed 
 
-func _get_acceleration() -> float:
-	if walk_toggled:
-		return walk_acceleration
-	else: 
-		return run_acceleration 
-
-func _get_deceleration() -> float:
-	if walk_toggled:
-		return walk_deceleration
-	else: 
-		return run_deceleration 
+#func _get_acceleration() -> float:
+	#if walk_toggled:
+		#return walk_acceleration
+	#else: 
+		#return run_acceleration 
+#
+#func _get_deceleration() -> float:
+	#if walk_toggled:
+		#return walk_deceleration
+	#else: 
+		#return run_deceleration 
 
 func _on_dialogue_started() -> void:
 	controls_frozen = true
