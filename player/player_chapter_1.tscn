@@ -8,8 +8,10 @@
 [ext_resource type="Script" uid="uid://dfycn207jkbpm" path="res://player/states/jump.gd" id="6_7rx6s"]
 [ext_resource type="Script" uid="uid://b36b5hlqnktm6" path="res://player/states/fall.gd" id="7_ci03e"]
 [ext_resource type="Script" uid="uid://dkyqagobsxxny" path="res://player/states/crouch.gd" id="8_0n02l"]
+[ext_resource type="Script" uid="uid://ybh3812xwo00" path="res://player/states/jump_peak.gd" id="8_r1u67"]
 [ext_resource type="Script" uid="uid://cnhtoww7q2skq" path="res://player/states/cutscene.gd" id="9_xkeke"]
 [ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="10_5vlj5"]
+[ext_resource type="Script" uid="uid://b3i5iwv614bfx" path="res://player/states/wall_jump.gd" id="10_6mrhh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
 atlas = ExtResource("10_5vlj5")
@@ -52,7 +54,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [24]
 }
 
 [sub_resource type="Animation" id="Animation_rkbax"]
@@ -128,8 +130,6 @@ z_index = 1
 collision_layer = 32768
 collision_mask = 3
 script = ExtResource("1_u8n11")
-walk_speed = 60.0
-run_speed = 90.0
 
 [node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
 
@@ -198,9 +198,18 @@ script = ExtResource("5_6mrhh")
 unique_name_in_owner = true
 script = ExtResource("6_7rx6s")
 
+[node name="JumpPeak" type="Node" parent="States" unique_id=1115661508]
+unique_name_in_owner = true
+script = ExtResource("8_r1u67")
+
 [node name="Fall" type="Node" parent="States" unique_id=1377563208]
 unique_name_in_owner = true
 script = ExtResource("7_ci03e")
+fall_gravity_multiplier = 1.5
+
+[node name="WallJump" type="Node" parent="States" unique_id=1944430332]
+unique_name_in_owner = true
+script = ExtResource("10_6mrhh")
 
 [node name="Crouch" type="Node" parent="States" unique_id=989269399]
 unique_name_in_owner = true
@@ -209,3 +218,13 @@ script = ExtResource("8_0n02l")
 [node name="Cutscene" type="Node" parent="States" unique_id=693616136]
 unique_name_in_owner = true
 script = ExtResource("9_xkeke")
+
+[node name="WallJump" type="Node2D" parent="." unique_id=1489364901]
+
+[node name="BottomLeft" type="RayCast2D" parent="WallJump" unique_id=1300104529]
+position = Vector2(-3, -2)
+target_position = Vector2(-4, 0)
+
+[node name="BottomRight" type="RayCast2D" parent="WallJump" unique_id=843238785]
+position = Vector2(1, -2)
+target_position = Vector2(4, 0)

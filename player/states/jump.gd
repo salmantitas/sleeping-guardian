@@ -2,6 +2,7 @@ class_name PlayerStateJump
 extends PlayerState
 
 @export var jump_velocity : float = 250
+
 @export var audio : AudioStream = load("uid://b5ggeegk427pv")
 @export var pitch_shift : float = 0.1
 #const AUDIO_JUMP = preload("uid://dbrjtobxxoni2")
@@ -41,13 +42,21 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		#return attack
 		
 	if event.is_action_released("jump"):
+		if player.velocity.y < 0:
+			player.velocity.y *= 0.5
 		return fall
+	
+	#if event.is_action_pressed("jump"):
+		#player.get_wall_direction()
+		#if player.wall_direction != Vector2.ZERO:
+			#return wall_jump
 	
 	#if (event.is_action_pressed("action")) and player.can_morph():
 		#return morph
 	return next_state
 
 func process(_delta: float) -> PlayerState:
+	
 	set_jump_frame();
 	return next_state
 
@@ -56,6 +65,7 @@ func physics_process(_delta: float) -> PlayerState:
 		return idle
 	elif player.velocity.y >= 0:
 		return fall
+		
 	player.velocity.x = player.direction.x * player._get_move_speed()
 	
 	return next_state

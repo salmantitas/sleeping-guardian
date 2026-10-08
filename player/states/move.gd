@@ -10,7 +10,6 @@ func init() -> void:
 	pass
 
 func enter() -> void:
-	
 	audio_time = 0
 	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 	
@@ -51,7 +50,8 @@ func process(delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = player.direction.x * player._get_move_speed()
+	#player.velocity.x = player.direction.x * player._get_move_speed()
+	player.velocity.x = move_toward(player.velocity.x, player.direction.x * player._get_move_speed(), player._get_acceleration())
 	
 	if player.is_on_floor() == false:
 		return fall

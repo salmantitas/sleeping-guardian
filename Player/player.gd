@@ -4,7 +4,6 @@ extends CharacterBody2D
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 
-
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -12,11 +11,28 @@ extends CharacterBody2D
 
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 
+@onready var bottom_left: RayCast2D = $WallJump/BottomLeft
+@onready var bottom_right: RayCast2D = $WallJump/BottomRight
+
+
 #region /// Export Variables
-@export var walk_speed : float = 50
-@export var run_speed : float = 100
-@export var max_fall_velocity : float = 600
+@export var walk_speed : float = 60
+@export var run_speed : float = 90
+@export var walk_acceleration : float = 4
+@export var run_acceleration : float = 60
+@export var walk_deceleration : float = 60
+@export var run_deceleration : float = 40
 @export var walk_toggled : bool = true
+
+@export var max_fall_velocity : float = 600
+
+@export var air_acceleration : float = 15
+@export var air_deceleration : float = 20
+@export var wall_kick_acceleration : float = 4
+@export var wall_kick_deceleration : float = 50
+@export var wall_speed_y_peak : float = 0
+@export var wall_jump_velocity : float = 200
+@export var wall_h_speed_velocity : float = 150
 #endregion
 
 var controls_frozen : bool = false
@@ -35,11 +51,13 @@ var gravity : float = 980
 var gravity_multiplier : float = 1
 #endregion
 
+var wall_direction : Vector2 = Vector2.ZERO
+
 func _ready() -> void:
 	initialize_states()
 	input_label.hide()
 	
-	if QuestManager.main_quest_index == 0:
+	if QuestManager.main_quest_index == QuestManager.MAIN_QUEST_NOT_STARTED:
 		$SwordPivot.hide()
 	
 	QuestManager.quest_updated.connect(_on_quest_updated)
@@ -53,13 +71,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if controls_frozen:
 		return
 	
-	# Variable Height Jump
 	if event.is_action_released("toggle_walk"):
 		walk_toggled = !walk_toggled
 	
-	# Variable Height Jump
-	if event.is_action_released("jump") and velocity.y < 0:
-		velocity.y *= 0.5
+	## Variable Height Jump
+	#if event.is_action_released("jump") and velocity.y < 0:
+		#velocity.y *= 0.5
 		
 	if Input.is_action_pressed("action"):
 		SignalBus.player_interacted.emit("")
@@ -89,12 +106,11 @@ func _process(delta: float) -> void:
 	if controls_frozen:
 		velocity.x = 0
 		return
-		
+	
 	update_direction()
 	change_state( current_state.process(delta) )
 
 func _physics_process(delta: float) -> void:
-	
 	velocity.y += gravity * delta * gravity_multiplier
 	velocity.y = clampf(velocity.y, -1000, max_fall_velocity)
 	move_and_slide()
@@ -169,6 +185,17 @@ func set_direction() -> void:
 		#attack_sprite.flip_h = false
 		#attack_sprite.position.x = 7
 
+func wall_jump() -> void:
+	get_wall_direction()
+
+func get_wall_direction() -> void:
+	if bottom_left.is_colliding():
+		wall_direction = Vector2.LEFT
+	elif bottom_right.is_colliding():
+		wall_direction = Vector2.RIGHT
+	else:
+		wall_direction = Vector2.ZERO
+
 func _input_hint_changed(hint : String) -> void:
 	input_label.show()
 	input_label.text = hint
@@ -185,6 +212,18 @@ func _get_move_speed() -> float:
 		return walk_speed
 	else: 
 		return run_speed 
+
+func _get_acceleration() -> float:
+	if walk_toggled:
+		return walk_acceleration
+	else: 
+		return run_acceleration 
+
+func _get_deceleration() -> float:
+	if walk_toggled:
+		return walk_deceleration
+	else: 
+		return run_deceleration 
 
 func _on_dialogue_started() -> void:
 	controls_frozen = true

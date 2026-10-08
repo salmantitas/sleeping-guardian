@@ -1,12 +1,11 @@
 class_name PlayerStateFall
 extends PlayerState
-
-@export var audio : AudioStream = load("uid://bp53ts51adhfu")
-@export var pitch_shift : float = 0.1
-
 @export var fall_gravity_multiplier : float = 1.165
 @export var coyote_time : float = 0.125
 @export var jump_buffer_time : float = 0.2
+
+@export var audio : AudioStream = load("uid://bp53ts51adhfu")
+@export var pitch_shift : float = 0.1
 
 var coyote_timer : float = 0
 var buffer_timer : float = 0
@@ -21,7 +20,7 @@ func enter() -> void:
 	
 	#if player.jump_count == 0:
 		#player.jump_count = 1
-		
+	
 	var previous : PlayerState = player.previous_state
 	if previous == jump:# or previous == attack or previous == dash:
 		coyote_timer = 0
@@ -40,7 +39,12 @@ func exit() -> void:
 func handle_input( event : InputEvent ) -> PlayerState:
 	#if event.is_action_pressed("dash") and player.can_dash():
 		#return dash
-		
+	
+	#if event.is_action_pressed("jump"):
+		#player.get_wall_direction()
+		#if player.wall_direction != Vector2.ZERO:
+			#return wall_jump
+	
 	#if event.is_action_pressed("attack"):
 		#if player.ground_slam and Input.is_action_pressed("down"):
 			#return ground_slam
@@ -60,6 +64,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 	return next_state
 
 func process(delta: float) -> PlayerState:
+	
 	coyote_timer -= delta
 	buffer_timer -= delta
 	set_jump_frame()
@@ -76,7 +81,8 @@ func physics_process(_delta: float) -> PlayerState:
 			return jump
 		return idle
 	
-	player.velocity.x = player.direction.x * player._get_move_speed()
+	player.velocity.x = move_toward(player.velocity.x, player.direction.x * player._get_move_speed(), player._get_deceleration())
+#	player.velocity.x = player.direction.x * player._get_move_speed()
 	return next_state
 
 func set_jump_frame() -> void:
