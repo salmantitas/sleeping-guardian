@@ -12,6 +12,7 @@ func _ready() -> void:
 
 func set_camera(camera_2d : Camera2D) -> void:
 	camera = camera_2d
+	camera.position_smoothing_enabled = true
 
 func assign_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
@@ -36,6 +37,7 @@ func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : f
 	new_camera.global_position = camera.global_position
 	add_child(new_camera)
 	new_camera.make_current()
+	new_camera.position_smoothing_enabled = true
 	
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(new_camera, "global_position", quest_item.global_position, pan_time)
