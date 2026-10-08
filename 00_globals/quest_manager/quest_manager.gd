@@ -2,6 +2,8 @@ extends CanvasLayer
 
 signal quest_updated
 
+const MAIN_QUEST_NOT_STARTED = -100
+
 var main_quests : Dictionary[int, String]
 var main_quest_index : int
 var completed_quests : Dictionary[int, bool]
@@ -10,12 +12,13 @@ var completed_quests : Dictionary[int, bool]
 @onready var animation_player: AnimationPlayer = $QuestUI/AnimationPlayer
 @onready var rich_text_label: RichTextLabel = $QuestUI/PanelContainer/RichTextLabel
 
+
 func _ready() -> void:
 	quest_ui.hide()
 	setup_quests()
 	
 	
-	main_quest_index = -100
+	main_quest_index = -MAIN_QUEST_NOT_STARTED
 
 func setup_quests() -> void:
 	
