@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="8_o71ek"]
 [ext_resource type="PackedScene" uid="uid://cmmsgyf4mk382" path="res://npc/npc_behavior/npc_behavior_patrol.tscn" id="9_c8t8u"]
 [ext_resource type="PackedScene" uid="uid://qspge6ii65am" path="res://npc/npc_behavior/patrol_location.tscn" id="10_l20km"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="11_rqylf"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="11_rqylf"]
 
 [node name="TestRoom" type="Node2D" unique_id=1029720771]
 
