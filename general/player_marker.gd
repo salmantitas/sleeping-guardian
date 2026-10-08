@@ -60,11 +60,14 @@ func assign_camera() -> void:
 	if CameraController.camera == null:
 		var new_cam : Camera2D = Camera2D.new()
 		add_child(new_cam)
-		CameraController.camera = new_cam
-		
+		CameraController.set_camera(new_cam)
+	
+	CameraController.camera.position_smoothing_enabled = false
+	CameraController.camera.global_position = GameData.player.global_position	
 	CameraController.camera.reparent(GameData.player)
-	CameraController.camera.global_position = GameData.player.global_position
 	if starting_camera_zoom > 0:
 		CameraController.assign_zoom(starting_camera_zoom)
 	
+	await get_tree().process_frame
+	CameraController.camera.position_smoothing_enabled = true
 	queue_free()
