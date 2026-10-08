@@ -31,6 +31,7 @@ func setup_quests() -> void:
 	var quest_go_to_forest : int = 20
 	var quest_forest_blocked : int = 30
 	var quest_got_across : int = 40
+	var quest_explore_forest : int = 50
 	
 	main_quests = {
 		quest_not_started: description1,
@@ -39,7 +40,8 @@ func setup_quests() -> void:
 		quest_out_of_house : description1,
 		quest_go_to_forest: "Go to the forest",
 		quest_forest_blocked: "Find a way into the forest",
-		quest_got_across: "Go to the forest"
+		quest_got_across: "Go to the forest",
+		quest_explore_forest: "Explore the forest"
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:

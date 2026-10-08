@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://b60yqlcedsqh3"]
 
 [ext_resource type="PackedScene" uid="uid://cd4ycqeuu6kwi" path="res://levels/background/forest_tiles.tscn" id="1_ktbgw"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="4_p0hob"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="4_w6esx"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_marker.tscn" id="5_dyjdx"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="5_dyjdx"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="5_gieri"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="6_ymjci"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="7_g4828"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_4et5y"]
+[ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="9_mw6xs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqpsv"]
+size = Vector2(104.25, 20)
 
 [node name="TestForest" type="Node2D" unique_id=1029720771]
 
@@ -14,7 +23,35 @@ size = 3
 location = 3
 target_level = "uid://dk74agc3if2kh"
 
-[node name="PlayerMarker" parent="." unique_id=532627325 instance=ExtResource("5_dyjdx")]
-position = Vector2(219, 27)
+[node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("5_dyjdx")]
+position = Vector2(98, 222)
 starting_camera_zoom = 1.5
-quest = 40
+quest = 50
+
+[node name="LeftAreaTrigger" parent="." unique_id=1663972647 instance=ExtResource("4_p0hob")]
+position = Vector2(10, 250)
+repeatable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftAreaTrigger" unique_id=383822475]
+position = Vector2(9.25, 19)
+shape = SubResource("RectangleShape2D_nqpsv")
+
+[node name="DialogueInteractions" parent="LeftAreaTrigger" unique_id=684919507 instance=ExtResource("5_gieri")]
+position = Vector2(-103, -66)
+
+[node name="DialogueText" type="Node" parent="LeftAreaTrigger/DialogueInteractions" unique_id=572071245]
+script = ExtResource("6_ymjci")
+text = "I should be going the other way"
+npc_info = ExtResource("7_g4828")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="LeftAreaTrigger/DialogueInteractions" unique_id=1548849134]
+script = ExtResource("8_4et5y")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayer" type="Node2D" parent="LeftAreaTrigger/DialogueInteractions/DialogueCutscene" unique_id=989714928]
+position = Vector2(85, 252)
+script = ExtResource("9_mw6xs")
+finished_direction = "right"
+timing_method = 1
+metadata/_custom_type_script = "uid://mb6joqmkdgrg"
