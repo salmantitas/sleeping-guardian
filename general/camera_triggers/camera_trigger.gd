@@ -7,6 +7,8 @@ extends Node2D
 @export var zoom_right : float = 2
 @export var horizontal : bool = true
 
+@export var camera_offset : Vector2 = Vector2(0,0)
+
 var player_inside : bool = false
 
 var area_2d: Area2D
@@ -61,7 +63,7 @@ func _process(_delta: float) -> void:
 		ratio = (player_pos_center.y - box_left_or_top) / length
 		
 	var final_zoom : float = zoom_left + (zoom_right - zoom_left) * ratio
-	CameraController.assign_zoom(final_zoom)
+	CameraController.set_zoom(final_zoom)
 
 func apply_area_settings() -> void:
 	# In case the node has not been assigned an Area2D
@@ -89,12 +91,8 @@ func apply_area_settings() -> void:
 
 func _player_entered(_n : Node2D) -> void:
 	player_inside = true
+	
+	CameraController.tween_offset(camera_offset)
 
 func _player_exited(_n : Node2D) -> void:
 	player_inside = false
-
-#func _player_entered(_n : Node2D) -> void:
-	#CameraController.set_zoom(zoom_left)
-#
-#func _player_exited(_n : Node2D) -> void:
-	#CameraController.set_zoom(zoom_right)

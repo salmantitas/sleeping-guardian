@@ -13,13 +13,30 @@ func _ready() -> void:
 func set_camera(camera_2d : Camera2D) -> void:
 	camera = camera_2d
 
-func assign_zoom(value : float) -> void:
+func set_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
 
-func set_zoom(value : float, time: float = 1) -> void:
+func tween_zoom(value : float, time: float = 1) -> void:
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera, "zoom", Vector2(value, value), time)
 
+func tween_offset(value : Vector2, time : float = 0.5) -> void:
+	if camera.offset == value:
+		return
+	
+	var new_offset : Vector2 = Vector2.ZERO
+	
+	if value.x != camera.offset.x:
+		new_offset.x = value.x
+	if value.y != camera.offset.y:
+		new_offset.y = value.y
+		
+	if camera.offset == new_offset:
+		return
+	
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(camera, "offset", new_offset, time)
+	
 func _on_camera_limit_update(camera : Camera2D) -> void:
 	return 
 	var camera_size : Vector2 = get_viewport().get_visible_rect().size
@@ -27,7 +44,7 @@ func _on_camera_limit_update(camera : Camera2D) -> void:
 	
 	var new_scale : float = camera_size.x / camera_limit.x 
 	
-	set_zoom(new_scale)
+	tween_zoom(new_scale)
 
 func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : float = 1) -> void:
 	camera_pan_started.emit()
