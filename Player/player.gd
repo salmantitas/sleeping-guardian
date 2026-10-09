@@ -11,9 +11,13 @@ extends CharacterBody2D
 
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 
-@onready var bottom_left: RayCast2D = $WallJump/BottomLeft
-@onready var bottom_right: RayCast2D = $WallJump/BottomRight
+@onready var raycast_bottom_left: RayCast2D = $WallJump/BottomLeft
+@onready var raycast_bottom_right: RayCast2D = $WallJump/BottomRight
 
+@onready var raycast_ledge_right_up: RayCast2D = $LedgeGrab/LedgeRightUp
+@onready var raycast_ledge_left_up: RayCast2D = $LedgeGrab/LedgeLeftUp
+@onready var raycast_ledge_right_down: RayCast2D = $LedgeGrab/LedgeRightDown
+@onready var raycast_ledge_left_down: RayCast2D = $LedgeGrab/LedgeLeftDown
 
 #region /// Export Variables
 @export var walk_speed : float = 60
@@ -37,14 +41,6 @@ extends CharacterBody2D
 
 var controls_frozen : bool = false
 
-#region /// State Machine Variables
-var states : Array[PlayerState]
-var current_state : PlayerState :
-	get : return states.front()
-var previous_state : PlayerState :
-	get : return states[1]
-#endregion
-
 #region /// Standard Variables
 var direction : Vector2 = Vector2.ZERO
 var gravity : float = 980
@@ -52,6 +48,17 @@ var gravity_multiplier : float = 1
 #endregion
 
 var wall_direction : Vector2 = Vector2.ZERO
+var ledge_direction : Vector2 = Vector2.ZERO
+
+var collision_map : TileMapLayer
+
+#region /// State Machine Variables
+var states : Array[PlayerState]
+var current_state : PlayerState :
+	get : return states.front()
+var previous_state : PlayerState :
+	get : return states[1]
+#endregion
 
 func _ready() -> void:
 	initialize_states()
@@ -189,12 +196,27 @@ func wall_jump() -> void:
 	get_wall_direction()
 
 func get_wall_direction() -> void:
-	if bottom_left.is_colliding():
+	if raycast_bottom_left.is_colliding():
 		wall_direction = Vector2.LEFT
-	elif bottom_right.is_colliding():
+	elif raycast_bottom_right.is_colliding():
 		wall_direction = Vector2.RIGHT
 	else:
 		wall_direction = Vector2.ZERO
+
+func handle_ledge_grab() -> void:
+	if raycast_ledge_left_down.is_colliding() and not raycast_ledge_left_up.is_colliding():
+		if direction.x < 0: # Can add another if for grab key
+			print("Ledge Grab")
+			#velocity = Vector2.ZERO
+			# change state : Ledge Grab
+	if raycast_ledge_right_down.is_colliding() and not raycast_ledge_right_up.is_colliding():
+		if direction.x > 0: # Can add another if for grab key
+			print("Ledge Grab")
+			#velocity = Vector2.ZERO
+			# change state : Ledge Grab
+			
+func set_collision_map(tile : TileMapLayer) -> void:
+	collision_map = tile
 
 func _input_hint_changed(hint : String) -> void:
 	input_label.show()
