@@ -141,10 +141,10 @@ func set_dialogue_data(d : DialogueItem) -> void:
 	portrait_sprite.audio_pitch_base = d.npc_info.dialogue_audio_pitch
 	name_label.text = d.npc_info.npc_name
 
-func check_for_quests() -> void:
-	var quest_index : int = dialogue_items[dialogue_item_index].quest_index
-	if quest_index > 0:
-		QuestManager.update_quest(quest_index)
+#func check_for_quests() -> void:
+	#var quest_index : int = dialogue_items[dialogue_item_index].quest_index
+	#if quest_index > 0:
+		#QuestManager.update_quest(quest_index)
 
 func skip_cutscene() -> void:
 	# todo
