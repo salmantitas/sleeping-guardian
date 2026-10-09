@@ -13,7 +13,9 @@ func play() -> void:
 	if reset_after_cutscene:
 		original_track = Audio.get_current_track()
 		DialogueSystem.finished.connect(_on_cutscene_finished)
+	
 	Audio.play_music(track)
+	await get_tree().physics_frame
 	finished.emit()
 
 func _on_cutscene_finished() -> void:
