@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal quest_updated
+signal quest_completed(quest_index : int)
 
 const MAIN_QUEST_NOT_STARTED = -100
 
@@ -32,6 +33,7 @@ func setup_quests() -> void:
 	var quest_forest_blocked : int = 30
 	var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
+	var quest_ground_collapsed : int = 60
 	
 	main_quests = {
 		quest_not_started: description1,
@@ -41,7 +43,8 @@ func setup_quests() -> void:
 		quest_go_to_forest: "Go to the forest",
 		quest_forest_blocked: "Find a way into the forest",
 		quest_got_across: "Go to the forest",
-		quest_explore_forest: "Explore the forest"
+		quest_explore_forest : "Explore the forest",
+		quest_ground_collapsed: "Find a way back"
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:
@@ -60,6 +63,7 @@ func update_quest(new_quest_index : int, show_popup : bool) -> void:
 	
 
 func complete_quest(next_quest : int, show_popup : bool) -> void:
+	quest_completed.emit(main_quest_index)
 	if show_popup:
 		quest_ui.show()
 		rich_text_label.text = get_current_quest_text()
