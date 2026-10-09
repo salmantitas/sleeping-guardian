@@ -81,6 +81,12 @@ func physics_process(_delta: float) -> PlayerState:
 			return jump
 		return idle
 	
+	var ledge_grab_state : PlayerState = handle_ledge_grab()
+	
+	if ledge_grab_state != fall:
+		player.velocity = Vector2.ZERO
+		return ledge_grab_state
+	
 	#player.velocity.x = move_toward(player.velocity.x, player.direction.x * player._get_move_speed(), player._get_deceleration())
 	player.velocity.x = player.direction.x * player._get_move_speed()
 	return next_state

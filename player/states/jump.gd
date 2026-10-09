@@ -16,8 +16,8 @@ func enter() -> void:
 		#VisualEffects.jump_dust( player.global_position )
 	#else:
 		#VisualEffects.hit_dust( player.global_position )
-	#player.animation_player.play("jump")
-	#player.animation_player.pause()
+	player.animation_player.play("jump")
+	player.animation_player.pause()
 	
 	do_jump()
 	#player.add_debug_indicator(Color.LIME_GREEN)
@@ -61,11 +61,16 @@ func process(_delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
+	#var ledge_grab_state : PlayerState = handle_ledge_grab()
+	
 	if player.is_on_floor():
 		return idle
+	#elif ledge_grab_state != fall:
+		#player.velocity = Vector2.ZERO
+		#return ledge_grab_state
 	elif player.velocity.y >= 0:
 		return fall
-		
+	
 	player.velocity.x = player.direction.x * player._get_move_speed()
 	
 	return next_state
