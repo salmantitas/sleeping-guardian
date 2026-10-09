@@ -27,12 +27,14 @@ func _physics_process(_delta: float) -> void:
 	if npc.velocity.y <= 0:
 		return
 	
+	var a = npc.get_collision_mask_value(2)
 	if npc.get_collision_mask_value(2) == true:
 		return
-	if calculate_distance_to_target() <= mask_reactivation_distance:
+	elif calculate_distance_to_target() <= mask_reactivation_distance:
 		npc.set_collision_mask_value(2, true)
 
 func play() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
 		#distance_to_target = calculate_distance_to_target()
@@ -95,4 +97,5 @@ func _on_tween_finished() -> void:
 	npc.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	finished.emit()
-	queue_free()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	#queue_free()
