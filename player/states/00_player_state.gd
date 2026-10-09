@@ -17,6 +17,7 @@ var next_state : PlayerState
 @onready var ledge_grab: PlayerStateLedgeGrab = %LedgeGrab
 @onready var ledge_climb: PlayerStateLedgeClimb = %LedgeClimb
 @onready var cutscene: PlayerState = %Cutscene
+@onready var attack: PlayerState = %Attack
 
 #endregion
 

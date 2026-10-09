@@ -41,6 +41,8 @@ extends CharacterBody2D
 
 var controls_frozen : bool = false
 
+var previous_direction : Vector2
+
 #region /// Standard Variables
 var direction : Vector2 = Vector2.ZERO
 var gravity : float = 980
@@ -59,6 +61,10 @@ var current_state : PlayerState :
 var previous_state : PlayerState :
 	get : return states[1]
 #endregion
+
+@onready var attack_sprite: Sprite2D = $AttackSprite
+@onready var attack_area: AttackArea = $AttackArea
+
 
 func _ready() -> void:
 	initialize_states()
@@ -165,7 +171,7 @@ func change_state( new_state : PlayerState) -> void:
 	#$StateLabel.text = current_state.name
 
 func update_direction() -> void:
-	var previous_direction : Vector2 = direction
+	previous_direction = direction
 	
 	var x_axis : float = Input.get_axis("left", "right")
 	var y_axis : float = Input.get_axis("up", "down")
@@ -177,19 +183,19 @@ func update_direction() -> void:
 	#moving.emit(direction.x)
 
 func set_direction() -> void:
-	#if previous_direction.x != direction.x:
-		#attack_area.flip( direction.x )
+	if previous_direction.x != direction.x:
+		attack_area.flip( direction.x )
 	if direction.x < 0:
 		#LEFT
 		sprite.flip_h = true
 		$SwordPivot.scale.x = -1
-		#attack_sprite.flip_h = true
+		attack_sprite.flip_h = true
 		#attack_sprite.position.x = -7
 	elif direction.x > 0:
 		#RIGHT
 		sprite.flip_h = false
 		$SwordPivot.scale.x = 1
-		#attack_sprite.flip_h = false
+		attack_sprite.flip_h = false
 		#attack_sprite.position.x = 7
 
 func wall_jump() -> void:

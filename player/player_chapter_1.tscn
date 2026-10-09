@@ -12,6 +12,11 @@
 [ext_resource type="Script" uid="uid://cnhtoww7q2skq" path="res://player/states/cutscene.gd" id="9_xkeke"]
 [ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="10_5vlj5"]
 [ext_resource type="Script" uid="uid://b3i5iwv614bfx" path="res://player/states/wall_jump.gd" id="10_6mrhh"]
+[ext_resource type="Script" uid="uid://dfji61scpxui5" path="res://player/states/ledge_grab.gd" id="12_ci03e"]
+[ext_resource type="Script" uid="uid://dv7qgp2ky62s5" path="res://player/states/ledge_climb.gd" id="13_0n02l"]
+[ext_resource type="Script" uid="uid://chewrh75qbryy" path="res://player/states/attack.gd" id="15_0n02l"]
+[ext_resource type="Texture2D" uid="uid://dn3m2qing2g65" path="res://player/player_attack_effect.png" id="16_60saf"]
+[ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="17_55uae"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
 atlas = ExtResource("10_5vlj5")
@@ -38,6 +43,182 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -13)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackSprite:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_60saf"]
+resource_name = "attack"
+length = 0.4
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 48, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackSprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -13)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackSprite:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_55uae"]
+resource_name = "attack_2"
+length = 0.4
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 56, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackSprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -13)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackSprite:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
 }
 
 [sub_resource type="Animation" id="Animation_hg6s5"]
@@ -73,6 +254,69 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_6mrhh"]
+resource_name = "jump"
+length = 0.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [32]
+}
+
+[sub_resource type="Animation" id="Animation_ci03e"]
+resource_name = "ledge_climb"
+length = 0.4
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [32]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -16), Vector2(0, -16), Vector2(0, -16), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7rx6s"]
+resource_name = "ledge_grab"
+length = 0.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [40]
 }
 
 [sub_resource type="Animation" id="Animation_8t03j"]
@@ -114,8 +358,13 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
 _data = {
 &"RESET": SubResource("Animation_g1dw6"),
+&"attack": SubResource("Animation_60saf"),
+&"attack_2": SubResource("Animation_55uae"),
 &"crouch": SubResource("Animation_hg6s5"),
 &"idle": SubResource("Animation_rkbax"),
+&"jump": SubResource("Animation_6mrhh"),
+&"ledge_climb": SubResource("Animation_ci03e"),
+&"ledge_grab": SubResource("Animation_7rx6s"),
 &"run": SubResource("Animation_8t03j"),
 &"walk": SubResource("Animation_rgyib")
 }
@@ -125,11 +374,15 @@ size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(15, 16)
+
 [node name="Player_Ch_1" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
 collision_mask = 3
 script = ExtResource("1_u8n11")
+max_fall_velocity = 500.0
 
 [node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
 
@@ -142,13 +395,21 @@ texture = SubResource("AtlasTexture_xkeke")
 position = Vector2(0, -12)
 texture = ExtResource("2_xkeke")
 hframes = 8
-vframes = 4
+vframes = 8
+
+[node name="AttackSprite" type="Sprite2D" parent="." unique_id=895634804]
+position = Vector2(0, -13)
+texture = ExtResource("16_60saf")
+vframes = 2
+frame = 1
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1161313516]
+visible = false
 position = Vector2(-1, -11)
 shape = SubResource("CapsuleShape2D_xrivr")
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=892344363]
+visible = false
 position = Vector2(-1, -8)
 shape = SubResource("CapsuleShape2D_rgyib")
 disabled = true
@@ -205,7 +466,7 @@ script = ExtResource("8_r1u67")
 [node name="Fall" type="Node" parent="States" unique_id=1377563208]
 unique_name_in_owner = true
 script = ExtResource("7_ci03e")
-fall_gravity_multiplier = 1.5
+fall_gravity_multiplier = 1.4
 
 [node name="WallJump" type="Node" parent="States" unique_id=1944430332]
 unique_name_in_owner = true
@@ -215,11 +476,24 @@ script = ExtResource("10_6mrhh")
 unique_name_in_owner = true
 script = ExtResource("8_0n02l")
 
+[node name="LedgeGrab" type="Node" parent="States" unique_id=1034480881]
+unique_name_in_owner = true
+script = ExtResource("12_ci03e")
+
+[node name="LedgeClimb" type="Node" parent="States" unique_id=2060761929]
+unique_name_in_owner = true
+script = ExtResource("13_0n02l")
+
 [node name="Cutscene" type="Node" parent="States" unique_id=693616136]
 unique_name_in_owner = true
 script = ExtResource("9_xkeke")
 
+[node name="Attack" type="Node" parent="States" unique_id=171786069]
+unique_name_in_owner = true
+script = ExtResource("15_0n02l")
+
 [node name="WallJump" type="Node2D" parent="." unique_id=1489364901]
+visible = false
 
 [node name="BottomLeft" type="RayCast2D" parent="WallJump" unique_id=1300104529]
 position = Vector2(-3, -2)
@@ -228,3 +502,36 @@ target_position = Vector2(-4, 0)
 [node name="BottomRight" type="RayCast2D" parent="WallJump" unique_id=843238785]
 position = Vector2(1, -2)
 target_position = Vector2(4, 0)
+
+[node name="LedgeGrab" type="Node2D" parent="." unique_id=51571137]
+visible = false
+
+[node name="LedgeRightUp" type="RayCast2D" parent="LedgeGrab" unique_id=1778585843]
+position = Vector2(-1, -24)
+target_position = Vector2(12, 0)
+collision_mask = 3
+
+[node name="LedgeLeftUp" type="RayCast2D" parent="LedgeGrab" unique_id=813822628]
+position = Vector2(-1, -24)
+target_position = Vector2(-12, 0)
+collision_mask = 3
+
+[node name="LedgeRightDown" type="RayCast2D" parent="LedgeGrab" unique_id=10340807]
+position = Vector2(1, -18)
+target_position = Vector2(6, 0)
+collision_mask = 3
+
+[node name="LedgeLeftDown" type="RayCast2D" parent="LedgeGrab" unique_id=1247624658]
+position = Vector2(-3, -18)
+target_position = Vector2(-6, 0)
+collision_mask = 3
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1872901722]
+collision_layer = 65536
+collision_mask = 524288
+script = ExtResource("17_55uae")
+metadata/_custom_type_script = "uid://bkjemfho00d7v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=604374111]
+position = Vector2(7.5, -8)
+shape = SubResource("RectangleShape2D_13qdw")

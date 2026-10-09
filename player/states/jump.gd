@@ -36,10 +36,10 @@ func handle_input( event : InputEvent ) -> PlayerState:
 	#if (event.is_action_pressed("dash")) and player.can_dash():
 		#return dash
 		
-	#if (event.is_action_pressed("attack")):
+	if (event.is_action_pressed("attack")):
 		#if player.ground_slam and Input.is_action_pressed("down"):
 			#return ground_slam
-		#return attack
+		return attack
 		
 	if event.is_action_released("jump"):
 		if player.velocity.y < 0:
