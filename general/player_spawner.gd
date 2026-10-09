@@ -11,6 +11,8 @@ extends Node2D
 @export var facing_right : bool = true
 @export var quest : int = 0
 
+@export var collision_map : TileMapLayer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -25,7 +27,7 @@ func _ready() -> void:
 	
 	spawn_player()
 	
-	var c : CutsceneTrigger = get_parent().get_node("IntroCutscene")
+	var c : CutsceneTrigger = get_parent().get_node_or_null("IntroCutscene")
 	
 	if c != null:
 		if c.spawns_player:
@@ -50,12 +52,14 @@ func spawn_player() -> void:
 		if not facing_right:
 			player.direction = Vector2.LEFT
 			player.set_direction()
+			
+		if collision_map:
+			player.set_collision_map(collision_map)
 	# Position player in the level
 	GameData.player.global_position = self.global_position
 	
 	if quest >= 0:
 		QuestManager.update_quest(quest, true)
-	
 
 func assign_camera() -> void:
 	if CameraController.camera == null:
@@ -69,7 +73,7 @@ func assign_camera() -> void:
 	#CameraController.camera.global_position = GameData.player.global_position	
 	#CameraController.camera.reparent(GameData.player)
 	if starting_camera_zoom > 0:
-		CameraController.assign_zoom(starting_camera_zoom)
+		CameraController.set_zoom(starting_camera_zoom)
 	CameraController.camera.offset = camera_offset	
 	
 	await get_tree().process_frame
