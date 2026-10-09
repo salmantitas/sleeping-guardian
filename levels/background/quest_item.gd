@@ -1,5 +1,5 @@
 class_name QuestItem
-extends Sprite2D
+extends Node2D
 
 @export var quest_prerequisite : int = -1
 @export var anim_name : String = ""
