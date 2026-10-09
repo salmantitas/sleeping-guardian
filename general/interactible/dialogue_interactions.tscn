@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bsyttxwflih"]
 
-[ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/dialogue/dialogue_interactions.gd" id="1_xblsv"]
+[ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/interactible/dialogue_interactions.gd" id="1_xblsv"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_32xo6"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
