@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://chewrh75qbryy" path="res://player/states/attack.gd" id="15_0n02l"]
 [ext_resource type="Texture2D" uid="uid://dn3m2qing2g65" path="res://player/player_attack_effect.png" id="16_60saf"]
 [ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="17_55uae"]
+[ext_resource type="AudioStream" uid="uid://dl3ephbpe27pp" path="res://assets/audio/player_attack.wav" id="17_aupjx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
 atlas = ExtResource("10_5vlj5")
@@ -380,7 +381,7 @@ size = Vector2(15, 16)
 [node name="Player_Ch_1" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_u8n11")
 max_fall_velocity = 500.0
 
@@ -491,6 +492,7 @@ script = ExtResource("9_xkeke")
 [node name="Attack" type="Node" parent="States" unique_id=171786069]
 unique_name_in_owner = true
 script = ExtResource("15_0n02l")
+audio = ExtResource("17_aupjx")
 
 [node name="WallJump" type="Node2D" parent="." unique_id=1489364901]
 visible = false

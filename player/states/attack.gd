@@ -1,10 +1,11 @@
 class_name PlayerStateAttack 
 extends PlayerState
 
-@export var audio : AudioStream
-
 @export var combo_time_window : float = 0.4
 @export var speed : float = 100
+
+@export var audio : AudioStream
+@export var pitch_shift : float = 0.4
 
 var timer : float = 0
 var combo : int = 0
@@ -57,7 +58,7 @@ func do_attack() -> void:
 	attack_sprite.show()
 	player.animation_player.play(anim_name)
 	player.attack_area.activate()
-	Audio.play_spatial_sound(audio, player.global_position, 0.4)
+	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 
 func _on_animation_finished(_name : String) -> void:
 	if timer > 0:
