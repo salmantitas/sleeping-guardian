@@ -35,7 +35,7 @@ func _ready() -> void:
 		return
 	target = patrol_locations[0]
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	
