@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_o8qt1"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="6_jsgwq"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="7_7stgl"]
-[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="8_o8qt1"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_o8qt1"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="9_a3xgs"]
-[ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="9_jc37q"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_jsgwq"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="9_o8qt1"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="10_3p7dg"]
-[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="12_jsgwq"]
-
+[ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="11_jsgwq"]
+[ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/audio/main_theme.wav" id="12_elpwo"]
 
 [sub_resource type="Animation" id="Animation_o8qt1"]
 length = 0.001
@@ -93,17 +93,10 @@ script = ExtResource("9_jsgwq")
 npc_info = ExtResource("10_3p7dg")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCJump" type="Node2D" parent="NPCs/Npc/DialogueInteractions/DialogueCutscene_Jump" unique_id=1986698769 node_paths=PackedStringArray("npc")]
-position = Vector2(173, 250)
-script = ExtResource("9_jc37q")
-npc = NodePath("../../..")
-metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
-
-[node name="CutsceneActionNPCJump2" type="Node2D" parent="NPCs/Npc/DialogueInteractions/DialogueCutscene_Jump" unique_id=1229226815 node_paths=PackedStringArray("npc")]
-position = Vector2(266, 252)
-script = ExtResource("9_jc37q")
-npc = NodePath("../../..")
-metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+[node name="CutsceneActionMusic2" type="Node2D" parent="NPCs/Npc/DialogueInteractions/DialogueCutscene_Jump" unique_id=1538010446]
+script = ExtResource("11_jsgwq")
+track = ExtResource("9_o8qt1")
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="Npc2" parent="NPCs" unique_id=337292789 instance=ExtResource("7_7stgl")]
 position = Vector2(81, 257)
@@ -116,13 +109,11 @@ script = ExtResource("9_jsgwq")
 npc_info = ExtResource("10_3p7dg")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="NPCs/Npc2/DialogueInteractions/DialogueCutscene_Move" unique_id=1653690443 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(126, 249)
-script = ExtResource("12_jsgwq")
-timing_method = 2
-object_to_move = NodePath("../../..")
-move_speed = 50.0
-metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+[node name="CutsceneActionMusic" type="Node2D" parent="NPCs/Npc2/DialogueInteractions/DialogueCutscene_Move" unique_id=1465726113]
+script = ExtResource("11_jsgwq")
+track = ExtResource("12_elpwo")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=356266860]
 libraries/ = SubResource("AnimationLibrary_3p7dg")
