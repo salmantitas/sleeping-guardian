@@ -2,14 +2,14 @@
 
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="1_uiejl"]
 [ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/door.tscn" id="2_5jakh"]
-[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="3_h3fg3"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_h3fg3"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="4_3x1vv"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="5_c5r8j"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="6_t1luq"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_0cluf"]
-[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://Assets/Audio/village_theme.wav" id="8_lcb4f"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="8_lcb4f"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_4eep8"]
-[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://Player/player_chapter_1.png" id="11_2w3d3"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="11_2w3d3"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="12_t1alf"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="13_ovwsr"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="14_c5mfg"]
@@ -555,6 +555,7 @@ position = Vector2(168, 284)
 scale = Vector2(3, 1)
 zoom_left = 2.0
 horizontal = false
+camera_offset = Vector2(0, 0)
 size = 5
 
 [node name="NPCs" type="Node2D" parent="." unique_id=35837598]
@@ -757,7 +758,7 @@ position = Vector2(11, -9)
 rotation = -1.5707964
 texture = ExtResource("11_2w3d3")
 hframes = 8
-vframes = 4
+vframes = 8
 
 [node name="DialogueInteractions" parent="IntroCutscene" unique_id=962300509 instance=ExtResource("3_h3fg3")]
 visible = false
