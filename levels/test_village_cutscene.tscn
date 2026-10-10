@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="10_h0wpu"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="11_01diu"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="12_ervyi"]
-[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="13_pmoi3"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="13_pmoi3"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="14_fvle3"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="15_gprhg"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="16_rgsnq"]
@@ -175,7 +175,7 @@ metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 [node name="CutsceneActionNPCJump2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1774264487 node_paths=PackedStringArray("npc")]
 position = Vector2(171, 254)
 script = ExtResource("17_04nig")
-jump_velocity = 150.0
+jump_velocity = 200.0
 npc = NodePath("../../../../NPCs/Lavender")
 mask_reactivation_distance = 0.0
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
