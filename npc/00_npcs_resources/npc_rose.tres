@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_7bq7y"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_ogwqr"]
 
+
 [resource]
 script = ExtResource("2_7bq7y")
 npc_name = "Player"

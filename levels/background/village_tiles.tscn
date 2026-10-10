@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="6_jl8n2"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="7_d8lpi"]
 
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1dv1"]
 atlas = ExtResource("5_e1dv1")
 region = Rect2(400, 272, 48, 16)

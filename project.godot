@@ -99,6 +99,7 @@ attack={
 
 2d_physics/layer_1="Walls"
 2d_physics/layer_2="One Way Platforms"
+2d_physics/layer_3="Stairs"
 2d_physics/layer_13="Interaction"
 2d_physics/layer_14="Player Interaction"
 2d_physics/layer_15="NPC"

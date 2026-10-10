@@ -3,16 +3,15 @@
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="1_0kkpv"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_2qa86"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="3_ojljd"]
-[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://Assets/Audio/village_theme.wav" id="4_d8tjk"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="4_d8tjk"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_1ivc6"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="6_5wiex"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="7_fwpnh"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="8_wm0ed"]
-[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/dialogue/dialogue_interactions.tscn" id="9_k2o21"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="9_k2o21"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="10_70v15"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="11_2sgcr"]
 [ext_resource type="PackedScene" uid="uid://cnctjyowuaryh" path="res://npc/npc_behavior/npc_behavior_wander.tscn" id="12_og2jv"]
-
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
@@ -101,6 +100,7 @@ position = Vector2(168, 284)
 scale = Vector2(3, 1)
 zoom_left = 2.0
 horizontal = false
+camera_offset = Vector2(0, 0)
 size = 5
 
 [node name="NPCs" type="Node2D" parent="." unique_id=35837598]

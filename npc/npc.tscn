@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_3i1kj"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_3i1kj"]
 
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
 height = 28.0

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyiflombtsqwu" path="res://npc/npc_behavior/patrol_location.gd" id="1_ct4ss"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_i5k86"]
 
+
 [sub_resource type="Gradient" id="Gradient_4bsxb"]
 offsets = PackedFloat32Array(0.4491018, 0.61077845, 0.7724551)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)

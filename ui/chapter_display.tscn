@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://enjs18sshy5f" path="res://ui/chapter_display.gd" id="1_tuq81"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_wt6tv"]
 
+
 [sub_resource type="Animation" id="Animation_kp5pb"]
 length = 0.001
 tracks/0/type = "value"

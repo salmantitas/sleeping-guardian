@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_ylu7e"]
 [ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="2_a53dn"]
 
+
 [sub_resource type="Gradient" id="Gradient_g1dw6"]
 offsets = PackedFloat32Array(0, 0.34131736, 1)
 colors = PackedColorArray(0, 0, 0, 0.78431374, 0, 0, 0, 0.5882353, 0, 0, 0, 0)
