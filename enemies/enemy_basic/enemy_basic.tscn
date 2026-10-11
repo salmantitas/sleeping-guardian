@@ -4,12 +4,15 @@
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="2_7mrud"]
 [ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_w6tmo"]
 [ext_resource type="Script" uid="uid://dsui8o56q7col" path="res://general/interactible/damage_area.gd" id="4_ea0wk"]
+[ext_resource type="AudioStream" uid="uid://dvgpef70rryoq" path="res://assets/audio/hit.wav" id="5_57llf"]
 [ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="5_wey26"]
 [ext_resource type="Script" uid="uid://sibkwxog1ufl" path="res://enemies/ai/decision_engines/decision_engine_basic.gd" id="6_1bf10"]
+[ext_resource type="Script" uid="uid://bkjked7fsyfsb" path="res://general/interactible/hazard_area.gd" id="6_d05qe"]
 [ext_resource type="Script" uid="uid://wksjvblls8lf" path="res://enemies/ai/enemy_state_machine.gd" id="7_1bf10"]
 [ext_resource type="Script" uid="uid://ci6lp4psnysm" path="res://enemies/ai/enemy_states/es_idle.gd" id="8_sfgn4"]
 [ext_resource type="Script" uid="uid://ds0qeel5d2g5c" path="res://enemies/ai/enemy_states/es_stun.gd" id="9_1bf10"]
 [ext_resource type="Script" uid="uid://c2o1s3yl2ws0q" path="res://enemies/ai/enemy_states/es_death.gd" id="10_57llf"]
+[ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="14_3f31t"]
 
 [sub_resource type="Animation" id="Animation_sfgn4"]
 length = 0.001
@@ -60,6 +63,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_57llf"]
 resource_name = "stun"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -88,6 +92,9 @@ height = 22.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(13, 30)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57llf"]
+size = Vector2(9, 26)
+
 [node name="EnemyBasic" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_fvaiq")
@@ -108,14 +115,26 @@ position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_xrivr")
 
 [node name="DamageArea" type="Area2D" parent="." unique_id=509320076]
+visible = false
 collision_layer = 524288
-collision_mask = 65536
+collision_mask = 98304
 script = ExtResource("4_ea0wk")
+audio = ExtResource("5_57llf")
 metadata/_custom_type_script = "uid://dsui8o56q7col"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=155333439]
 position = Vector2(-0.5, 2)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1997333883]
+collision_layer = 262144
+collision_mask = 32768
+script = ExtResource("6_d05qe")
+metadata/_custom_type_script = "uid://bkjked7fsyfsb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1209466408]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_57llf")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1072151676]
 collision_layer = 262144
@@ -148,3 +167,6 @@ unique_name_in_owner = true
 script = ExtResource("10_57llf")
 anim_name = "death"
 metadata/_custom_type_script = "uid://db85jh64utiio"
+
+[node name="HitComponent" type="Node" parent="." unique_id=2036939608]
+script = ExtResource("14_3f31t")

@@ -7,7 +7,9 @@ extends EnemyState
 # var enemy : Enemy
 # var blackboard : Blackboard
 
-@export var knockback_strength : float = 100
+@export var knockback_strength : float = 600
+@export var knockback_duration : float = 0.1
+
 var duration : float = 0
 var vel_x : float = 0
 var timer : float = 0
@@ -36,7 +38,12 @@ func exit() -> void:
 
 func physics_update( delta : float ) -> void:
 	timer += delta
-	enemy.velocity.x = vel_x * ( 1 - timer / duration )
+	
+	if timer <= knockback_duration:
+		enemy.velocity.x = vel_x
+	else:
+		enemy.velocity.x = 0
+		
 	if timer >= duration:
 		blackboard.can_decide = true
 

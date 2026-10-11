@@ -8,8 +8,10 @@ extends EnemyState
 # var enemy : Enemy
 # var blackboard : Blackboard
 
-@export var knockback_strength : float = 100
-var duration : float = 0
+@export var knockback_strength : float = 400
+@export var knockback_duration : float = 0.1
+
+var stun_duration : float = 0
 var vel_x : float = 0
 var timer : float = 0
 
@@ -27,9 +29,13 @@ func exit() -> void:
 
 func physics_update( delta : float ) -> void:
 	timer += delta
-	enemy.velocity.x = vel_x * ( 1 - timer / duration )
-	if timer >= duration:
+	if timer <= knockback_duration:
+		enemy.velocity.x = vel_x
+	else:
+		enemy.velocity.x = 0
+	if timer >= stun_duration:
 		blackboard.can_decide = true
+		enemy.velocity.x = 0
 
 func start() -> void:
 	var anim : String = anim_name if anim_name else "stun"
@@ -37,7 +43,7 @@ func start() -> void:
 		enemy.animation.seek(0)
 	else:
 		enemy.play_animation( anim )
-	duration = enemy.animation.current_animation_length
+	stun_duration = enemy.animation.current_animation_length
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)
 	blackboard.damage_source = null

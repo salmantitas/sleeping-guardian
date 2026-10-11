@@ -16,7 +16,7 @@ signal was_killed()
 var sprite : Sprite2D
 var animation : AnimationPlayer
 var damage_area : DamageArea
-#var hazard_area : HazardArea
+var hazard_area : HazardArea
 
 # State Machine
 var state_machine : EnemyStateMachine
@@ -42,8 +42,8 @@ func setup() -> void:
 		elif c is DamageArea and not damage_area:
 			damage_area = c
 			c.damage_taken.connect( _on_damage_taken )
-		#elif c is HazardArea and not hazard_area:
-			#hazard_area = c
+		elif c is HazardArea and not hazard_area:
+			hazard_area = c
 		elif c is EnemyStateMachine and not state_machine:
 			state_machine = c
 		elif c is DecisionEngine and not decision_engine:
@@ -85,7 +85,7 @@ func _on_damage_taken( a : AttackArea ) -> void:
 	blackboard.health -= a.damage
 	if blackboard.health <= 0:
 		damage_area.queue_free()
-		#hazard_area.queue_free()
+		hazard_area.queue_free()
 		was_killed.emit()
 	was_hit.emit( a )
 
