@@ -68,6 +68,6 @@ target_position = Vector2(215, 245)
 position = Vector2(1222, 259)
 
 [node name="PlayerMarker" parent="." unique_id=532627325 instance=ExtResource("11_rqylf")]
-position = Vector2(213, 261)
+position = Vector2(758, 252)
 starting_camera_zoom = 2.0
 facing_right = false

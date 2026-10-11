@@ -468,6 +468,7 @@ script = ExtResource("8_r1u67")
 unique_name_in_owner = true
 script = ExtResource("7_ci03e")
 fall_gravity_multiplier = 1.4
+enable_coyote_time = false
 
 [node name="WallJump" type="Node" parent="States" unique_id=1944430332]
 unique_name_in_owner = true
@@ -506,26 +507,23 @@ position = Vector2(1, -2)
 target_position = Vector2(4, 0)
 
 [node name="LedgeGrab" type="Node2D" parent="." unique_id=51571137]
-visible = false
 
 [node name="LedgeRightUp" type="RayCast2D" parent="LedgeGrab" unique_id=1778585843]
 position = Vector2(-1, -24)
 target_position = Vector2(12, 0)
-collision_mask = 3
 
 [node name="LedgeLeftUp" type="RayCast2D" parent="LedgeGrab" unique_id=813822628]
 position = Vector2(-1, -24)
 target_position = Vector2(-12, 0)
-collision_mask = 3
 
 [node name="LedgeRightDown" type="RayCast2D" parent="LedgeGrab" unique_id=10340807]
-position = Vector2(1, -18)
-target_position = Vector2(6, 0)
+position = Vector2(-1, -19)
+target_position = Vector2(4, 0)
 collision_mask = 3
 
 [node name="LedgeLeftDown" type="RayCast2D" parent="LedgeGrab" unique_id=1247624658]
-position = Vector2(-3, -18)
-target_position = Vector2(-6, 0)
+position = Vector2(-1, -19)
+target_position = Vector2(-4, 0)
 collision_mask = 3
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1872901722]
