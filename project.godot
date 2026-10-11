@@ -27,6 +27,8 @@ SignalBus="*uid://bvrghxnhtapv4"
 DialogueSystem="*uid://ux0x1h0oda5q"
 QuestManager="*uid://b5r5cjbrj23kk"
 CameraController="*uid://x6amcp86fk0a"
+VisualEffects="*uid://ffik0776m3tg"
+Utility="*uid://cjusocibxhx76"
 
 [debug]
 
@@ -104,8 +106,6 @@ attack={
 2d_physics/layer_14="Player Interaction"
 2d_physics/layer_15="NPC"
 2d_physics/layer_16="Player"
-2d_physics/layer_17="Player Attack Area"
-2d_physics/layer_18="Player Damage Area"
 2d_physics/layer_19="Enemy Attack Area"
 2d_physics/layer_20="Enemy Damage Area"
 

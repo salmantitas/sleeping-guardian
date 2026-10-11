@@ -19,6 +19,8 @@ extends CharacterBody2D
 @onready var raycast_ledge_right_down: RayCast2D = $LedgeGrab/LedgeRightDown
 @onready var raycast_ledge_left_down: RayCast2D = $LedgeGrab/LedgeLeftDown
 
+@onready var platform_climb_shape_cast: ShapeCast2D = $PlatformClimbShapeCast
+
 #region /// Export Variables
 @export var walk_speed : float = 60
 @export var run_speed : float = 90

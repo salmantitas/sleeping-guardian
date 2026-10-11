@@ -14,10 +14,15 @@
 [ext_resource type="Script" uid="uid://b3i5iwv614bfx" path="res://player/states/wall_jump.gd" id="10_6mrhh"]
 [ext_resource type="Script" uid="uid://dfji61scpxui5" path="res://player/states/ledge_grab.gd" id="12_ci03e"]
 [ext_resource type="Script" uid="uid://dv7qgp2ky62s5" path="res://player/states/ledge_climb.gd" id="13_0n02l"]
+[ext_resource type="Script" uid="uid://c3gh8t7ryup1e" path="res://player/states/stun.gd" id="14_4xhqo"]
 [ext_resource type="Script" uid="uid://chewrh75qbryy" path="res://player/states/attack.gd" id="15_0n02l"]
 [ext_resource type="Texture2D" uid="uid://dn3m2qing2g65" path="res://player/player_attack_effect.png" id="16_60saf"]
 [ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="17_55uae"]
 [ext_resource type="AudioStream" uid="uid://dl3ephbpe27pp" path="res://assets/audio/player_attack.wav" id="17_aupjx"]
+[ext_resource type="Script" uid="uid://bukmj7ijm00le" path="res://general/hitstop.gd" id="19_fsmlr"]
+[ext_resource type="Script" uid="uid://dsui8o56q7col" path="res://general/interactible/damage_area.gd" id="20_six2x"]
+[ext_resource type="AudioStream" uid="uid://dvgpef70rryoq" path="res://assets/audio/hit.wav" id="21_4xhqo"]
+[ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="23_f02ra"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
 atlas = ExtResource("10_5vlj5")
@@ -338,6 +343,23 @@ tracks/0/keys = {
 "values": [16, 17, 18, 19, 20, 21, 22, 23]
 }
 
+[sub_resource type="Animation" id="Animation_4xhqo"]
+resource_name = "stun"
+length = 0.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [24]
+}
+
 [sub_resource type="Animation" id="Animation_rgyib"]
 resource_name = "walk"
 length = 1.2
@@ -367,6 +389,7 @@ _data = {
 &"ledge_climb": SubResource("Animation_ci03e"),
 &"ledge_grab": SubResource("Animation_7rx6s"),
 &"run": SubResource("Animation_8t03j"),
+&"stun": SubResource("Animation_4xhqo"),
 &"walk": SubResource("Animation_rgyib")
 }
 
@@ -374,9 +397,16 @@ _data = {
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
+size = Vector2(10, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsmlr"]
+size = Vector2(10, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(15, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f02ra"]
+size = Vector2(6, 20)
 
 [node name="Player_Ch_1" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
@@ -384,67 +414,6 @@ collision_layer = 32768
 collision_mask = 7
 script = ExtResource("1_u8n11")
 max_fall_velocity = 500.0
-
-[node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
-
-[node name="SwordSprite" type="Sprite2D" parent="SwordPivot" unique_id=190483559]
-position = Vector2(-0.99999976, -10)
-rotation = -0.705113
-texture = SubResource("AtlasTexture_xkeke")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
-position = Vector2(0, -12)
-texture = ExtResource("2_xkeke")
-hframes = 8
-vframes = 8
-
-[node name="AttackSprite" type="Sprite2D" parent="." unique_id=895634804]
-position = Vector2(0, -13)
-texture = ExtResource("16_60saf")
-vframes = 2
-frame = 1
-
-[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1161313516]
-visible = false
-position = Vector2(-1, -11)
-shape = SubResource("CapsuleShape2D_xrivr")
-
-[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=892344363]
-visible = false
-position = Vector2(-1, -8)
-shape = SubResource("CapsuleShape2D_rgyib")
-disabled = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=118978357]
-libraries/ = SubResource("AnimationLibrary_g1dw6")
-autoplay = &"idle"
-
-[node name="InputLabel" type="Label" parent="." unique_id=102194865]
-visible = false
-offset_left = -39.0
-offset_top = -41.0
-offset_right = 41.0
-offset_bottom = -18.0
-theme = ExtResource("3_5vlj5")
-text = "Press"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PlayerInteraction" type="Area2D" parent="." unique_id=1718559815]
-visible = false
-collision_layer = 8192
-collision_mask = 0
-monitoring = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerInteraction" unique_id=795957203]
-position = Vector2(0, -12)
-shape = SubResource("RectangleShape2D_xrivr")
-
-[node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=850714678]
-visible = false
-shape = SubResource("RectangleShape2D_yw30f")
-target_position = Vector2(0, 2)
-collision_mask = 2
 
 [node name="States" type="Node" parent="." unique_id=13794803]
 
@@ -495,6 +464,80 @@ unique_name_in_owner = true
 script = ExtResource("15_0n02l")
 audio = ExtResource("17_aupjx")
 
+[node name="Stun" type="Node" parent="States" unique_id=886931660]
+unique_name_in_owner = true
+script = ExtResource("14_4xhqo")
+metadata/_custom_type_script = "uid://c3gh8t7ryup1e"
+
+[node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
+
+[node name="SwordSprite" type="Sprite2D" parent="SwordPivot" unique_id=190483559]
+position = Vector2(-0.99999976, -10)
+rotation = -0.705113
+texture = SubResource("AtlasTexture_xkeke")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=406083323]
+position = Vector2(0, -12)
+texture = ExtResource("2_xkeke")
+hframes = 8
+vframes = 8
+
+[node name="AttackSprite" type="Sprite2D" parent="." unique_id=895634804]
+visible = false
+position = Vector2(0, -13)
+texture = ExtResource("16_60saf")
+vframes = 2
+frame = 1
+
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1161313516]
+visible = false
+position = Vector2(-1, -11)
+shape = SubResource("CapsuleShape2D_xrivr")
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=892344363]
+visible = false
+position = Vector2(-1, -8)
+shape = SubResource("CapsuleShape2D_rgyib")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=118978357]
+libraries/ = SubResource("AnimationLibrary_g1dw6")
+autoplay = &"idle"
+
+[node name="InputLabel" type="Label" parent="." unique_id=102194865]
+visible = false
+offset_left = -39.0
+offset_top = -41.0
+offset_right = 41.0
+offset_bottom = -18.0
+theme = ExtResource("3_5vlj5")
+text = "Press"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerInteraction" type="Area2D" parent="." unique_id=1718559815]
+visible = false
+collision_layer = 8192
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerInteraction" unique_id=795957203]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=850714678]
+visible = false
+shape = SubResource("RectangleShape2D_yw30f")
+target_position = Vector2(0, 2)
+collision_mask = 2
+
+[node name="PlatformClimbShapeCast" type="ShapeCast2D" parent="." unique_id=1770844013]
+visible = false
+position = Vector2(-1, -20)
+shape = SubResource("RectangleShape2D_fsmlr")
+target_position = Vector2(0, -2)
+collision_mask = 2
+
 [node name="WallJump" type="Node2D" parent="." unique_id=1489364901]
 visible = false
 
@@ -507,6 +550,7 @@ position = Vector2(1, -2)
 target_position = Vector2(4, 0)
 
 [node name="LedgeGrab" type="Node2D" parent="." unique_id=51571137]
+visible = false
 
 [node name="LedgeRightUp" type="RayCast2D" parent="LedgeGrab" unique_id=1778585843]
 position = Vector2(-1, -24)
@@ -517,17 +561,16 @@ position = Vector2(-1, -24)
 target_position = Vector2(-12, 0)
 
 [node name="LedgeRightDown" type="RayCast2D" parent="LedgeGrab" unique_id=10340807]
-position = Vector2(-1, -19)
+position = Vector2(-1, -20)
 target_position = Vector2(4, 0)
-collision_mask = 3
 
 [node name="LedgeLeftDown" type="RayCast2D" parent="LedgeGrab" unique_id=1247624658]
-position = Vector2(-1, -19)
+position = Vector2(-1, -20)
 target_position = Vector2(-4, 0)
-collision_mask = 3
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1872901722]
-collision_layer = 65536
+visible = false
+collision_layer = 98304
 collision_mask = 524288
 script = ExtResource("17_55uae")
 metadata/_custom_type_script = "uid://bkjemfho00d7v"
@@ -535,3 +578,31 @@ metadata/_custom_type_script = "uid://bkjemfho00d7v"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=604374111]
 position = Vector2(7.5, -8)
 shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Hitstop" type="Node" parent="AttackArea" unique_id=484589352]
+script = ExtResource("19_fsmlr")
+time_scale = 0.03
+duration = 0.02
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1595482902]
+unique_name_in_owner = true
+visible = false
+collision_layer = 32768
+collision_mask = 262144
+script = ExtResource("20_six2x")
+audio = ExtResource("21_4xhqo")
+metadata/_custom_type_script = "uid://dsui8o56q7col"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1158086909]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_f02ra")
+
+[node name="Hitstop" type="Node" parent="DamageArea" unique_id=424762118]
+script = ExtResource("19_fsmlr")
+time_scale = 0.02
+duration = 0.02
+metadata/_custom_type_script = "uid://bukmj7ijm00le"
+
+[node name="HitComponent" type="Node" parent="." unique_id=573217010]
+script = ExtResource("23_f02ra")
+color = Color(18.892157, 18.892157, 18.892157, 1)

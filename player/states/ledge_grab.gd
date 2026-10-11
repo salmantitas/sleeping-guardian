@@ -37,6 +37,12 @@ func enter() -> void:
 			_tile_coordinates = player.collision_map.local_to_map(_collision_point)
 			corner_grab_position = player.collision_map.map_to_local(_tile_coordinates) - _tile_size_correction
 	
+	if player.platform_climb_shape_cast.is_colliding():
+		_collision_point = player.platform_climb_shape_cast.get_collision_point(0)
+		_tile_coordinates = player.collision_map.local_to_map(_collision_point)
+		_tile_size_correction = Vector2(16,1) / 2
+		corner_grab_position = player.collision_map.map_to_local(_tile_coordinates) - _tile_size_correction
+	
 	ledge_grab_snap_position = Vector2(corner_grab_position.x + player.ledge_direction.x * -1, corner_grab_position.y + 6)
 	#player.global_position = ledge_grab_snap_position + Vector2(0,20)
 	
