@@ -72,7 +72,7 @@ size = Vector2(177.80005, 20)
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_d0qfu")]
 position = Vector2(1463, 212)
 size = 6
-target_level = "uid://b60yqlcedsqh3"
+target_level = "uid://5eha6bcqcjif"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
@@ -148,18 +148,6 @@ libraries/ = SubResource("AnimationLibrary_8arog")
 position = Vector2(-10, -205)
 next_quest_index = 20
 
-[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1111997804]
-script = ExtResource("14_fvle3")
-text = "Hey!"
-npc_info = ExtResource("11_01diu")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=109372522]
-script = ExtResource("14_fvle3")
-text = "Why are you still up there?"
-npc_info = ExtResource("15_gprhg")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=526598463]
 script = ExtResource("16_rgsnq")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
@@ -180,33 +168,27 @@ npc = NodePath("../../../../NPCs/Lavender")
 mask_reactivation_distance = 0.0
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
-[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1614470453]
+[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1614470453]
 script = ExtResource("14_fvle3")
-text = "Let's go to the woods!"
+text = "I heard that a strange tree showed up at the woods."
 npc_info = ExtResource("11_01diu")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1474300463]
+[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1306836819]
 script = ExtResource("14_fvle3")
-text = "Why?"
-npc_info = ExtResource("15_gprhg")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1144194511]
-script = ExtResource("14_fvle3")
-text = "I heard there were some dangerous creatures there!"
+text = "Let's go check it out!"
 npc_info = ExtResource("11_01diu")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1937383697]
+[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1474300463]
 script = ExtResource("14_fvle3")
-text = "That sounds like a very good reason to not go there."
+text = "Why do I ge a bad feeling about this?"
 npc_info = ExtResource("15_gprhg")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=105700151]
+[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=105700151]
 script = ExtResource("14_fvle3")
-text = "Ugh, don't be a wimp, let's go!"
+text = "Don't be like that! Let's go!"
 npc_info = ExtResource("11_01diu")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 

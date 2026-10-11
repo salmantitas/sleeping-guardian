@@ -11,7 +11,6 @@
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="9_ebj0c"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="10_e7km3"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="11_iht2m"]
-[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="14_nn3pp"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_basic/enemy_basic.tscn" id="15_vo0b8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nqpsv"]
@@ -94,14 +93,8 @@ track = ExtResource("11_iht2m")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
-[node name="CameraTrigger" parent="." unique_id=1811060878 instance=ExtResource("14_nn3pp")]
-position = Vector2(1369, 269)
-zoom_left = 1.5
-zoom_right = 1.5
-camera_offset = Vector2(0, 0)
-size = 4
-
 [node name="Enemies" type="Node2D" parent="." unique_id=374416109]
+visible = false
 
 [node name="EnemyBasic" parent="Enemies" unique_id=466991387 instance=ExtResource("15_vo0b8")]
 position = Vector2(185, 245)
