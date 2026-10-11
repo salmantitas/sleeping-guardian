@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1b3a7i7ldg2u"]
+
+[ext_resource type="Script" uid="uid://dghre487gel7i" path="res://general/npc_action_trigger/npc_action_trigger.gd" id="1_nof58"]
+
+[node name="NPCActionTrigger" type="Area2D" unique_id=1663972647]
+collision_layer = 0
+collision_mask = 32768
+script = ExtResource("1_nof58")

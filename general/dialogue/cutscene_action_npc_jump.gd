@@ -3,9 +3,9 @@ class_name CutsceneActionNPCJump extends CutsceneAction
 
 @export var jump_velocity : float = 250
 
-enum Method {DURATION, SPEED}
+#enum Method {DURATION, SPEED}
 
-@export var timing_method : Method = Method.DURATION
+#@export var timing_method : Method = Method.DURATION
 @export var npc : NPC
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 	if npc.velocity.y <= 0:
 		return
 	
-	var a = npc.get_collision_mask_value(2)
+	#var a = npc.get_collision_mask_value(2)
 	if npc.get_collision_mask_value(2) == true:
 		return
 	elif calculate_distance_to_target() <= mask_reactivation_distance:
