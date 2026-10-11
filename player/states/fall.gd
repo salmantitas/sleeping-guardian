@@ -1,6 +1,8 @@
 class_name PlayerStateFall
 extends PlayerState
+
 @export var fall_gravity_multiplier : float = 1.165
+@export var enable_coyote_time : bool = true
 @export var coyote_time : float = 0.125
 @export var jump_buffer_time : float = 0.2
 
@@ -51,7 +53,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		return attack
 		
 	if event.is_action_pressed("jump"):
-		if coyote_timer >  0:
+		if coyote_timer >  0 and enable_coyote_time:
 			#player.jump_count = 0
 			return jump
 		#elif player.jump_count <= 1 and player.double_jump:
