@@ -1,7 +1,10 @@
 class_name AttackArea
 extends Area2D
 
+signal attacked
+
 @export var damage : float = 1 
+#@onready var hitstop: Hitstop = $Hitstop
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,14 +13,15 @@ func _ready() -> void:
 	visible = false
 	monitorable = false
 	monitoring = false
+	
+	#if hitstop:
+		#hitstop
 
 
 func _on_body_entered( body : Node2D) -> void:
 	if body is DamageArea:
 		body.take_damage(self)
-		var pos : Vector2 = global_position
-		pos.x = body.global_position.x
-		#VisualEffects.hit_dust(pos)
+		attacked.emit()
 
 func activate( duration : float = 0.1 ) -> void:
 	set_active()
