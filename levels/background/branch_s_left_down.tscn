@@ -1,22 +1,23 @@
-[gd_scene format=3 uid="uid://dhtvo2e5wfdfq"]
+[gd_scene format=3 uid="uid://d6fbm605tpmc"]
 
-[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_8p2t5"]
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_m3ko6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
-atlas = ExtResource("1_8p2t5")
+atlas = ExtResource("1_m3ko6")
 region = Rect2(455, 436, 35, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(16, 1)
 
-[node name="Branch" type="Sprite2D" unique_id=1361799582]
+[node name="BranchLeftDown" type="Sprite2D" unique_id=1361799582]
 texture = SubResource("AtlasTexture_13qdw")
+flip_h = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2050871986]
 collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1167176395]
-position = Vector2(-0.5, -4.5)
+position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_xrivr")
 one_way_collision = true

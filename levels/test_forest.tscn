@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b60yqlcedsqh3"]
 
-[ext_resource type="PackedScene" uid="uid://cd4ycqeuu6kwi" path="res://levels/background/forest_tiles.tscn" id="1_ktbgw"]
+[ext_resource type="PackedScene" uid="uid://cd4ycqeuu6kwi" path="res://levels/background/forest_01_tiles.tscn" id="1_ktbgw"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="4_p0hob"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="4_w6esx"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="5_gieri"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="6_ymjci"]
-[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="7_g4828"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="7_g4828"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_4et5y"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="9_mw6xs"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="10_gieri"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="12_4et5y"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="13_mw6xs"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="14_mw6xs"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nqpsv"]
 size = Vector2(104.25, 20)

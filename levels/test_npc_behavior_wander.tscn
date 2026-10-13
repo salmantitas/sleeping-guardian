@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="8_wm0ed"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="9_k2o21"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="10_70v15"]
-[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="11_2sgcr"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="11_2sgcr"]
 [ext_resource type="PackedScene" uid="uid://cnctjyowuaryh" path="res://npc/npc_behavior/npc_behavior_wander.tscn" id="12_og2jv"]
+
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)

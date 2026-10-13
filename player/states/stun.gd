@@ -23,7 +23,7 @@ func enter() -> void:
 	stun_duration = player.animation_player.current_animation_length
 	damage_area.make_invulnerable( invulnerable_duration )
 	Audio.play_spatial_sound(audio, player.global_position)
-	VisualEffects.camera_shake(1)
+	VisualEffects.camera_shake(2)
 	
 func exit() -> void:
 	pass

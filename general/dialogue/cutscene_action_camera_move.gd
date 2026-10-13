@@ -1,16 +1,24 @@
 @tool
-class_name CutsceneActionCameraZoom extends CutsceneAction
+class_name CutsceneActionCameraMove extends CutsceneAction
 
-enum Method {DIRECT, TWEEN}
+enum Method {DURATION, SPEED}
 
-@export var zooming_method : Method = Method.TWEEN
+@export var timing_method : Method = Method.DURATION
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
-@export_range(0, 10, 0.05, "s") var zoom_duration : float = 0.5
-@export var target_zoom : float = 2
+@export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
+@export_range(10, 1000, 1, "px/s") var move_speed : float = 1000
+
+@export var return_to_player : bool = false
+@export var hold_duration : float = 1
 
 var camera : Camera2D
-var start_zoom : float = 1 
+var start_location : Vector2 = Vector2.ZERO 
+var target_location : Vector2 = Vector2.ZERO
+var distance_to_target : float = 0
+
+func _ready() -> void:
+	target_location = global_position
 
 
 func play() -> void:
@@ -18,29 +26,43 @@ func play() -> void:
 	
 	if camera:
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
-		start_zoom = camera.zoom.x
+		start_location = camera.global_position
+		distance_to_target = start_location.distance_to(target_location)
 		
-		#var follow_node : Node2D = Node2D.new()
-		#GameData.player.add_sibling(follow_node)
-		#follow_node.global_position = start_location
-		#
-		#camera.reparent(follow_node)
+		var follow_node : Node2D = Node2D.new()
+		GameData.player.add_sibling(follow_node)
+		follow_node.global_position = start_location
 		
-		#if timing_method == Method.SPEED:
-			#move_duration = distance_to_target / move_speed
-		#else:
-			#move_speed = distance_to_target / move_duration
+		camera.reparent(follow_node)
+		
+		if timing_method == Method.SPEED:
+			move_duration = distance_to_target / move_speed
+		else:
+			move_speed = distance_to_target / move_duration
 		
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)
 		tween.set_trans(transition_type)
-		tween.tween_property(camera, "zoom", Vector2(target_zoom, target_zoom), zoom_duration)
-		tween.tween_callback(_on_tween_finished)
+		tween.tween_property(follow_node, "global_position", target_location, move_duration)
 		
+		
+		if return_to_player:
+			tween.chain().tween_property(follow_node, "global_position", target_location, hold_duration)
+			tween.chain().tween_property(follow_node, "global_position", start_location, move_duration)
+		
+		tween.tween_callback(_on_tween_finished)
 	else:
 		finished.emit()
 
+func _draw() -> void:
+	if Engine.is_editor_hint():
+		draw_circle( Vector2.ZERO, 3, Color.AQUA)
+		draw_circle( Vector2.ZERO, 10, Color(0, 0,3,0.5), false, 1.0 )
+
 func _on_tween_finished() -> void:
+	#if return_to_player:
+		#CameraController.reset_camera_on_player()
+
 	camera.process_mode = Node.PROCESS_MODE_INHERIT
 			
 	finished.emit()

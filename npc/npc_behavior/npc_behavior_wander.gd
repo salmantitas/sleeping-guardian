@@ -44,15 +44,6 @@ func start() -> void:
 	npc.state = "walk"
 	var _direction : Vector2 = DIRECTIONS[ randi_range(0,1) ]
 	
-	#if abs( global_position.distance_to(original_position)) > wander_range:
-		#var dir_to_area : Vector2 = direction_to(original_position)
-		#var best_directions : Array[float]
-		#for d in DIRECTIONS:
-			#best_directions.append( d.dot( dir_to_area))
-			#print(best_directions)
-		#_direction = DIRECTIONS [best_directions.find( best_directions.max())]
-		#_direction = dir_to_area
-	
 	npc.direction = _direction
 	npc.velocity = wander_speed * _direction
 	npc.update_direction( global_position + _direction)

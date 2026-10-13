@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_2xp5l"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_3i1kj"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_3i1kj"]
-
+[ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_3i1kj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 4.0
@@ -76,7 +75,7 @@ npc_resource = ExtResource("2_3i1kj")
 position = Vector2(0, -16)
 texture = ExtResource("3_3i1kj")
 hframes = 8
-vframes = 4
+vframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241804519]
 position = Vector2(0, -14)

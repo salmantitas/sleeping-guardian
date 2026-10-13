@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dv7qgp2ky62s5" path="res://player/states/ledge_climb.gd" id="13_0n02l"]
 [ext_resource type="Script" uid="uid://c3gh8t7ryup1e" path="res://player/states/stun.gd" id="14_4xhqo"]
 [ext_resource type="Script" uid="uid://chewrh75qbryy" path="res://player/states/attack.gd" id="15_0n02l"]
+[ext_resource type="Script" uid="uid://bklrhqpsla4gw" path="res://player/sword_pivot.gd" id="15_bgcq2"]
 [ext_resource type="Texture2D" uid="uid://dn3m2qing2g65" path="res://player/player_attack_effect.png" id="16_60saf"]
 [ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="17_55uae"]
 [ext_resource type="AudioStream" uid="uid://dl3ephbpe27pp" path="res://assets/audio/player_attack.wav" id="17_aupjx"]
@@ -400,7 +401,7 @@ size = Vector2(32, 32)
 size = Vector2(10, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fsmlr"]
-size = Vector2(10, 0)
+size = Vector2(10, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(15, 16)
@@ -470,6 +471,7 @@ script = ExtResource("14_4xhqo")
 metadata/_custom_type_script = "uid://c3gh8t7ryup1e"
 
 [node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
+script = ExtResource("15_bgcq2")
 
 [node name="SwordSprite" type="Sprite2D" parent="SwordPivot" unique_id=190483559]
 position = Vector2(-0.99999976, -10)
@@ -490,7 +492,6 @@ vframes = 2
 frame = 1
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1161313516]
-visible = false
 position = Vector2(-1, -11)
 shape = SubResource("CapsuleShape2D_xrivr")
 
@@ -532,7 +533,6 @@ target_position = Vector2(0, 2)
 collision_mask = 2
 
 [node name="PlatformClimbShapeCast" type="ShapeCast2D" parent="." unique_id=1770844013]
-visible = false
 position = Vector2(-1, -20)
 shape = SubResource("RectangleShape2D_fsmlr")
 target_position = Vector2(0, -2)
@@ -588,7 +588,7 @@ duration = 0.02
 unique_name_in_owner = true
 visible = false
 collision_layer = 32768
-collision_mask = 262144
+collision_mask = 0
 script = ExtResource("20_six2x")
 audio = ExtResource("21_4xhqo")
 metadata/_custom_type_script = "uid://dsui8o56q7col"

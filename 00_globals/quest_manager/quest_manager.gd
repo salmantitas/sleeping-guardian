@@ -18,12 +18,11 @@ func _ready() -> void:
 	quest_ui.hide()
 	setup_quests()
 	
-	
-	main_quest_index = -MAIN_QUEST_NOT_STARTED
+	main_quest_index = MAIN_QUEST_NOT_STARTED
 
 func setup_quests() -> void:
 	
-	var description1 : String = "Go out and meet Bestie"
+	var description1 : String = "Meet Bluebell at the woods"
 	var description2 : String = "Take your sword"
 	var quest_not_started : int = 0 # Needs to take sword and talk to mom
 	var quest_sword_taken : int = 1

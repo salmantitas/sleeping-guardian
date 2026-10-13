@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Lavender"
+config/name="Bluebell"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -106,8 +106,7 @@ attack={
 2d_physics/layer_14="Player Interaction"
 2d_physics/layer_15="NPC"
 2d_physics/layer_16="Player"
-2d_physics/layer_19="Enemy Attack Area"
-2d_physics/layer_20="Enemy Damage Area"
+2d_physics/layer_19="Enemy"
 
 [physics]
 

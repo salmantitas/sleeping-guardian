@@ -120,12 +120,14 @@ func _on_dialog_finished() -> void:
 		else:
 			QuestManager.complete_quest(next_quest_index, show_quest_popup)
 		animation_player.play("hide")
+		if SignalBus.player_interacted.is_connected(_player_interacted):
+			SignalBus.player_interacted.disconnect( _player_interacted)
 		await animation_player.animation_finished
 		SignalBus.input_hint_changed.emit("")
 		if quest_prerequisites[0] > -1:
 			if prereqs_past():
 				enabled = false
-				SignalBus.player_interacted.disconnect( _player_interacted)
+				
 				queue_free()
 
 func check_prereqs_met() -> bool:

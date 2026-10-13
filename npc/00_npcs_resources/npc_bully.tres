@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://rgtp7d6wi4wh"]
+
+[ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_qugyx"]
+[ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_45w6n"]
+[ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_qugyx"]
+
+[resource]
+script = ExtResource("2_45w6n")
+npc_name = "Bully"
+sprite = ExtResource("3_qugyx")
+portrait = ExtResource("1_qugyx")
+metadata/_custom_type_script = "uid://nbhtg0xflymn"

@@ -4,13 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/door.tscn" id="2_5jakh"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_h3fg3"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="4_3x1vv"]
-[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_rose.tres" id="5_c5r8j"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="5_c5r8j"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="6_t1luq"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_0cluf"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="8_lcb4f"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_4eep8"]
 [ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="11_2w3d3"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="12_t1alf"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="12_t1alf"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="13_ovwsr"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="14_c5mfg"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="15_11kso"]
@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="18_5jakh"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="18_h3fg3"]
 [ext_resource type="Script" uid="uid://33nhpjehmw6a" path="res://general/dialogue/cutscene_action_player_visibility.gd" id="19_3x1vv"]
-[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_move.gd" id="21_c5r8j"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="21_c5r8j"]
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]
 colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
@@ -77,7 +77,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../NPCs/Lavender:collision_mask")
+tracks/2/path = NodePath("../NPCs/Bluebell:collision_mask")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -89,7 +89,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../NPCs/Lavender:position")
+tracks/3/path = NodePath("../NPCs/Bluebell:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -101,7 +101,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../NPCs/Lavender:z_index")
+tracks/4/path = NodePath("../NPCs/Bluebell:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -113,7 +113,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../NPCs/Lavender:gravity_affected")
+tracks/5/path = NodePath("../NPCs/Bluebell:gravity_affected")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -125,7 +125,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../NPCs/Lavender:process_mode")
+tracks/6/path = NodePath("../NPCs/Bluebell:process_mode")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -177,7 +177,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../NPCs/Lavender:position")
+tracks/2/path = NodePath("../NPCs/Bluebell:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -189,7 +189,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../NPCs/Lavender:z_index")
+tracks/3/path = NodePath("../NPCs/Bluebell:z_index")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -201,7 +201,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../NPCs/Lavender:collision_mask")
+tracks/4/path = NodePath("../NPCs/Bluebell:collision_mask")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -242,7 +242,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../NPCs/Lavender:position")
+tracks/2/path = NodePath("../NPCs/Bluebell:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -283,7 +283,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../NPCs/Lavender:collision_mask")
+tracks/2/path = NodePath("../NPCs/Bluebell:collision_mask")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -295,7 +295,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../NPCs/Lavender:position")
+tracks/3/path = NodePath("../NPCs/Bluebell:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -307,7 +307,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../NPCs/Lavender:z_index")
+tracks/4/path = NodePath("../NPCs/Bluebell:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -319,7 +319,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../NPCs/Lavender:gravity_affected")
+tracks/5/path = NodePath("../NPCs/Bluebell:gravity_affected")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -331,7 +331,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../NPCs/Lavender:process_mode")
+tracks/6/path = NodePath("../NPCs/Bluebell:process_mode")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -372,7 +372,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../NPCs/Lavender:position")
+tracks/2/path = NodePath("../NPCs/Bluebell:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -384,7 +384,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../NPCs/Lavender")
+tracks/3/path = NodePath("../NPCs/Bluebell")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -419,7 +419,7 @@ _data = {
 
 [node name="House" type="Node2D" unique_id=1029720771]
 
-[node name="BlueSky" type="Sprite2D" parent="." unique_id=248927414]
+[node name="Sky" type="Sprite2D" parent="." unique_id=248927414]
 z_index = -2
 position = Vector2(96, 208)
 texture = SubResource("GradientTexture2D_xrivr")
@@ -549,6 +549,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="PlayerMarker" parent="." unique_id=283991857 instance=ExtResource("13_ovwsr")]
 position = Vector2(96, 244)
 spawn_visibility = false
+quest = -100
 
 [node name="CameraTriggerVertical" parent="." unique_id=2018023214 instance=ExtResource("14_c5mfg")]
 position = Vector2(168, 284)
@@ -560,7 +561,7 @@ size = 5
 
 [node name="NPCs" type="Node2D" parent="." unique_id=35837598]
 
-[node name="Lavender" parent="NPCs" unique_id=802482995 instance=ExtResource("15_11kso")]
+[node name="Bluebell" parent="NPCs" unique_id=802482995 instance=ExtResource("15_11kso")]
 process_mode = 3
 z_index = -1
 position = Vector2(112, 245)
@@ -586,35 +587,30 @@ show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=710494666]
 script = ExtResource("4_3x1vv")
-text = "Good morning, sweetie! "
+text = "Good morning, sweetie! Sleep well?"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1887090560]
 script = ExtResource("4_3x1vv")
-text = "Morning, mum..."
+text = "Morning, mum. Mostly."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=671163979]
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=712611361]
 script = ExtResource("4_3x1vv")
-text = "Did you sleep well?"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=712611361]
-script = ExtResource("4_3x1vv")
-text = "Mostly. I have to go."
+text = "Bluebell's up to something."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1110892824]
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1782974919]
 script = ExtResource("4_3x1vv")
-text = "Bestie's waiting for me."
+text = "I better go before she gets herself in trouble."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=2141077177]
 script = ExtResource("4_3x1vv")
-text = "Sure. Be back before breakfast!"
+text = "Alright. Be sure to be done before breakfast!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1280589803]
@@ -632,37 +628,32 @@ quest_prerequisites = Array[int]([1])
 next_quest_index = 10
 show_quest_popup = false
 
-[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=626621361]
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=520863881]
 script = ExtResource("4_3x1vv")
-text = "Good morning, sweetie! "
+text = "Good morning, sweetie! Sleep well?"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=829132016]
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=665386229]
 script = ExtResource("4_3x1vv")
-text = "Morning, mum..."
+text = "Morning, mum. Mostly."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1822349443]
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=2087131823]
 script = ExtResource("4_3x1vv")
-text = "Did you sleep well?"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText4a" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1489019922]
-script = ExtResource("4_3x1vv")
-text = "Mostly. I have to go."
+text = "Bluebell's up to something."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4b" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=1159240269]
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=2115085874]
 script = ExtResource("4_3x1vv")
-text = "Bestie's waiting for me."
+text = "I better go before she gets herself in trouble."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=598011392]
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=597913187]
 script = ExtResource("4_3x1vv")
-text = "Sure. Be back before breakfast!"
+text = "Alright. Be sure to be done before breakfast!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("3_h3fg3")]
@@ -814,7 +805,7 @@ metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
 [node name="DialogueText3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1591852171]
 script = ExtResource("4_3x1vv")
-text = "Hurry up, I'm tired of waiting!"
+text = "Meet me at the woods! I found something amazing!"
 npc_info = ExtResource("12_t1alf")
 end_anim = "jump_in"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"

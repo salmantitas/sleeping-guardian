@@ -2,12 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_wskeu"]
 [ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_gopyh"]
-[ext_resource type="Texture2D" uid="uid://dymdr8rxwhhxg" path="res://player/player.png" id="3_qc18f"]
-
+[ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_wskeu"]
 
 [resource]
 script = ExtResource("2_gopyh")
 npc_name = "Villager"
-sprite = ExtResource("3_qc18f")
+sprite = ExtResource("3_wskeu")
 portrait = ExtResource("1_wskeu")
 metadata/_custom_type_script = "uid://nbhtg0xflymn"

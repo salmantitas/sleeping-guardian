@@ -5,12 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="6_jsgwq"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="7_7stgl"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_o8qt1"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="9_a3xgs"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="9_a3xgs"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_jsgwq"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="9_o8qt1"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="10_3p7dg"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="11_jsgwq"]
 [ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/audio/main_theme.wav" id="12_elpwo"]
+[ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="12_jsgwq"]
 
 [sub_resource type="Animation" id="Animation_o8qt1"]
 length = 0.001
@@ -114,6 +115,22 @@ script = ExtResource("11_jsgwq")
 track = ExtResource("12_elpwo")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
+[node name="Npc3" parent="NPCs" unique_id=475147998 instance=ExtResource("7_7stgl")]
+position = Vector2(180, 261)
+npc_resource = ExtResource("9_a3xgs")
+
+[node name="DialogueInteractions" parent="NPCs/Npc3" unique_id=143893979 instance=ExtResource("8_o8qt1")]
+
+[node name="DialogueCutscene_CameraShake" type="Node" parent="NPCs/Npc3/DialogueInteractions" unique_id=1588212517]
+script = ExtResource("9_jsgwq")
+npc_info = ExtResource("10_3p7dg")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraShake" type="Node2D" parent="NPCs/Npc3/DialogueInteractions/DialogueCutscene_CameraShake" unique_id=733820773]
+script = ExtResource("12_jsgwq")
+shake_strength = 2.0
+metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=356266860]
 libraries/ = SubResource("AnimationLibrary_3p7dg")

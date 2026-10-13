@@ -10,9 +10,7 @@ extends EnemyState
 @export var knockback_strength : float = 600
 @export var knockback_duration : float = 0.1
 
-var duration : float = 0
 var vel_x : float = 0
-var timer : float = 0
 
 @export_category( "Audio" )
 @export var audio : AudioStream

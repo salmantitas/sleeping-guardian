@@ -18,6 +18,9 @@ var do_behavior : bool = true
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
+var gravity_multiplier : float = 1
+var fall_gravity_multiplier : float = 1.4
+
 var interaction_finished_override
 
 #var target : Vector2
@@ -31,7 +34,7 @@ func _ready() -> void:
 	
 	interaction_finished_override = func() -> void :
 		pass
-
+	
 func setup_npc() -> void:
 	if npc_resource:
 		if sprite_2d:
@@ -46,7 +49,12 @@ func _physics_process(delta: float) -> void:
 		return
 	# Add the gravity.
 	if not is_on_floor() and gravity_affected:
-		velocity += get_gravity() * delta
+		if velocity.y >= 0:
+			gravity_multiplier = fall_gravity_multiplier
+		else:
+			gravity_multiplier = 1
+		
+		velocity += get_gravity() * delta * gravity_multiplier
 	
 	move_and_slide()
 	

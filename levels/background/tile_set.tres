@@ -858,6 +858,7 @@ texture = ExtResource("1_1wt4b")
 12:20/0 = 0
 36:27/0 = 0
 39:27/0 = 0
+45:28/0 = 0
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_u2poj"]
 scenes/1/scene = ExtResource("2_u2poj")

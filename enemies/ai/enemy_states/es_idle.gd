@@ -2,7 +2,7 @@ class_name ESIdle
 extends EnemyState
 
 func enter() -> void:
-	enemy.animation.play(anim_name)
+	enemy.animation.play(anim_name if anim_name else "idle")
 	enemy.velocity = Vector2.ZERO
 
 func re_enter() -> void:

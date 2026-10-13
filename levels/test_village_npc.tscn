@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cgxukcrs50scw" path="res://levels/background/village_tiles.tscn" id="1_n8mwa"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_rqylf"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="4_by5af"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_lavender_ch_1.tres" id="5_tk4u8"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="5_tk4u8"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="6_6mfg6"]
 [ext_resource type="PackedScene" uid="uid://cnctjyowuaryh" path="res://npc/npc_behavior/npc_behavior_wander.tscn" id="7_c1h1j"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="8_o71ek"]
@@ -67,7 +67,7 @@ target_position = Vector2(215, 245)
 [node name="Npc4" parent="NPCs" unique_id=293490062 instance=ExtResource("6_6mfg6")]
 position = Vector2(1222, 259)
 
-[node name="PlayerMarker" parent="." unique_id=532627325 instance=ExtResource("11_rqylf")]
-position = Vector2(758, 252)
+[node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("11_rqylf")]
+position = Vector2(882, 260)
 starting_camera_zoom = 2.0
 facing_right = false

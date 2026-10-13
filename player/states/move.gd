@@ -4,19 +4,17 @@ extends PlayerState
 @export var audio_timer : float = 0.4
 @export var audio_time : float = 0
 @export var audio : AudioStream = load("uid://bmcug4mpn1cek")
-@export var pitch_shift : float = 0.1 
+@export var pitch_shift : float = 0.1
 
 func init() -> void:
-	pass
+	player.walk_toggled_signal.connect(_on_walk_toggled)
 
 func enter() -> void:
 	audio_time = 0
 	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 	
-	if player.walk_toggled:
-		player.animation_player.play("walk")
-	else:
-		player.animation_player.play("run")
+	_on_walk_toggled()
+	#player.animation_player.play(anim)
 	
 func exit() -> void:
 	pass
@@ -57,3 +55,11 @@ func physics_process(_delta: float) -> PlayerState:
 		return fall
 		
 	return next_state
+
+func _on_walk_toggled() -> void:
+	var anim : String = "walk"
+	if player.walk_toggled:
+		anim = "walk"
+	else:
+		anim = "run"
+	player.animation_player.play(anim)

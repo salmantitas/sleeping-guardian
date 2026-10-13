@@ -75,7 +75,7 @@ npc_resource = ExtResource("2_lh73w")
 position = Vector2(0, -12)
 texture = ExtResource("3_a2l40")
 hframes = 8
-vframes = 4
+vframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241804519]
 position = Vector2(-1, -11)

@@ -13,7 +13,6 @@ extends EnemyState
 
 var stun_duration : float = 0
 var vel_x : float = 0
-var timer : float = 0
 
 func enter() -> void:
 	start()

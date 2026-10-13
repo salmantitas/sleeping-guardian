@@ -1,6 +1,9 @@
 class_name Player
 extends CharacterBody2D
 
+signal direction_changed(direction : Vector2)
+signal walk_toggled_signal()
+
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 
@@ -72,9 +75,6 @@ func _ready() -> void:
 	initialize_states()
 	input_label.hide()
 	
-	if QuestManager.main_quest_index == QuestManager.MAIN_QUEST_NOT_STARTED:
-		$SwordPivot.hide()
-	
 	QuestManager.quest_updated.connect(_on_quest_updated)
 	DialogueSystem.started.connect(_on_dialogue_started)
 	DialogueSystem.finished.connect(_on_dialogue_finished)
@@ -88,6 +88,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_released("toggle_walk"):
 		walk_toggled = !walk_toggled
+		walk_toggled_signal.emit()
 	
 	## Variable Height Jump
 	#if event.is_action_released("jump") and velocity.y < 0:
@@ -178,6 +179,8 @@ func update_direction() -> void:
 	var x_axis : float = Input.get_axis("left", "right")
 	var y_axis : float = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
+	
+	direction_changed.emit(direction)
 	
 	set_direction()
 		
