@@ -62,4 +62,5 @@ func _on_walk_toggled() -> void:
 		anim = "walk"
 	else:
 		anim = "run"
-	player.animation_player.play(anim)
+	if player.current_state == self:
+		player.animation_player.play(anim)

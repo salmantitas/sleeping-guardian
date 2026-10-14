@@ -10,19 +10,23 @@ extends EnemyState
 @export var attack_sprite : Sprite2D
 
 func _ready() -> void:
-	attack_sprite.hide()
+	if attack_sprite:
+		attack_sprite.hide()
 
 func enter() -> void:
 	start()
-
+	_flip_attack_sprite()
+	
 func re_enter() -> void:
 	pass
 
 func exit() -> void:
 	blackboard.can_decide = true
 	run_cooldown()
-	attack_sprite.hide()
-
+	
+	if attack_sprite:
+		attack_sprite.hide()
+	
 func physics_update( delta : float ) -> void:
 	timer += delta
 	if timer >= duration:
@@ -53,3 +57,10 @@ func can_enter() -> bool:
 func run_cooldown() -> void:
 	await get_tree().create_timer(cooldown).timeout
 	on_cooldown = false
+
+func _flip_attack_sprite() -> void:
+	if not attack_sprite:
+		return
+	
+	var flip : bool = blackboard.dir < 0
+	attack_sprite.flip_h = flip

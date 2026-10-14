@@ -2,7 +2,7 @@ class_name PlayerStateAttack
 extends PlayerState
 
 @export var combo_time_window : float = 0.4
-@export var speed : float = 100
+@export var speed_factor : float = 1
 
 @export var audio : AudioStream
 @export var pitch_shift : float = 0.4
@@ -49,7 +49,7 @@ func process(delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
-	player.velocity.x = player.direction.x * player._get_move_speed()		
+	player.velocity.x = player.direction.x * player._get_move_speed() * speed_factor
 	return null
 
 func do_attack() -> void:
