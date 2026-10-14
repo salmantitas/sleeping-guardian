@@ -64,7 +64,11 @@ func tween_offset(value : Vector2, time : float = 0.5) -> void:
 	if camera.offset == value:
 		return
 	
-	var new_offset : Vector2 = Vector2.ZERO
+	if original_offset == value:
+		return
+	
+	var new_offset : Vector2 = original_offset
+	original_offset = value
 	
 	if value.x != camera.offset.x:
 		new_offset.x = value.x
@@ -73,6 +77,8 @@ func tween_offset(value : Vector2, time : float = 0.5) -> void:
 		
 	if camera.offset == new_offset:
 		return
+	
+	
 	
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera, "offset", new_offset, time)
