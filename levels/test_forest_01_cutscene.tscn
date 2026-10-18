@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="6_i8kn3"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="7_fvjik"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="10_s68x1"]
+[ext_resource type="AudioStream" uid="uid://bbi6bsvrj8cas" path="res://assets/audio/boss_1_intro.wav" id="12_x4pth"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="12_yhd2m"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="13_afscl"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="13_freui"]
@@ -173,7 +174,6 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_x4pth"]
 resource_name = "tree1"
-length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -181,7 +181,7 @@ tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.06666667, 0.20000002, 0.40000004, 0.43333337),
+"times": PackedFloat32Array(0.13333334, 0.40000004, 0.8000001, 0.86666673),
 "transitions": PackedFloat32Array(0.5, 1, 0.5, 0.5),
 "update": 0,
 "values": [Vector2(1454, 68), Vector2(1295, -96), Vector2(1217, 164), Vector2(1217, 164)]
@@ -193,7 +193,7 @@ tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.40000004, 0.43333334),
+"times": PackedFloat32Array(0, 0.06666666, 0.13333334, 0.8000001, 0.8666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [17, 24, 25, 24, 17]
@@ -205,7 +205,7 @@ tracks/2/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:flip_h")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.20000002),
+"times": PackedFloat32Array(0.40000004),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -213,7 +213,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_00jyy"]
 resource_name = "tree2"
-length = 0.3
+length = 0.5
 step = 0.0333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -222,7 +222,7 @@ tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.20000002),
+"times": PackedFloat32Array(0, 0.111133344, 0.16670002, 0.33340004),
 "transitions": PackedFloat32Array(0.5, 0.5, 1, 0.5),
 "update": 0,
 "values": [Vector2(1217, 164), Vector2(1217, 164), Vector2(1217, 89), Vector2(1217, 164)]
@@ -234,7 +234,7 @@ tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.20000002, 0.23333335, 0.26666668),
+"times": PackedFloat32Array(0, 0.055566672, 0.111133344, 0.33340004, 0.3889667, 0.44453338),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [17, 24, 25, 25, 24, 17]
@@ -298,6 +298,9 @@ size = Vector2(43, 20)
 [node name="ObstacleTree" parent="ForestTiles/ForestLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="2" unique_id=1499829914]
 frame = 8
 
+[node name="PlayerSpawner" parent="ForestTiles" index="9" unique_id=532627325]
+position = Vector2(1389, 162)
+
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_v8648")]
 position = Vector2(223, -10)
 size = 3
@@ -348,6 +351,16 @@ shape = SubResource("RectangleShape2D_xrivr")
 [node name="DialogueInteractions" parent="GroundCollapseTrigger" unique_id=1579959582 instance=ExtResource("4_yhd2m")]
 position = Vector2(-21, -209)
 next_quest_index = 60
+show_quest_popup = false
+
+[node name="DialogueCutscene3" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=2078231653]
+script = ExtResource("7_fvjik")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene3" unique_id=607212641]
+script = ExtResource("10_s68x1")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="DialogueText" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=191311592]
 script = ExtResource("5_afscl")
@@ -357,28 +370,30 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=1630131662]
 script = ExtResource("5_afscl")
-text = "Huh..."
+text = "..."
 npc_info = ExtResource("6_i8kn3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=2018450711]
 script = ExtResource("5_afscl")
-text = "Alright, sure, this is a pretty weird tree."
-npc_info = ExtResource("6_i8kn3")
+text = "I have no idea where this came from! "
+npc_info = ExtResource("13_afscl")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=417555253]
 script = ExtResource("5_afscl")
-text = "Still doesn't justify the rude awakening."
+text = "Bluebell, get away from that thing."
 npc_info = ExtResource("6_i8kn3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=344351713]
 script = ExtResource("7_fvjik")
+playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionMusic" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=607212641]
+[node name="CutsceneActionMusic" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=1186788524]
 script = ExtResource("10_s68x1")
+track = ExtResource("12_x4pth")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
@@ -388,11 +403,15 @@ animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
 animation_name = "tree_waking"
 metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
-[node name="CutsceneActionCameraShake" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=1189876540]
+[node name="DialogueCutscene4" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=1614338750]
+script = ExtResource("7_fvjik")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraShake" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene4" unique_id=394065039]
 script = ExtResource("13_s68x1")
 metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
-[node name="CutsceneActionAnimation2" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=1327750814 node_paths=PackedStringArray("animation_player")]
+[node name="CutsceneActionAnimation2" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene4" unique_id=528777642 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("13_mofxf")
 animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
 animation_name = "tree_angry"
