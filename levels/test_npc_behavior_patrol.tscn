@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="11_s7hp1"]
 [ext_resource type="PackedScene" uid="uid://cmmsgyf4mk382" path="res://npc/npc_behavior/npc_behavior_patrol.tscn" id="12_d3nbk"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="12_epjoe"]
-[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger.tscn" id="13_b0n5m"]
+[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="13_b0n5m"]
 [ext_resource type="PackedScene" uid="uid://qspge6ii65am" path="res://npc/npc_behavior/patrol_location.tscn" id="13_ddvx5"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="14_4osub"]
 [ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/door.tscn" id="14_ddvx5"]

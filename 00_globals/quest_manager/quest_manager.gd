@@ -33,6 +33,9 @@ func setup_quests() -> void:
 	var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
 	var quest_ground_collapsed : int = 60
+	var quest_first_enemy : int = 70
+	var quest_first_enemy_killed : int = 80
+	var quest_the_way_back : int = 90
 	
 	main_quests = {
 		quest_not_started: description1,
@@ -43,7 +46,10 @@ func setup_quests() -> void:
 		quest_forest_blocked: "Find a way into the forest",
 		quest_got_across: "Go to the forest",
 		quest_explore_forest : "Explore the forest",
-		quest_ground_collapsed: "Find a way back"
+		quest_ground_collapsed: "Find a way back",
+		quest_first_enemy: "Defeat the enemy",
+		quest_first_enemy_killed: "Defeat the enemy",
+		quest_the_way_back: "Return to the village",
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:

@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://ctf0t2o7v5iy2"]
+
+[ext_resource type="Script" uid="uid://n8re0ppw3s51" path="res://enemies/enemy.gd" id="1_0whji"]
+[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="2_o8rq4"]
+[ext_resource type="Texture2D" uid="uid://cosi1j7vw1mx" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.png" id="3_h0hda"]
+[ext_resource type="Texture2D" uid="uid://bh4au4cu04r4b" path="res://enemies/icon_alert.png" id="4_5sgqm"]
+[ext_resource type="Script" uid="uid://dsui8o56q7col" path="res://general/interactible/damage_area.gd" id="5_d4ow8"]
+[ext_resource type="AudioStream" uid="uid://dvgpef70rryoq" path="res://assets/audio/hit.wav" id="6_voxu4"]
+[ext_resource type="Script" uid="uid://bkjked7fsyfsb" path="res://general/interactible/hazard_area.gd" id="7_01itr"]
+[ext_resource type="Script" uid="uid://bat4xxoxtgi3q" path="res://enemies/ai/decision_engines/decision_engine_ranged.gd" id="8_60h1a"]
+[ext_resource type="Script" uid="uid://wksjvblls8lf" path="res://enemies/ai/enemy_state_machine.gd" id="10_b37bi"]
+[ext_resource type="Script" uid="uid://ci6lp4psnysm" path="res://enemies/ai/enemy_states/es_idle.gd" id="12_ujmq7"]
+[ext_resource type="Script" uid="uid://bhrl0pit3ln4k" path="res://enemies/ai/enemy_states/es_attack_ranged.gd" id="12_xxuod"]
+[ext_resource type="PackedScene" uid="uid://r6osvtkik6cd" path="res://enemies/enemy_woods_ranged/plant_venom.tscn" id="13_60h1a"]
+[ext_resource type="Script" uid="uid://c2o1s3yl2ws0q" path="res://enemies/ai/enemy_states/es_death.gd" id="14_1h4i0"]
+[ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="17_5ph6m"]
+[ext_resource type="Script" uid="uid://beq7bxbv5bbf3" path="res://general/player_sensor.gd" id="18_elupx"]
+
+[sub_resource type="Animation" id="Animation_8m63h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hxsn1"]
+resource_name = "attack"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_w0ogc"]
+resource_name = "death"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.40000004, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_knkgg"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8cifa"]
+_data = {
+&"RESET": SubResource("Animation_8m63h"),
+&"attack": SubResource("Animation_hxsn1"),
+&"death": SubResource("Animation_w0ogc"),
+&"idle": SubResource("Animation_knkgg")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
+radius = 4.0
+height = 22.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(25, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57llf"]
+size = Vector2(19, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xxuod"]
+radius = 120.0
+
+[node name="EnemyWoodsRanged" type="CharacterBody2D" unique_id=466991387]
+collision_layer = 0
+script = ExtResource("1_0whji")
+enemy_resource = ExtResource("2_o8rq4")
+health = 1.0
+metadata/_custom_type_script = "uid://n8re0ppw3s51"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239306092]
+texture = ExtResource("3_h0hda")
+vframes = 3
+
+[node name="AlertSprite" type="Sprite2D" parent="." unique_id=363510061]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -18)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("4_5sgqm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1137146352]
+libraries/ = SubResource("AnimationLibrary_8cifa")
+autoplay = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1735191115]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_xrivr")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=509320076]
+visible = false
+collision_layer = 786432
+collision_mask = 65536
+script = ExtResource("5_d4ow8")
+audio = ExtResource("6_voxu4")
+metadata/_custom_type_script = "uid://dsui8o56q7col"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=155333439]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1997333883]
+visible = false
+collision_layer = 262144
+collision_mask = 32768
+script = ExtResource("7_01itr")
+metadata/_custom_type_script = "uid://bkjked7fsyfsb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1209466408]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_57llf")
+
+[node name="DecisionEngineRanged" type="Node" parent="." unique_id=2007891091]
+script = ExtResource("8_60h1a")
+metadata/_custom_type_script = "uid://bat4xxoxtgi3q"
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=444544214]
+script = ExtResource("10_b37bi")
+metadata/_custom_type_script = "uid://wksjvblls8lf"
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=373415877]
+unique_name_in_owner = true
+script = ExtResource("12_ujmq7")
+metadata/_custom_type_script = "uid://ci6lp4psnysm"
+
+[node name="Death" type="Node" parent="EnemyStateMachine" unique_id=2057112817]
+unique_name_in_owner = true
+script = ExtResource("14_1h4i0")
+knockback_strength = 0.0
+anim_name = "death"
+metadata/_custom_type_script = "uid://db85jh64utiio"
+
+[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=821691624 node_paths=PackedStringArray("projectile_spawner")]
+unique_name_in_owner = true
+script = ExtResource("12_xxuod")
+projectile_spawner = NodePath("../../ProjectileSpawner")
+projectile_to_spawn = ExtResource("13_60h1a")
+attack_range = 200.0
+move_speed = 0.0
+metadata/_custom_type_script = "uid://bhrl0pit3ln4k"
+
+[node name="HitComponent" type="Node" parent="." unique_id=2036939608]
+script = ExtResource("17_5ph6m")
+duration = 0.3
+
+[node name="PlayerSensor" type="Area2D" parent="." unique_id=127595795]
+script = ExtResource("18_elupx")
+metadata/_custom_type_script = "uid://beq7bxbv5bbf3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSensor" unique_id=670648975]
+shape = SubResource("CircleShape2D_xxuod")
+
+[node name="ProjectileSpawner" type="Node2D" parent="." unique_id=894930939]
+position = Vector2(0, -5)

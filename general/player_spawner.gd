@@ -10,6 +10,7 @@ extends Node2D
 
 @export var facing_right : bool = true
 @export var quest : int = 0
+@export var show_quest_popup : bool = true
 
 @export var collision_map : TileMapLayer
 
@@ -59,7 +60,7 @@ func spawn_player() -> void:
 	GameData.player.global_position = self.global_position
 	
 	if quest >= 0:
-		QuestManager.update_quest(quest, true)
+		QuestManager.update_quest(quest, show_quest_popup)
 
 func assign_camera() -> void:
 	if CameraController.camera == null:

@@ -13,7 +13,6 @@ var can_see_player : bool = false
 var enemy : Enemy
 var search_timer : float 
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_collision_layer_value(1, false)
@@ -41,6 +40,8 @@ func _physics_process( delta: float ) -> void:
 
 func _on_body_entered (node : Node2D) -> void:
 	player_entered.emit()
+	#if search_timer == 0 and not can_see_player:
+		#enemy.play_animation("show_icon")
 	can_see_player = true
 	enemy.blackboard.target = node
 	

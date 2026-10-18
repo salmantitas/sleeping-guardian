@@ -1,6 +1,6 @@
 @tool
 
-class_name CameraTrigger
+class_name CameraTriggerGradient
 extends Node2D
 
 @export var zoom_left : float = 1
@@ -8,7 +8,9 @@ extends Node2D
 @export var horizontal : bool = true
 
 @export var camera_offset : Vector2 = Vector2(0,0)
+@export var reset_offset_on_exit : bool = true
 
+var original_offset : Vector2 = Vector2(0,0)
 var player_inside : bool = false
 
 var area_2d: Area2D
@@ -91,8 +93,11 @@ func apply_area_settings() -> void:
 
 func _player_entered(_n : Node2D) -> void:
 	player_inside = true
-	
+	original_offset = CameraController.original_offset
 	CameraController.tween_offset(camera_offset)
 
 func _player_exited(_n : Node2D) -> void:
 	player_inside = false
+	if reset_offset_on_exit:
+		CameraController.tween_offset(original_offset)
+		original_offset = Vector2.ZERO

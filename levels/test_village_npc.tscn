@@ -68,6 +68,6 @@ target_position = Vector2(215, 245)
 position = Vector2(1222, 259)
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("11_rqylf")]
-position = Vector2(882, 260)
-starting_camera_zoom = 2.0
+position = Vector2(238, 260)
+starting_camera_zoom = 1.0
 facing_right = false

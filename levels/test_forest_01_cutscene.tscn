@@ -24,9 +24,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mnx3b"]
 size = Vector2(32, 32)
 
-[sub_resource type="Animation" id="Animation_hf14s"]
-resource_name = "1"
-
 [sub_resource type="Animation" id="Animation_8arog"]
 length = 0.001
 tracks/0/type = "value"
@@ -39,7 +36,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1468, 49)]
+"values": [Vector2(1454, 68)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -88,6 +85,30 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:flip_h")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_c7hqp"]
@@ -152,6 +173,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_x4pth"]
 resource_name = "tree1"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -159,15 +181,40 @@ tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20000002, 0.4, 0.5),
+"times": PackedFloat32Array(0.06666667, 0.20000002, 0.40000004, 0.43333337),
 "transitions": PackedFloat32Array(0.5, 1, 0.5, 0.5),
 "update": 0,
-"values": [Vector2(1468, 49), Vector2(1295, -96), Vector2(1217, 142), Vector2(1217, 142)]
+"values": [Vector2(1454, 68), Vector2(1295, -96), Vector2(1217, 164), Vector2(1217, 164)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.40000004, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [17, 24, 25, 24, 17]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.20000002),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_00jyy"]
 resource_name = "tree2"
 length = 0.3
+step = 0.0333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -175,21 +222,68 @@ tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
-"transitions": PackedFloat32Array(0.5, 1, 0.5),
+"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.20000002),
+"transitions": PackedFloat32Array(0.5, 0.5, 1, 0.5),
 "update": 0,
-"values": [Vector2(1217, 142), Vector2(1217, 89), Vector2(1217, 142)]
+"values": [Vector2(1217, 164), Vector2(1217, 164), Vector2(1217, 89), Vector2(1217, 164)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.20000002, 0.23333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [17, 24, 25, 25, 24, 17]
+}
+
+[sub_resource type="Animation" id="Animation_ipegr"]
+resource_name = "tree_angry"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_xd2ms"]
+resource_name = "tree_waking"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6ai7y"]
 _data = {
-&"1": SubResource("Animation_hf14s"),
 &"RESET": SubResource("Animation_8arog"),
 &"collapse1": SubResource("Animation_c7hqp"),
 &"collapse2": SubResource("Animation_freui"),
 &"collapse3": SubResource("Animation_lfyjl"),
 &"tree1": SubResource("Animation_x4pth"),
-&"tree2": SubResource("Animation_00jyy")
+&"tree2": SubResource("Animation_00jyy"),
+&"tree_angry": SubResource("Animation_ipegr"),
+&"tree_waking": SubResource("Animation_xd2ms")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
@@ -200,6 +294,9 @@ size = Vector2(43, 20)
 [node name="TestForest01Cutscene" type="Node2D" unique_id=1029720771]
 
 [node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_iupi1")]
+
+[node name="ObstacleTree" parent="ForestTiles/ForestLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="2" unique_id=1499829914]
+frame = 8
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_v8648")]
 position = Vector2(223, -10)
@@ -285,15 +382,21 @@ script = ExtResource("10_s68x1")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
+[node name="CutsceneActionAnimation" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=2052413549 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("13_mofxf")
+animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
+animation_name = "tree_waking"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
 [node name="CutsceneActionCameraShake" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=1189876540]
 script = ExtResource("13_s68x1")
 metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
-[node name="DialogueTextPlaceholder" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=1065645522]
-script = ExtResource("5_afscl")
-text = "The tree opened its eyes"
-npc_info = ExtResource("13_afscl")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="CutsceneActionAnimation2" type="Node2D" parent="GroundCollapseTrigger/DialogueInteractions/DialogueCutscene" unique_id=1327750814 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("13_mofxf")
+animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
+animation_name = "tree_angry"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
 [node name="DialogueCutsceneTreeJump" type="Node" parent="GroundCollapseTrigger/DialogueInteractions" unique_id=1039242862]
 script = ExtResource("7_fvjik")

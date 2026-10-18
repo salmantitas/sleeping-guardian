@@ -19,6 +19,19 @@ func _ready() -> void:
 	SceneManager.new_scene_ready.connect( _on_scene_transition )
 	VisualEffects.camera_shook.connect( _apply_shake )
 
+func _unhandled_input(event: InputEvent) -> void:
+	if OS.is_debug_build():
+		if not camera:
+			return
+			
+		var zoom : float = camera.zoom.x
+		if event.is_action_pressed("camera_zoom_in"):
+			zoom = minf(3, zoom + 0.1)
+			tween_zoom(zoom)
+		elif event.is_action_pressed("camera_zoom_out"):
+			zoom = maxf(1, zoom - 0.1)
+			tween_zoom(zoom)
+			
 func _process(delta: float) -> void:
 	if not camera_shaking:
 		return

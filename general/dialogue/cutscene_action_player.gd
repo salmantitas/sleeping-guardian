@@ -34,7 +34,6 @@ func play() -> void:
 	
 	player.direction = move_direction
 	player.set_direction()
-	player.animation_player.play( anim_name )
 	
 	if reset_camera_to_player:
 		CameraController.reset_camera_on_player()
@@ -44,6 +43,10 @@ func play() -> void:
 	else:
 		move_speed = distance_to_target / move_duration
 		
+	if player._get_move_speed() >= player.walk_speed:
+		anim_name = "run"
+	player.animation_player.play( anim_name )
+	
 	if scale_animation_with_movement:
 		var anim_speed_scale : float = move_speed / animation_speed_factor
 		player.animation_player.speed_scale = anim_speed_scale

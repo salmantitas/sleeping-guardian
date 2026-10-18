@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vrlf27qne7qb"]
+
+[ext_resource type="Script" uid="uid://cdya25wtskrit" path="res://general/camera_triggers/camera_trigger_gradient.gd" id="1_1qod1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(16, 16)
+
+[node name="CameraTrigger" type="Node2D" unique_id=2018023214]
+script = ExtResource("1_1qod1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=632980025]
+scale = Vector2(2, 1)
+collision_layer = 0
+collision_mask = 32768
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=410682834]
+shape = SubResource("RectangleShape2D_xrivr")
+debug_color = Color(0.8217164, 0.11639901, 0.9232548, 0.41960785)

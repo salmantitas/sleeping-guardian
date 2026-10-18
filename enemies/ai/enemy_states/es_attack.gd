@@ -41,7 +41,8 @@ func start() -> void:
 	var dir : float = sign( blackboard.target.global_position.x - enemy.global_position.x )
 	enemy.change_direction(dir)
 	enemy.play_animation(anim_name if anim_name else "attack")
-	attack_sprite.show()
+	if attack_sprite:
+		attack_sprite.show()
 	duration = enemy.animation.current_animation_length
 	timer = 0
 	blackboard.can_decide = false

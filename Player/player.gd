@@ -204,6 +204,12 @@ func set_direction() -> void:
 		attack_sprite.flip_h = false
 		#attack_sprite.position.x = 7
 
+func override_direction(_direction : Vector2) -> void:
+	previous_direction = direction
+	direction = _direction
+	direction_changed.emit(direction)
+	set_direction()
+
 func wall_jump() -> void:
 	get_wall_direction()
 

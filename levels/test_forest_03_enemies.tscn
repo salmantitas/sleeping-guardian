@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cqag48sd73346"]
+
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_hllpa"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_ly5qh"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_8tga0"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="7_euou1"]
+[ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_isk0x"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="14_fq88w"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="16_3kpqi"]
+[ext_resource type="PackedScene" uid="uid://bn3oudtptasw2" path="res://levels/background/forest_03_tiles.tscn" id="19_vlngf"]
+
+[node name="TestForest03Enemies" type="Node2D" unique_id=1029720771]
+
+[node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("19_vlngf")]
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_hllpa")]
+position = Vector2(214, -160)
+size = 3
+location = 3
+target_level = "uid://dk74agc3if2kh"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_ly5qh")]
+visible = false
+z_index = 1
+position = Vector2(1505, 227)
+npc_resource = ExtResource("4_8tga0")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("16_3kpqi")
+track = ExtResource("14_fq88w")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
+
+[node name="EnemyBasic" parent="Enemies" unique_id=466991387 instance=ExtResource("7_euou1")]
+position = Vector2(1013, 226)
+
+[node name="EnemyBasic2" parent="Enemies" unique_id=673414119 instance=ExtResource("7_euou1")]
+position = Vector2(1181, 90)
+
+[node name="EnemyBasic3" parent="Enemies" unique_id=1023766674 instance=ExtResource("7_euou1")]
+position = Vector2(646, 63)
+
+[node name="EnemyBasic6" parent="Enemies" unique_id=71382392 instance=ExtResource("7_euou1")]
+position = Vector2(916, -20)
+
+[node name="EnemyBasic4" parent="Enemies" unique_id=2044964153 instance=ExtResource("7_euou1")]
+position = Vector2(260, 259)
+
+[node name="EnemyBasic5" parent="Enemies" unique_id=1976894967 instance=ExtResource("7_euou1")]
+position = Vector2(426, 192)
+
+[node name="EnemyWoodsRanged" parent="Enemies" unique_id=1824844195 instance=ExtResource("8_isk0x")]
+position = Vector2(1286, 260)
+
+[node name="EnemyWoodsRanged2" parent="Enemies" unique_id=561556578 instance=ExtResource("8_isk0x")]
+position = Vector2(1227, 45)
+
+[node name="EnemyWoodsRanged3" parent="Enemies" unique_id=699214768 instance=ExtResource("8_isk0x")]
+position = Vector2(906, -9)
+
+[node name="EnemyWoodsRanged4" parent="Enemies" unique_id=1880189421 instance=ExtResource("8_isk0x")]
+position = Vector2(370, 38)
+
+[node name="EnemyWoodsRanged5" parent="Enemies" unique_id=1663329088 instance=ExtResource("8_isk0x")]
+position = Vector2(144, 212)
+
+[node name="EnemyWoodsRanged6" parent="Enemies" unique_id=913190952 instance=ExtResource("8_isk0x")]
+position = Vector2(527, 132)

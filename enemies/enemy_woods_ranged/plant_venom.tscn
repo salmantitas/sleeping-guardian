@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://r6osvtkik6cd"]
+
+[ext_resource type="Script" uid="uid://dcevyjsn4g3gx" path="res://enemies/enemy_woods_ranged/plant_venom.gd" id="1_5hagd"]
+[ext_resource type="Script" uid="uid://bkjked7fsyfsb" path="res://general/interactible/hazard_area.gd" id="1_jqlgx"]
+
+[sub_resource type="Gradient" id="Gradient_5hagd"]
+offsets = PackedFloat32Array(0.7, 0.9)
+colors = PackedColorArray(1, 1, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_5hagd")
+width = 12
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trvtu"]
+radius = 4.0
+
+[node name="VenomPlant" type="Node2D" unique_id=1313432275]
+script = ExtResource("1_5hagd")
+up_velocity = 500.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1236876015]
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1258140653]
+collision_layer = 0
+collision_mask = 32768
+script = ExtResource("1_jqlgx")
+metadata/_custom_type_script = "uid://bkjked7fsyfsb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=268296991]
+shape = SubResource("CircleShape2D_trvtu")
