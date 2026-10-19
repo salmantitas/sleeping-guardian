@@ -30,6 +30,3 @@ func _physics_process(delta: float) -> void:
 		gravity_multiplier = 1.2
 	
 	position += velocity * delta
-
-func _draw() -> void:
-	draw_line(global_position, target, Color.RED, 3)

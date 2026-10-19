@@ -203,7 +203,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_57llf"]
 resource_name = "stun"
-length = 0.15
+length = 0.05
 step = 0.0375
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -268,6 +268,7 @@ size = Vector2(128, 32)
 collision_layer = 0
 script = ExtResource("1_l6001")
 enemy_resource = ExtResource("2_e577e")
+health = 2.0
 metadata/_custom_type_script = "uid://n8re0ppw3s51"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239306092]
@@ -334,6 +335,7 @@ metadata/_custom_type_script = "uid://wksjvblls8lf"
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=2044433291]
 unique_name_in_owner = true
 script = ExtResource("11_2pvth")
+wander_speed = 60.0
 wander_duration = 5.0
 cooldown = 1.6
 metadata/_custom_type_script = "uid://cogydvu446na3"
@@ -357,7 +359,6 @@ metadata/_custom_type_script = "uid://db85jh64utiio"
 [node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=1105208892]
 unique_name_in_owner = true
 script = ExtResource("15_ahp6c")
-chase_speed = 70.0
 anim_name = "walk"
 metadata/_custom_type_script = "uid://xe6xngu23d61"
 
@@ -365,7 +366,7 @@ metadata/_custom_type_script = "uid://xe6xngu23d61"
 unique_name_in_owner = true
 script = ExtResource("16_xvi7k")
 attack_range = 16.0
-move_speed = 20.0
+move_speed = 90.0
 cooldown = 2.0
 attack_area = NodePath("../../AttackArea")
 metadata/_custom_type_script = "uid://d3tksasyj6fjo"

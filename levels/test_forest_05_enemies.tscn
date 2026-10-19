@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_ftn8j"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="6_1ise1"]
 [ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="7_obqne"]
+[ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_36oev"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="9_6k3x8"]
 
 [node name="TestForest05Enemies" type="Node2D" unique_id=1029720771]
 
@@ -32,4 +34,34 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 [node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
 
 [node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("7_obqne")]
-position = Vector2(1141, 260)
+position = Vector2(1141, 118)
+
+[node name="EnemyWoodsFast2" parent="Enemies" unique_id=590926384 instance=ExtResource("7_obqne")]
+position = Vector2(365, 25)
+
+[node name="EnemyWoodsRanged" parent="Enemies" unique_id=1996675857 instance=ExtResource("8_36oev")]
+position = Vector2(1045, 52)
+
+[node name="EnemyWoodsRanged2" parent="Enemies" unique_id=433529143 instance=ExtResource("8_36oev")]
+position = Vector2(793, 212)
+
+[node name="EnemyWoodsRanged3" parent="Enemies" unique_id=692525364 instance=ExtResource("8_36oev")]
+position = Vector2(443, 130)
+
+[node name="EnemyWoodsRanged4" parent="Enemies" unique_id=1418077002 instance=ExtResource("8_36oev")]
+position = Vector2(191, -95)
+
+[node name="EnemyBasic" parent="Enemies" unique_id=809622526 instance=ExtResource("9_6k3x8")]
+position = Vector2(896, 48)
+
+[node name="EnemyBasic2" parent="Enemies" unique_id=1177786455 instance=ExtResource("9_6k3x8")]
+position = Vector2(514, 209)
+
+[node name="EnemyBasic3" parent="Enemies" unique_id=716610433 instance=ExtResource("9_6k3x8")]
+position = Vector2(210, 147)
+
+[node name="EnemyBasic4" parent="Enemies" unique_id=1312673159 instance=ExtResource("9_6k3x8")]
+position = Vector2(183, 35)
+
+[node name="EnemyBasic5" parent="Enemies" unique_id=1719816344 instance=ExtResource("9_6k3x8")]
+position = Vector2(526, 30)

@@ -148,5 +148,5 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=619252913]
 script = ExtResource("20_iy1pd")
-target_level = "uid://cr8mynv750wjl"
+target_level = "uid://blsbfmpfvbu7x"
 metadata/_custom_type_script = "uid://byifdi5023ywa"

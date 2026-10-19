@@ -239,7 +239,7 @@ size = Vector2(14, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
 size = Vector2(128, 32)
 
-[node name="EnemyBasic" type="CharacterBody2D" unique_id=466991387]
+[node name="EnemyWoodsBasic" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_fvaiq")
 enemy_resource = ExtResource("2_7mrud")

@@ -3,11 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background/background.png" id="1_edhgu"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_1y2qt"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_v6bcc"]
-[ext_resource type="PackedScene" uid="uid://c5sor5bujv85d" path="res://enemies/enemy_woods_boss/enemy_woods_boss.tscn" id="6_5uqiu"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_t0en4"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="10_fb5qy"]
 
-[node name="Forest05Tiles" type="Node2D" unique_id=1593090514]
+[node name="Forest06Tiles" type="Node2D" unique_id=1593090514]
 
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
 position = Vector2(239, 137)
@@ -246,13 +245,10 @@ script = ExtResource("9_t0en4")
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("10_fb5qy")]
-position = Vector2(471, 196)
+position = Vector2(15, 196)
 starting_camera_zoom = 1.0
 quest = 50
 collision_map = NodePath("../ForestLayer")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2123990714]
 color = Color(1, 1, 0.9, 1)
-
-[node name="EnemyBasic" parent="." unique_id=466991387 instance=ExtResource("6_5uqiu")]
-position = Vector2(117, 196)

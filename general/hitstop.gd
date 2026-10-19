@@ -17,9 +17,12 @@ func _ready() -> void:
 		p.damage_taken.connect(_activate_hitstop_2)
 
 func _activate_hitstop() -> void:
+	if duration <= 0:
+		return
+	
 	Engine.time_scale = time_scale
 	
-	await get_tree().create_timer(duration).timeout	
+	await get_tree().create_timer(duration, true, false, true).timeout	
 	Engine.time_scale = 1
 
 func _activate_hitstop_2(_a : AttackArea) -> void:

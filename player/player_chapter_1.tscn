@@ -582,8 +582,8 @@ shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="Hitstop" type="Node" parent="AttackArea" unique_id=484589352]
 script = ExtResource("19_fsmlr")
-time_scale = 0.03
-duration = 0.02
+time_scale = 0.2
+duration = 0.2
 
 [node name="DamageArea" type="Area2D" parent="." unique_id=1595482902]
 unique_name_in_owner = true
@@ -600,8 +600,7 @@ shape = SubResource("RectangleShape2D_f02ra")
 
 [node name="Hitstop" type="Node" parent="DamageArea" unique_id=424762118]
 script = ExtResource("19_fsmlr")
-time_scale = 0.02
-duration = 0.02
+duration = 0.3
 metadata/_custom_type_script = "uid://bukmj7ijm00le"
 
 [node name="HitComponent" type="Node" parent="." unique_id=573217010]
