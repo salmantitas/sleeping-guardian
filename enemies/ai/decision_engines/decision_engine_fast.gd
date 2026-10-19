@@ -10,6 +10,7 @@ extends DecisionEngineBasic
 @onready var death: ESDeath = %Death
 @onready var chase: ESChase = %Chase
 @onready var attack: ESAttack = %Attack
+@onready var recovery: ESRecovery = %Recovery
 @onready var idle: ESIdle = %Idle
 
 func _ready() -> void:
@@ -31,9 +32,8 @@ func decide() -> EnemyState:
 	if blackboard.edge_detected:
 		enemy.change_direction(-blackboard.dir)
 	
-	#if enemy:
 	if enemy.state_machine.prev_state == attack:
-		return es_stun
+		return recovery
 	
 	if blackboard.target:
 		if attack.can_enter():

@@ -299,7 +299,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_00jyy"]
 resource_name = "tree2"
-length = 0.22999999999999998
+length = 0.23
 step = 0.0333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -504,9 +504,6 @@ position = Vector2(20, 14)
 
 [node name="ArmBackBottom" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="3" unique_id=1087992672]
 position = Vector2(29, 41)
-
-[node name="PlayerSpawner" parent="ForestTiles" index="9" unique_id=532627325]
-position = Vector2(1389, 162)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_v8648")]
 position = Vector2(223, -10)

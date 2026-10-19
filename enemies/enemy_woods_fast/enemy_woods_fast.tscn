@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://ds0qeel5d2g5c" path="res://enemies/ai/enemy_states/es_stun.gd" id="13_25e7b"]
 [ext_resource type="Script" uid="uid://c2o1s3yl2ws0q" path="res://enemies/ai/enemy_states/es_death.gd" id="14_t74cx"]
 [ext_resource type="Script" uid="uid://xe6xngu23d61" path="res://enemies/ai/enemy_states/es_chase.gd" id="15_ahp6c"]
+[ext_resource type="Script" uid="uid://cyehi6felfgpb" path="res://enemies/ai/enemy_states/es_recovery.gd" id="16_ritw0"]
 [ext_resource type="Script" uid="uid://d3tksasyj6fjo" path="res://enemies/ai/enemy_states/es_attack.gd" id="16_xvi7k"]
 [ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="17_j02je"]
 [ext_resource type="Script" uid="uid://beq7bxbv5bbf3" path="res://general/player_sensor.gd" id="18_otyng"]
@@ -72,6 +73,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_3f31t"]
 resource_name = "attack"
+length = 1.2
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -80,7 +82,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.70000005, 0.9, 1, 1.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [48, 49, 50, 51, 49, 50, 51, 49, 50, 51]
@@ -92,7 +94,7 @@ tracks/1/path = NodePath("AttackArea")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.2, 0.5, 0.8),
+"times": PackedFloat32Array(0.2, 0.6, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [0.1],
@@ -151,6 +153,23 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_ritw0"]
+resource_name = "recovery"
+length = 0.3
+step = 0.0375
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [24]
 }
 
 [sub_resource type="Animation" id="Animation_m1evi"]
@@ -223,6 +242,7 @@ _data = {
 &"attack": SubResource("Animation_3f31t"),
 &"death": SubResource("Animation_wey26"),
 &"idle": SubResource("Animation_1bf10"),
+&"recovery": SubResource("Animation_ritw0"),
 &"show_icon": SubResource("Animation_m1evi"),
 &"stun": SubResource("Animation_57llf"),
 &"walk": SubResource("Animation_d05qe")
@@ -244,7 +264,7 @@ size = Vector2(14, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
 size = Vector2(128, 32)
 
-[node name="EnemyFast" type="CharacterBody2D" unique_id=466991387]
+[node name="EnemyWoodsFast" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_l6001")
 enemy_resource = ExtResource("2_e577e")
@@ -323,11 +343,10 @@ unique_name_in_owner = true
 script = ExtResource("12_emlvd")
 metadata/_custom_type_script = "uid://ci6lp4psnysm"
 
-[node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=316062163]
+[node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=338659454]
 unique_name_in_owner = true
 script = ExtResource("13_25e7b")
-anim_name = "stun"
-metadata/_custom_type_script = "uid://db85jh64utiio"
+metadata/_custom_type_script = "uid://ds0qeel5d2g5c"
 
 [node name="Death" type="Node" parent="EnemyStateMachine" unique_id=2057112817]
 unique_name_in_owner = true
@@ -350,6 +369,11 @@ move_speed = 20.0
 cooldown = 2.0
 attack_area = NodePath("../../AttackArea")
 metadata/_custom_type_script = "uid://d3tksasyj6fjo"
+
+[node name="Recovery" type="Node" parent="EnemyStateMachine" unique_id=1106493142]
+unique_name_in_owner = true
+script = ExtResource("16_ritw0")
+metadata/_custom_type_script = "uid://cyehi6felfgpb"
 
 [node name="HitComponent" type="Node" parent="." unique_id=2036939608]
 script = ExtResource("17_j02je")
