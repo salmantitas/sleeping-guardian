@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="17_3i7hq"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="18_d31or"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="19_qotj8"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="20_72tmu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck7js"]
 size = Vector2(104.25, 20)
@@ -362,3 +363,8 @@ camera_offset = Vector2(0, 16)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=629270465]
 color = Color(0.68, 0.69133335, 0.85, 1)
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("20_72tmu")]
+position = Vector2(0, 180)
+size = 6
+target_level = "uid://bmt4f6k2yv7bs"

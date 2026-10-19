@@ -50,6 +50,9 @@ func start() -> void:
 	
 func _calculate_velocity(a : AttackArea) -> void:
 	vel_x = 1
+	if not a:
+		vel_x = 0
+		return
 	if a.global_position.x > enemy.global_position.x:
 		vel_x = -1
 	vel_x *= knockback_strength

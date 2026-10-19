@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbjsk2uwcjtmx"
-path="res://.godot/imported/enemy_boss_1.png-60b0041cb9525254289426a544cadf33.ctex"
+uid="uid://bg0c0aqvc61jw"
+path="res://.godot/imported/enemy_woods_fast.png-b09398278834456143a5b21df7a90aa2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://enemies/enemy_boss_1/enemy_boss_1.png"
-dest_files=["res://.godot/imported/enemy_boss_1.png-60b0041cb9525254289426a544cadf33.ctex"]
+source_file="res://enemies/enemy_woods_fast/enemy_woods_fast.png"
+dest_files=["res://.godot/imported/enemy_woods_fast.png-b09398278834456143a5b21df7a90aa2.ctex"]
 
 [params]
 

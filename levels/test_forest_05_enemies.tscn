@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://blsbfmpfvbu7x"]
+
+[ext_resource type="PackedScene" uid="uid://cr8mynv750wjl" path="res://levels/background/forest_05_tiles.tscn" id="1_36oev"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_6k3x8"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_su3cf"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_20xhc"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_ftn8j"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="6_1ise1"]
+[ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="7_obqne"]
+
+[node name="TestForest05Enemies" type="Node2D" unique_id=1029720771]
+
+[node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_36oev")]
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_6k3x8")]
+position = Vector2(214, -160)
+size = 3
+location = 3
+target_level = "uid://dk74agc3if2kh"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_su3cf")]
+visible = false
+z_index = 1
+position = Vector2(1505, 227)
+npc_resource = ExtResource("4_20xhc")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("5_ftn8j")
+track = ExtResource("6_1ise1")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
+
+[node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("7_obqne")]
+position = Vector2(1141, 260)

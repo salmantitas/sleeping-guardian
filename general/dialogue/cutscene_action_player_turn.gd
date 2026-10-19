@@ -10,6 +10,7 @@ func play() -> void:
 	
 	player.override_direction(get_facing_direction())
 	
+	await get_tree().process_frame
 	finished.emit()
 
 func get_facing_direction() -> Vector2:
