@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="11_2w3d3"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="12_t1alf"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="13_ovwsr"]
-[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="14_c5mfg"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="15_11kso"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_r7t7l"]
 [ext_resource type="PackedScene" uid="uid://b2eeb181tfxkj" path="res://levels/background/sword.tscn" id="17_h8ake"]
@@ -512,51 +511,10 @@ position = Vector2(211, 298)
 energy = 0.6
 texture = SubResource("GradientTexture2D_vbm33")
 
-[node name="CutsceneManager" type="Node2D" parent="." unique_id=1935171307]
-process_mode = 3
-
-[node name="IntroDialogues" parent="CutsceneManager" unique_id=1455957897 instance=ExtResource("3_h3fg3")]
-unique_name_in_owner = true
-position = Vector2(837, 251)
-next_quest_index = 0
-
-[node name="DialogueText" type="Node" parent="CutsceneManager/IntroDialogues" unique_id=249332125]
-script = ExtResource("4_3x1vv")
-text = "WAKE UP!"
-npc_info = ExtResource("12_t1alf")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText2" type="Node" parent="CutsceneManager/IntroDialogues" unique_id=27660447]
-script = ExtResource("4_3x1vv")
-text = "AAAH!"
-npc_info = ExtResource("5_c5r8j")
-start_anim = "aaah"
-end_anim = "entry"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="EntryDialogues" parent="CutsceneManager" unique_id=312945905 instance=ExtResource("3_h3fg3")]
-unique_name_in_owner = true
-position = Vector2(819, 360)
-next_quest_index = 0
-
-[node name="DialogueText" type="Node" parent="CutsceneManager/EntryDialogues" unique_id=1663432050]
-script = ExtResource("4_3x1vv")
-text = "Hurry up, I'm tired of waiting!"
-npc_info = ExtResource("12_t1alf")
-end_anim = "jump_in"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
 [node name="PlayerMarker" parent="." unique_id=283991857 instance=ExtResource("13_ovwsr")]
 position = Vector2(96, 244)
 spawn_visibility = false
 quest = -100
-
-[node name="CameraTriggerVertical" parent="." unique_id=2018023214 instance=ExtResource("14_c5mfg")]
-position = Vector2(168, 284)
-scale = Vector2(3, 1)
-zoom_left = 2.0
-horizontal = false
-size = 5
 
 [node name="NPCs" type="Node2D" parent="." unique_id=35837598]
 
@@ -597,27 +555,21 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=712611361]
 script = ExtResource("4_3x1vv")
-text = "Bluebell's up to something."
+text = "I'm gonna go with Bluebell."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1782974919]
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=2141077177]
 script = ExtResource("4_3x1vv")
-text = "I better go before she gets herself in trouble."
-npc_info = ExtResource("5_c5r8j")
+text = "Alright. Be back before breakfast!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=2141077177]
-script = ExtResource("4_3x1vv")
-text = "Alright. Be sure to be done before breakfast!"
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1280589803]
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1280589803]
 script = ExtResource("4_3x1vv")
 text = "I probably don't have to remind you."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1263105065]
+[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions1" unique_id=1263105065]
 script = ExtResource("4_3x1vv")
 text = "But don't forget to take your sword."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
@@ -640,19 +592,13 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=2087131823]
 script = ExtResource("4_3x1vv")
-text = "Bluebell's up to something."
+text = "I'm gonna go with Bluebell."
 npc_info = ExtResource("5_c5r8j")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=2115085874]
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=597913187]
 script = ExtResource("4_3x1vv")
-text = "I better go before she gets herself in trouble."
-npc_info = ExtResource("5_c5r8j")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions4" unique_id=597913187]
-script = ExtResource("4_3x1vv")
-text = "Alright. Be sure to be done before breakfast!"
+text = "Alright. Be back before breakfast!"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1947870393 instance=ExtResource("3_h3fg3")]
@@ -733,7 +679,6 @@ spawns_player = true
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutscene" unique_id=1853392308]
-root_node = NodePath("../../CutsceneManager")
 libraries/ = SubResource("AnimationLibrary_qqplp")
 
 [node name="Camera2D" type="Camera2D" parent="IntroCutscene" unique_id=1648450168]
@@ -776,8 +721,6 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 script = ExtResource("4_3x1vv")
 text = "AAAH!"
 npc_info = ExtResource("5_c5r8j")
-start_anim = "aaah"
-end_anim = "entry"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene2" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1314371781]
@@ -804,9 +747,14 @@ metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
 [node name="DialogueText3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1591852171]
 script = ExtResource("4_3x1vv")
-text = "Meet me at the woods! I found something amazing!"
+text = "Do you not understand how doors work?"
+npc_info = ExtResource("5_c5r8j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=422820545]
+script = ExtResource("4_3x1vv")
+text = "No time! Meet me at the woods!"
 npc_info = ExtResource("12_t1alf")
-end_anim = "jump_in"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1533084739]

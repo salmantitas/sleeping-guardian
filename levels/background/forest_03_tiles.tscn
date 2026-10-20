@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bn3oudtptasw2"]
 
-[ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background/background.png" id="1_krnwx"]
+[ext_resource type="PackedScene" uid="uid://de4u3w6ekecub" path="res://levels/background/background_woods_bottom.tscn" id="1_5kxri"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_ogs75"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_y3voe"]
 [ext_resource type="PackedScene" uid="uid://cpe5hpd27qfph" path="res://levels/background/branch_s_right_up.tscn" id="4_26r1q"]
@@ -26,94 +26,12 @@ size = Vector2(104.25, 20)
 
 [node name="ForestTiles" type="Node2D" unique_id=1593090514]
 
+[node name="BackgroundWoodsBottom" parent="." unique_id=2005966681 instance=ExtResource("1_5kxri")]
+position = Vector2(932, 213)
+scale = Vector2(0.5, 0.5)
+
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
 position = Vector2(239, 137)
-
-[node name="ParallaxLayer" type="Parallax2D" parent="Background" unique_id=897757780]
-scroll_scale = Vector2(0.1, 1)
-repeat_size = Vector2(480, 270)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/ParallaxLayer" unique_id=730663804]
-texture = ExtResource("1_krnwx")
-vframes = 6
-
-[node name="ParallaxFog" parent="Background/ParallaxLayer" unique_id=119102692 instance=ExtResource("2_ogs75")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer2" type="Parallax2D" parent="Background" unique_id=1701427351]
-scroll_scale = Vector2(0.2, 1)
-repeat_size = Vector2(480, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/ParallaxLayer2" unique_id=584274715]
-texture = ExtResource("1_krnwx")
-vframes = 6
-frame = 1
-
-[node name="ParallaxFog" parent="Background/ParallaxLayer2" unique_id=442702600 instance=ExtResource("2_ogs75")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer3" type="Parallax2D" parent="Background" unique_id=572760342]
-scroll_scale = Vector2(0.3, 1)
-repeat_size = Vector2(480, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/ParallaxLayer3" unique_id=1151874266]
-texture = ExtResource("1_krnwx")
-vframes = 6
-frame = 2
-
-[node name="ParallaxFog" parent="Background/ParallaxLayer3" unique_id=118994841 instance=ExtResource("2_ogs75")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer75" type="Parallax2D" parent="Background" unique_id=1870696503]
-scroll_scale = Vector2(0.75, 0.75)
-repeat_size = Vector2(480, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/ParallaxLayer75" unique_id=714140225]
-texture = ExtResource("1_krnwx")
-vframes = 6
-frame = 3
-
-[node name="ParallaxFog" parent="Background/ParallaxLayer75" unique_id=307432407 instance=ExtResource("2_ogs75")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer8" type="Parallax2D" parent="Background" unique_id=999377130]
-scroll_scale = Vector2(0.8, 0.8)
-repeat_size = Vector2(480, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/ParallaxLayer8" unique_id=1993222729]
-texture = ExtResource("1_krnwx")
-vframes = 6
-frame = 4
-
-[node name="Sprite2D2" type="Sprite2D" parent="Background/ParallaxLayer8" unique_id=41597946]
-texture = ExtResource("1_krnwx")
-vframes = 6
-frame = 5
-
-[node name="TreesLayer" type="TileMapLayer" parent="Background/ParallaxLayer8" unique_id=1433144237]
-position = Vector2(-239, -137)
-tile_map_data = PackedByteArray("AAD+/xEAAAAgAAMAAAD+/xIAAAAhAAQAAAD//xEAAAAhAAMAAAD//xIAAAAhAAQAAAAAABEAAAAiAAMAAAAAABIAAAAhAAQAAAABABEAAAAgAAMAAAABABIAAAAhAAQAAAACABEAAAAhAAMAAAACABIAAAAhAAQAAAADABEAAAAiAAMAAAADABIAAAAhAAQAAAAEABEAAAAgAAMAAAAEABIAAAAhAAQAAAAFABEAAAAhAAMAAAAFABIAAAAhAAQAAAAGABEAAAAiAAMAAAAGABIAAAAhAAQAAAAHABEAAAAgAAMAAAAHABIAAAAhAAQAAAAIABEAAAAhAAMAAAAIABIAAAAhAAQAAAAJABEAAAAiAAMAAAAJABIAAAAhAAQAAAAKABEAAAAgAAMAAAAKABIAAAAhAAQAAAALABEAAAAhAAMAAAALABIAAAAhAAQAAAAMABEAAAAiAAMAAAAMABIAAAAhAAQAAAANABEAAAAgAAMAAAANABIAAAAhAAQAAAAOABEAAAAhAAMAAAAOABIAAAAhAAQAAAAPABEAAAAiAAMAAAAPABIAAAAhAAQAAAAQABEAAAAgAAMAAAAQABIAAAAhAAQAAAARABEAAAAhAAMAAAARABIAAAAhAAQAAAASABEAAAAiAAMAAAASABIAAAAhAAQAAAATABEAAAAgAAMAAAATABIAAAAhAAQAAAAUABEAAAAhAAMAAAAUABIAAAAhAAQAAAAVABEAAAAiAAMAAAAVABIAAAAhAAQAAAAWABEAAAAgAAMAAAAWABIAAAAhAAQAAAAXABEAAAAhAAMAAAAXABIAAAAhAAQAAAAYABEAAAAiAAMAAAAYABIAAAAhAAQAAAAZABEAAAAgAAMAAAAZABIAAAAhAAQAAAAaABEAAAAhAAMAAAAaABIAAAAhAAQAAAAbABEAAAAiAAMAAAAbABIAAAAhAAQAAAAcABEAAAAgAAMAAAAcABIAAAAhAAQAAAAdABEAAAAhAAMAAAAdABIAAAAhAAQAAAAeABEAAAAiAAMAAAAeABIAAAAhAAQAAAAfABEAAAAgAAMAAAAfABIAAAAhAAQAAAAgABEAAAAhAAMAAAAgABIAAAAhAAQAAAAhABEAAAAiAAMAAAAhABIAAAAhAAQAAAAiABEAAAAgAAMAAAAiABIAAAAhAAQAAAAjABEAAAAhAAMAAAAjABIAAAAhAAQAAAAkABEAAAAiAAMAAAAkABIAAAAhAAQAAAAlABEAAAAgAAMAAAAlABIAAAAhAAQAAAAmABEAAAAhAAMAAAAmABIAAAAhAAQAAAAnABEAAAAiAAMAAAAnABIAAAAhAAQAAAAoABEAAAAgAAMAAAAoABIAAAAhAAQAAAApABEAAAAhAAMAAAApABIAAAAhAAQAAAAqABEAAAAiAAMAAAAqABIAAAAhAAQAAAArABEAAAAgAAMAAAArABIAAAAhAAQAAAAsABEAAAAhAAMAAAAsABIAAAAhAAQAAAAtABEAAAAiAAMAAAAtABIAAAAhAAQAAAAuABEAAAAgAAMAAAAuABIAAAAhAAQAAAAvABEAAAAhAAMAAAAvABIAAAAhAAQAAAAwABEAAAAiAAMAAAAwABIAAAAhAAQAAAAxABEAAAAgAAMAAAAxABIAAAAhAAQAAAAyABEAAAAhAAMAAAAyABIAAAAhAAQAAAAzABEAAAAiAAMAAAAzABIAAAAhAAQAAAA0ABEAAAAgAAMAAAA0ABIAAAAhAAQAAAA1ABEAAAAhAAMAAAA1ABIAAAAhAAQAAAA2ABEAAAAiAAMAAAA2ABIAAAAhAAQAAAA3ABEAAAAgAAMAAAA3ABIAAAAhAAQAAAA4ABEAAAAhAAMAAAA4ABIAAAAhAAQAAAA5ABEAAAAiAAMAAAA5ABIAAAAhAAQAAAA6ABEAAAAgAAMAAAA6ABIAAAAhAAQAAAA7ABEAAAAhAAMAAAA7ABIAAAAhAAQAAAA8ABEAAAAiAAMAAAA8ABIAAAAhAAQAAAA9ABEAAAAgAAMAAAA9ABIAAAAhAAQAAAA+ABEAAAAhAAMAAAA+ABIAAAAhAAQAAAA/ABEAAAAiAAMAAAA/ABIAAAAhAAQAAABAABEAAAAgAAMAAABAABIAAAAhAAQAAABBABEAAAAhAAMAAABBABIAAAAhAAQAAABCABEAAAAiAAMAAABCABIAAAAhAAQAAABDABEAAAAgAAMAAABDABIAAAAhAAQAAABEABEAAAAhAAMAAABEABIAAAAhAAQAAABFABEAAAAiAAMAAABFABIAAAAhAAQAAABGABEAAAAgAAMAAABGABIAAAAhAAQAAABHABEAAAAhAAMAAABHABIAAAAhAAQAAABIABEAAAAiAAMAAABIABIAAAAhAAQAAABJABEAAAAgAAMAAABJABIAAAAhAAQAAABKABEAAAAhAAMAAABKABIAAAAhAAQAAABLABEAAAAiAAMAAABLABIAAAAhAAQAAABMABEAAAAgAAMAAABMABIAAAAhAAQAAABNABEAAAAhAAMAAABNABIAAAAhAAQAAABOABEAAAAiAAMAAABOABIAAAAhAAQAAABPABEAAAAgAAMAAABPABIAAAAhAAQAAABQABEAAAAhAAMAAABQABIAAAAhAAQAAABRABEAAAAiAAMAAABRABIAAAAhAAQAAABSABEAAAAgAAMAAABSABIAAAAhAAQAAABTABEAAAAhAAMAAABTABIAAAAhAAQAAABUABEAAAAiAAMAAABUABIAAAAhAAQAAABVABEAAAAgAAMAAABVABIAAAAhAAQAAABWABEAAAAhAAMAAABWABIAAAAhAAQAAABXABEAAAAiAAMAAABXABIAAAAiAAQAAABYABEAAAAgAAMAAABYABIAAAAgAAQAAABZABEAAAAhAAMAAABZABIAAAAhAAQAAAA=")
-tile_set = ExtResource("3_y3voe")
-collision_enabled = false
-
-[node name="ParallaxFog" parent="Background/ParallaxLayer8" unique_id=386706160 instance=ExtResource("2_ogs75")]
-scroll_offset = Vector2(-256, -243)
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
 
 [node name="ParallaxLayer85" type="Parallax2D" parent="Background" unique_id=1730754445]
 visible = false

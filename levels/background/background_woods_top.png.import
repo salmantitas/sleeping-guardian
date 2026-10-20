@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cutg42sjxnsru"
-path="res://.godot/imported/village_background.png-e7ee76431f53cf083e6a0063ee2ee087.ctex"
+uid="uid://dubhs1ew13c3j"
+path="res://.godot/imported/background_woods_top.png-66b241ecfc04ede15dd9262d0b6eceb8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/background/village_background.png"
-dest_files=["res://.godot/imported/village_background.png-e7ee76431f53cf083e6a0063ee2ee087.ctex"]
+source_file="res://levels/background/background_woods_top.png"
+dest_files=["res://.godot/imported/background_woods_top.png-66b241ecfc04ede15dd9262d0b6eceb8.ctex"]
 
 [params]
 
