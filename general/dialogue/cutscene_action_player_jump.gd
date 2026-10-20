@@ -3,7 +3,7 @@ class_name CutsceneActionPlayerJump extends CutsceneAction
 
 @export var jump_velocity : float = 250
 
-#@export var npc : NPC
+@export var npc : NPC
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5

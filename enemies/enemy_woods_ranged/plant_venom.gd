@@ -14,7 +14,6 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	
-	print(global_position)
 	var distance : float = Utility.distance_to_target_x(global_position, target)
 	var direction : float = global_position.direction_to(target).x
 	velocity.x = distance / duration * direction

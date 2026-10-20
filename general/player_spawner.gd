@@ -68,7 +68,7 @@ func assign_camera() -> void:
 		add_child(new_cam)
 		CameraController.set_camera(new_cam)
 		CameraController.assign_camera_to_player()
-
+	
 	CameraController.set_offset( camera_offset)
 	CameraController.reset_camera_on_player()
 	CameraController.camera.position_smoothing_enabled = false

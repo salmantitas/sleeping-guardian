@@ -10,7 +10,6 @@ func _ready() -> void:
 	monitoring = false
 
 func take_damage( attack_area : AttackArea ) -> void:
-	print("taking damage: ", attack_area.damage)
 	damage_taken.emit ( attack_area )
 	if audio:
 		Audio.play_spatial_sound( audio, global_position )

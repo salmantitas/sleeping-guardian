@@ -50,6 +50,8 @@ func _process(delta: float) -> void:
 		camera_shake_ended.emit()
 		tween_offset(original_offset)
 		#original_offset = Vector2.ZERO
+	
+	#print("New Offset: ", camera.offset)
 
 func assign_camera_to_player() -> void:
 	if not GameData.player:
@@ -61,10 +63,12 @@ func assign_camera_to_player() -> void:
 func set_camera(camera_2d : Camera2D) -> void:
 	camera = camera_2d
 	original_offset = camera.offset
+	#print("New Original Offset: ", original_offset)
 
 func set_offset(offset : Vector2) -> void:
 	camera.offset = offset
 	original_offset = offset
+	#print("New Offset: ", camera.offset)
 
 func set_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
@@ -83,6 +87,8 @@ func tween_offset(value : Vector2, time : float = 0.5) -> void:
 	var new_offset : Vector2 = original_offset
 	original_offset = value
 	
+	#print("New Original Offset: ", original_offset)
+	
 	if value.x != camera.offset.x:
 		new_offset.x = value.x
 	if value.y != camera.offset.y:
@@ -91,10 +97,11 @@ func tween_offset(value : Vector2, time : float = 0.5) -> void:
 	if camera.offset == new_offset:
 		return
 	
-	
-	
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera, "offset", new_offset, time)
+	
+	print("New Offset: ", camera.offset)
+	print("New Original Offset: ", original_offset)
 
 func tween_offset_x(value : float, time : float = 0.5) -> void:
 	if camera.offset.x == value:
@@ -102,6 +109,8 @@ func tween_offset_x(value : float, time : float = 0.5) -> void:
 	
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera, "offset:x", value, time)
+	
+	#print("New Offset: ", camera.offset)
 
 func tween_offset_y(value : float, time : float = 0.5) -> void:
 	if (camera.offset.y - original_offset.y) == value:
@@ -111,6 +120,8 @@ func tween_offset_y(value : float, time : float = 0.5) -> void:
 	
 	var tween : Tween = get_tree().create_tween()
 	tween.tween_property(camera, "offset", new_offset, time)
+	
+	#print("New Offset: ", camera.offset)
 
 func _on_camera_limit_update(camera : Camera2D) -> void:
 	return 
@@ -171,6 +182,7 @@ func reset_camera_on_player(time : float = 0.5) -> void:
 	
 	await tween.finished
 	camera.reparent(GameData.player)
+	camera.position = Vector2.ZERO
 	camera.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _apply_shake( strength : float ) -> void:

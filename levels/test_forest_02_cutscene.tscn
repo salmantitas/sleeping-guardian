@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/forest_02_tiles.tscn" id="21_u4tla"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(43, 20)
+size = Vector2(114, 19)
 
 [node name="TestForest02Cutscene" type="Node2D" unique_id=1029720771]
 
@@ -36,19 +36,30 @@ target_level = "uid://dk74agc3if2kh"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_d7r7e")]
 z_index = 1
-position = Vector2(639, 250)
+position = Vector2(639, 162)
 npc_resource = ExtResource("4_da600")
 
 [node name="StartCombatTrigger" parent="." unique_id=1407307498 instance=ExtResource("5_w07ce")]
 position = Vector2(629, 282)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StartCombatTrigger" unique_id=792292108]
-position = Vector2(-2.75, 0)
+position = Vector2(-15, 0.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="DialogueInteractions" parent="StartCombatTrigger" unique_id=932494134 instance=ExtResource("6_e70v1")]
 position = Vector2(-118, -575)
 next_quest_index = 70
+
+[node name="DialogueCutscene4" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1362638910]
+script = ExtResource("8_511d2")
+playback_mode = 0
+npc_info = ExtResource("14_fl4dv")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="StartCombatTrigger/DialogueInteractions/DialogueCutscene4" unique_id=817676401]
+script = ExtResource("17_u8h07")
+reset_offset = false
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
 
 [node name="DialogueText" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1881394590]
 script = ExtResource("7_3afbb")

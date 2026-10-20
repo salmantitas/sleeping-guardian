@@ -171,7 +171,7 @@ func change_state( new_state : PlayerState) -> void:
 	# Keep the array short (current, previous and the one before)
 	states.resize(3)
 	
-	print(current_state.name)
+	#print(current_state.name)
 	#$StateLabel.text = current_state.name
 
 func update_direction() -> void:
