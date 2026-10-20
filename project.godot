@@ -29,6 +29,7 @@ QuestManager="*uid://b5r5cjbrj23kk"
 CameraController="*uid://x6amcp86fk0a"
 VisualEffects="*uid://ffik0776m3tg"
 Utility="*uid://cjusocibxhx76"
+PlayerHud="*uid://btrkvxvlcxqfm"
 
 [debug]
 

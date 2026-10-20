@@ -9,6 +9,7 @@ const CHAPTER_DISPLAY : String = "uid://bhli2i0di8bvg"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	PlayerHud.hide_hud()
 	animation_player.animation_finished.connect(_on_animation_finished)
 	start_button.pressed.connect(_on_start_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)

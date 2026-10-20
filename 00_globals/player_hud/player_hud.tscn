@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://btrkvxvlcxqfm"]
+
+[ext_resource type="Script" uid="uid://b34lu05iihppb" path="res://00_globals/player_hud/player_hud.gd" id="1_c6863"]
+[ext_resource type="Texture2D" uid="uid://bkq121io0eadq" path="res://00_globals/player_hud/lives.png" id="1_wv6yt"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=697186826]
+script = ExtResource("1_c6863")
+
+[node name="Control" type="Control" parent="." unique_id=1808715462]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LivesMarginContainer" type="MarginContainer" parent="Control" unique_id=914871281]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+
+[node name="TotalLives" type="NinePatchRect" parent="Control/LivesMarginContainer" unique_id=1935543368]
+self_modulate = Color(0.3882353, 0.3882353, 0.3882353, 1)
+layout_mode = 2
+texture = ExtResource("1_wv6yt")
+axis_stretch_horizontal = 1
+
+[node name="Lives" type="NinePatchRect" parent="Control/LivesMarginContainer/TotalLives" unique_id=1052923738]
+z_index = 1
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+texture = ExtResource("1_wv6yt")
+axis_stretch_horizontal = 1

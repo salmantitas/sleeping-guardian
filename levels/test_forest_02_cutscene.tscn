@@ -9,10 +9,12 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_511d2"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="10_j2s8x"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="11_qn0rb"]
+[ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="11_u8h07"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="13_j84h2"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="14_fl4dv"]
 [ext_resource type="Script" uid="uid://cntbswnka1a83" path="res://general/dialogue/cutscene_action_enemy_spawn.gd" id="15_0maxg"]
 [ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="16_fl77m"]
+[ext_resource type="Script" uid="uid://b57c0cdevvshu" path="res://general/dialogue/cutscene_action_hud.gd" id="16_u4tla"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="17_eth5g"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="17_klaxj"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="17_u4tla"]
@@ -60,6 +62,16 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("17_u8h07")
 reset_offset = false
 metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
+[node name="CutsceneActionPlayerTurn" type="Node2D" parent="StartCombatTrigger/DialogueInteractions/DialogueCutscene4" unique_id=352217838]
+script = ExtResource("19_nvpjp")
+finished_direction = "right"
+metadata/_custom_type_script = "uid://buu8e16oscj00"
+
+[node name="CutsceneActionNPCTurn" type="Node2D" parent="StartCombatTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1037170313 node_paths=PackedStringArray("npc")]
+script = ExtResource("11_u8h07")
+npc = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
 
 [node name="DialogueText" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1881394590]
 script = ExtResource("7_3afbb")
@@ -145,6 +157,10 @@ target_offset = Vector2(0, -16)
 reset_offset = false
 metadata/_custom_type_script = "uid://blbq7irt5ply2"
 
+[node name="CutsceneActionHUD" type="Node2D" parent="StartCombatTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1746040098]
+script = ExtResource("16_u4tla")
+metadata/_custom_type_script = "uid://b57c0cdevvshu"
+
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("17_klaxj")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
@@ -152,7 +168,7 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 [node name="QuestEnemies" type="Node2D" parent="." unique_id=1369583281]
 script = ExtResource("17_eth5g")
 next_quest_index = 80
-wait_frames = 60
+wait_frames = 90
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("6_e70v1")]
 position = Vector2(511, -293)

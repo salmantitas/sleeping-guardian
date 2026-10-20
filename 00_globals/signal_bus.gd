@@ -8,3 +8,6 @@ signal input_hint_changed(hint : String)
 
 @warning_ignore("unused_signal")
 signal player_interacted(hint : String)
+
+@warning_ignore("unused_signal")
+signal player_life_changed ( amount : float)

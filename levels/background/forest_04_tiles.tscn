@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background/background.png" id="1_h862y"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_ixj7i"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_yb6hi"]
-[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="6_8iht7"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="11_tteef"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="12_vurn3"]
 
@@ -246,14 +245,6 @@ starting_camera_zoom = 1.5
 camera_offset = Vector2(0, 16)
 quest = 50
 collision_map = NodePath("../ForestLayer")
-
-[node name="CameraTrigger" parent="." unique_id=2018023214 instance=ExtResource("6_8iht7")]
-visible = false
-position = Vector2(198.00006, 100.00003)
-scale = Vector2(30, 23)
-zoom_left = 1.5
-zoom_right = 1.5
-camera_offset = Vector2(0, -16)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1659654378]
 color = Color(0.6, 0.61333334, 0.8, 1)

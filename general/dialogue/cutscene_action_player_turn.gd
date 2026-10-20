@@ -1,8 +1,6 @@
 @tool
 class_name CutsceneActionPlayerTurn extends CutsceneAction
 
-enum Method {DURATION, SPEED}
-
 @export_enum("left", "right") var finished_direction : String = "left"  
 
 func play() -> void:

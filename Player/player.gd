@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal direction_changed(direction : Vector2)
 signal walk_toggled_signal()
+signal damage_taken
+signal death
 
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
@@ -23,6 +25,8 @@ signal walk_toggled_signal()
 @onready var raycast_ledge_left_down: RayCast2D = $LedgeGrab/LedgeLeftDown
 
 @onready var platform_climb_shape_cast: ShapeCast2D = $PlatformClimbShapeCast
+
+@onready var damage_area: DamageArea = %DamageArea
 
 #region /// Export Variables
 @export var walk_speed : float = 60
@@ -48,6 +52,19 @@ var controls_frozen : bool = false
 
 var previous_direction : Vector2
 
+#region /// Player Stack
+var lives : int = 3 : 
+	set(value):
+		lives = clamp(value, 0, max_lives)
+		SignalBus.player_life_changed.emit(lives, max_lives)
+var max_lives : int = 3 :
+	set(value):
+		max_lives = value
+		lives = value
+		SignalBus.player_life_changed.emit(lives, max_lives)
+#endregion
+
+
 #region /// Standard Variables
 var direction : Vector2 = Vector2.ZERO
 var gravity : float = 980
@@ -70,6 +87,8 @@ var previous_state : PlayerState :
 @onready var attack_sprite: Sprite2D = $AttackSprite
 @onready var attack_area: AttackArea = $AttackArea
 
+#debug
+var god_mode : bool = false
 
 func _ready() -> void:
 	initialize_states()
@@ -80,6 +99,8 @@ func _ready() -> void:
 	DialogueSystem.finished.connect(_on_dialogue_finished)
 	
 	#SignalBus.input_hint_changed.connect(_input_hint_changed)
+	damage_area.damage_taken.connect( _on_damage_taken )
+	lives = max_lives
 
 func _unhandled_input(event: InputEvent) -> void:
 	
@@ -107,15 +128,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	# DEBUG
 	if OS.is_debug_build():
 		pass
-		#if event is InputEventKey and event.is_pressed():
-			#if event.keycode == KEY_MINUS:
-				#hp -= 2
-			#elif event.keycode == KEY_EQUAL:
-				#hp += 2
-			#elif event.keycode == KEY_BACKSPACE:
-				#max_hp += 2
-			#elif event.keycode == KEY_G:
-				#god_mode = !god_mode
+		if event is InputEventKey and event.is_pressed():
+			if event.keycode == KEY_MINUS:
+				lives -= 1
+			elif event.keycode == KEY_EQUAL:
+				lives += 1
+			elif event.keycode == KEY_BACKSPACE:
+				max_lives += 1
+			elif event.keycode == KEY_G:
+				god_mode = !god_mode
 	# END DEBUG
 
 func _process(delta: float) -> void:
@@ -235,6 +256,16 @@ func handle_ledge_grab() -> void:
 			
 func set_collision_map(tile : TileMapLayer) -> void:
 	collision_map = tile
+
+func _on_damage_taken( _a : AttackArea ) -> void:
+	#if god_mode:
+		#return
+		
+	lives -= 1 #a.damage
+	damage_taken.emit()
+	
+	if lives <= 0:
+		death.emit()
 
 func _input_hint_changed(hint : String) -> void:
 	input_label.show()
