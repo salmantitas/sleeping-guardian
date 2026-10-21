@@ -103,6 +103,7 @@ position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_xrivr")
 
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -115,7 +116,6 @@ offset_right = 84.0
 offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="Control/MainButtonsContainer" unique_id=114933604]
 visible = false
@@ -152,6 +152,86 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT"
 
+[node name="StartButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1685705203]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -70.0
+offset_right = 84.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="StartSlotContainer" type="VBoxContainer" parent="Control/StartButtonsContainer" unique_id=1845852685]
+layout_mode = 2
+
+[node name="StartSlot" type="Button" parent="Control/StartButtonsContainer/StartSlotContainer" unique_id=1719426499]
+layout_mode = 2
+text = "Start Slot _"
+
+[node name="StartBackButton" type="Button" parent="Control/StartButtonsContainer" unique_id=714119868]
+layout_mode = 2
+text = "Back"
+
+[node name="LoadButtonsContainer" type="VBoxContainer" parent="Control" unique_id=2109031873]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -70.0
+offset_right = 84.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="LoadSlotContainer" type="VBoxContainer" parent="Control/LoadButtonsContainer" unique_id=1819632122]
+layout_mode = 2
+
+[node name="LoadSlot" type="Button" parent="Control/LoadButtonsContainer/LoadSlotContainer" unique_id=1853602190]
+layout_mode = 2
+text = "Load Slot _"
+
+[node name="LoadBackButton" type="Button" parent="Control/LoadButtonsContainer" unique_id=2041518706]
+layout_mode = 2
+text = "Back"
+
+[node name="ChaptersButtonsContainer" type="VBoxContainer" parent="Control" unique_id=2067924873]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -70.0
+offset_right = 84.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="ChaptersSlotContainer" type="VBoxContainer" parent="Control/ChaptersButtonsContainer" unique_id=326456387]
+layout_mode = 2
+
+[node name="ChapterSlot" type="Button" parent="Control/ChaptersButtonsContainer/ChaptersSlotContainer" unique_id=1435882751]
+layout_mode = 2
+text = "Chapter _"
+
+[node name="ChaptersBackButton" type="Button" parent="Control/ChaptersButtonsContainer" unique_id=1114355626]
+layout_mode = 2
+text = "Back"
+
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1553189976]
 script = ExtResource("5_k1m56")
 track = ExtResource("1_2itqh")
@@ -159,3 +239,6 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [connection signal="pressed" from="Control/MainButtonsContainer/ContinueButton" to="Control/MainButtonsContainer/ContinueButton" method="_on_pressed"]
 [connection signal="pressed" from="Control/MainButtonsContainer/StartButton" to="Control/MainButtonsContainer/StartButton" method="_on_pressed"]
+[connection signal="pressed" from="Control/StartButtonsContainer/StartSlotContainer/StartSlot" to="Control/StartButtonsContainer/StartSlotContainer/StartSlot" method="_on_pressed"]
+[connection signal="pressed" from="Control/LoadButtonsContainer/LoadSlotContainer/LoadSlot" to="Control/LoadButtonsContainer/LoadSlotContainer/LoadSlot" method="_on_pressed"]
+[connection signal="pressed" from="Control/ChaptersButtonsContainer/ChaptersSlotContainer/ChapterSlot" to="Control/ChaptersButtonsContainer/ChaptersSlotContainer/ChapterSlot" method="_on_pressed"]

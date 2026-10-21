@@ -124,17 +124,17 @@ repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer10" type="Parallax2D" parent="." unique_id=1520475399]
-scroll_scale = Vector2(0.1, 1)
+[node name="ParallaxLayer30" type="Parallax2D" parent="." unique_id=1520475399]
+scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer10" unique_id=2766531]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer30" unique_id=2766531]
 texture = ExtResource("1_ysxcc")
 vframes = 10
 frame = 7
 
-[node name="ParallaxFog" parent="ParallaxLayer10" unique_id=1923036639 instance=ExtResource("2_xk3ke")]
+[node name="ParallaxFog" parent="ParallaxLayer30" unique_id=1923036639 instance=ExtResource("2_xk3ke")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
