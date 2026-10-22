@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 		tween_offset(original_offset)
 		#original_offset = Vector2.ZERO
 	
-	#print("New Offset: ", camera.offset)
+	print("New Offset: ", camera.offset)
 
 func assign_camera_to_player() -> void:
 	if not GameData.player:
@@ -92,7 +92,7 @@ func tween_offset(value : Vector2, time : float = 0.5) -> void:
 	if value.x != camera.offset.x:
 		new_offset.x = value.x
 	if value.y != camera.offset.y:
-		new_offset.y = value.y + original_offset.y
+		new_offset.y = value.y
 		
 	if camera.offset == new_offset:
 		return
@@ -195,6 +195,7 @@ func _on_scene_transition(_t, _o) -> void:
 		camera.reset_smoothing.call_deferred()
 
 func _on_player_direction_changed(direction : Vector2) -> void:
+	return
 	if not camera:
 		return
 		

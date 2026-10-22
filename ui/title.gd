@@ -146,7 +146,6 @@ func show_chapters_buttons() -> void:
 			#slot.text = str("Replace Slot ", i + 1)
 	
 	chapters_slot_container.get_child(0).grab_focus()
-	
 #endregion
 
 func _on_quit_button_pressed() -> void:

@@ -1,14 +1,11 @@
 @tool
 class_name CutsceneActionCameraShake extends CutsceneAction
 
-enum Method {DIRECT, TWEEN}
-
 @export var shake_strength : float = 1
 
 var camera : Camera2D
 
 func play() -> void:
-	
 	CameraController.camera_shake_ended.connect(_on_camera_shake_ended)
 	
 	camera = get_viewport().get_camera_2d()

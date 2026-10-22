@@ -14,9 +14,42 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	
-	var distance : float = Utility.distance_to_target_x(global_position, target)
-	var direction : float = global_position.direction_to(target).x
-	velocity.x = distance / duration * direction
+	# h = (y + x)^2 / 2x
+	
+	# y = -(x - h)^2 
+	
+	var relative_pos : Vector2 = target - global_position
+	
+	print(relative_pos)
+	
+	if relative_pos.y >= 0:
+		if relative_pos.y >= 40:
+			up_velocity -= 10
+		if relative_pos.y >= 80:
+			up_velocity -= 10
+		if relative_pos.y >= 120:
+			up_velocity -= 10
+	else:
+		if relative_pos.y <= 40:
+			up_velocity += 10
+		if relative_pos.y <= 80:
+			up_velocity += 10
+	
+	var horizontal_displacement : float = (relative_pos.y + pow(relative_pos.x, 2)) / (2 * relative_pos.x)
+	
+	var distance : float = 2 * horizontal_displacement
+	
+	if abs(relative_pos.x) <= 20:
+		velocity.x = 10
+	if abs(relative_pos.x) <= 10:
+		velocity.x = 5
+	if abs(relative_pos.x) <= 5:
+		velocity.x = 0.5
+	if abs(relative_pos.x) <= 1:
+		velocity.x = 0
+	
+	if abs(relative_pos.x) > 20:
+		velocity.x = distance / duration # * direction
 	velocity.y = -up_velocity
 	
 	await get_tree().create_timer(duration * 2).timeout
