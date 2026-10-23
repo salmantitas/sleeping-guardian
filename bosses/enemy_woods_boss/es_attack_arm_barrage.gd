@@ -47,7 +47,7 @@ func start() -> void:
 func _on_tween_finished() -> void:
 	
 	if enemy.animation.current_animation_position > 0.9:
-		VisualEffects.camera_shake(3 * (combo_counter + 1))
+		VisualEffects.camera_shake(2 * (combo_counter + 1))
 		return
 	
 	var tween : Tween = create_tween()
@@ -103,7 +103,7 @@ func _on_anim_finished(_name : String) -> void:
 
 func tween_return() -> void:
 	var tween_return : Tween = create_tween()
-	var dur_return : float = 0.2
+	var dur_return : float = 0.4
 	tween_return.tween_property(arm_front_pivot, "global_position", arm_front_original_position, dur_return)
 	tween_return.parallel().tween_property(arm_back_pivot, "global_position", arm_back_original_position, dur_return)
 	

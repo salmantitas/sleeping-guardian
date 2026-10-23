@@ -181,6 +181,7 @@ metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
 [node name="BossBattleOrchestrator" type="Node" parent="." unique_id=900668642 node_paths=PackedStringArray("boss", "animation")]
 script = ExtResource("3_kghas")
+boss_name = null
 boss = NodePath("EnemyWoodsBoss")
 animation = NodePath("AnimationPlayer")
 boss_track = ExtResource("4_fp3lg")
@@ -213,7 +214,7 @@ script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
 [node name="RelocationMarker5" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=674130615]
-position = Vector2(-267, -21)
+position = Vector2(-271, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 

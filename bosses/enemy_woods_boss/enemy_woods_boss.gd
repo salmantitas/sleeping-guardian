@@ -12,7 +12,7 @@ func change_direction( new_dir : float) -> void:
 	if sprite:
 		if -new_dir < 0:
 			sprite.flip_h = true
-			arm_pivot.scale.x = -new_dir
+			#arm_pivot.scale.x = -new_dir
 		elif -new_dir > 0:
 			sprite.flip_h = false
-			arm_pivot.scale.x = -new_dir
+			#arm_pivot.scale.x = -new_dir

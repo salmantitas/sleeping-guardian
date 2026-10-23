@@ -51,7 +51,7 @@ func start_boss_battle() -> void:
 			await animation.animation_finished
 	
 	Audio.play_music(boss_track)
-	#PlayerHud.show_boss_hp(boss_name)
+	PlayerHud.show_boss_hud("")
 	if boss:
 		boss.process_mode = Node.PROCESS_MODE_INHERIT
 		boss.tree_exiting.connect( end_boss_battle)
@@ -63,7 +63,7 @@ func end_boss_battle() -> void:
 	battle_ended.emit()
 	#SaveManager.persistent_data[ unique_name()] = "defeated"
 	Audio.play_music(post_boss_track)
-	#PlayerHud.hide_boss_hp()
+	PlayerHud.hide_boss_hud()
 	
 	await deliver_reward()
 	
@@ -88,9 +88,9 @@ func deliver_reward() -> bool:
 	return true
 
 func _on_boss_enemy_hit(_a : AttackArea) -> void:
-	#if boss is Enemy:
-		#PlayerHud.update_boss_hp(boss.blackboard.health, boss.health)
-	pass
+	if boss is Enemy:
+		PlayerHud.update_boss_hud(boss.blackboard.health, boss.health)
+	
 			
 func _on_body_entered( _n : Node2D ) -> void:
 	start_boss_battle()
