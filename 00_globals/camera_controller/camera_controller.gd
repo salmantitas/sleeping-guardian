@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 		tween_offset(original_offset)
 		#original_offset = Vector2.ZERO
 	
-	print("New Offset: ", camera.offset)
+#	print("New Off#set: ", camera.offset)
 
 func assign_camera_to_player() -> void:
 	if not GameData.player:

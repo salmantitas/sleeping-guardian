@@ -1,9 +1,14 @@
 class_name ESRelocate
 extends EnemyState
 
-var locations : Array[Vector2]
 @export var cooldown : float = 5
-@export var jump_velocity : float = 500
+@export var jump_mult : float = 5
+@export var move_speed : float = 200
+
+var locations : Array[Vector2]
+var relocate_duration : float
+
+var jump_speed : float
 
 func _ready() -> void:
 	while not enemy:
@@ -15,6 +20,7 @@ func _ready() -> void:
 			c.queue_free()
 
 func enter() -> void:
+	print(str("Entry pos",$"../../ArmPivot".global_position))
 	enemy.animation.play("relocate")
 	enemy.animation.pause()
 	blackboard.can_decide = false
@@ -24,13 +30,21 @@ func enter() -> void:
 		target_location = locations.pick_random()
 	
 	VisualEffects.camera_shake(5)
+	timer = 0
 	relocate(target_location)
 
 func exit() -> void:
+	timer = 0
+	print(str("Exit pos",$"../../ArmPivot".global_position))
 	blackboard.can_decide = true
 	run_cooldown()
 
-func physics_update( _delta : float ) -> void:
+func physics_update( delta : float ) -> void:
+	timer += delta
+	
+	#if timer >= relocate_duration / 2 and enemy.velocity.y < 0:
+		#enemy.velocity.y = 0
+	
 	set_anim_frame()
 	
 	if blackboard.target == null:
@@ -42,17 +56,23 @@ func physics_update( _delta : float ) -> void:
 func relocate(target_location : Vector2) -> void:
 	on_cooldown = true
 	
-	enemy.velocity.y = -jump_velocity
 	var tween : Tween = create_tween()
-	var relocate_time : float = 1
-	tween.tween_property(enemy, "global_position:x", target_location.x, relocate_time)
-	#tween.tween_callback(landing_effect)
-	await tween.finished
-	VisualEffects.camera_shake(10)
-	blackboard.can_decide = true
+	
+	var distance : float = Utility.distance_to_target_x(enemy.global_position, target_location)
+	
+	relocate_duration = distance / move_speed
+	
+	jump_speed = relocate_duration * jump_mult
+	
+	enemy.velocity.y = -jump_speed
+	
+	tween.tween_property(enemy, "global_position:x", target_location.x, relocate_duration)
+	#tween.tween_interval()
+	tween.tween_callback(landing_effect)
 	
 
-func landing_effect() -> void:
+func landing_effect() -> void:	
+	VisualEffects.camera_shake(10)
 	blackboard.can_decide = true
 	
 func can_enter() -> bool:
@@ -66,5 +86,5 @@ func run_cooldown() -> void:
 	on_cooldown = false
 
 func set_anim_frame() -> void:
-	var frame : float = remap(enemy.velocity.y, -jump_velocity, jump_velocity, 0.0, 1.6)
+	var frame : float = remap(enemy.velocity.y, -jump_speed, jump_speed, 0.0, 1.6)
 	enemy.animation.seek(frame, true)

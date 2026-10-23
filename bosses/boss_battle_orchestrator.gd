@@ -46,9 +46,9 @@ func start_boss_battle() -> void:
 		boss_level_bounds.set_camera_bounds()
 	
 	if animation:
-		animation.play("battle-started")
-	
-		await animation.animation_finished
+		if animation.has_animation("battle_started"):
+			animation.play("battle_started")
+			await animation.animation_finished
 	
 	Audio.play_music(boss_track)
 	#PlayerHud.show_boss_hp(boss_name)
@@ -71,7 +71,8 @@ func end_boss_battle() -> void:
 		oriignal_level_bounds.set_camera_bounds()
 	
 	if animation:
-		animation.play("battle-ended")
+		if animation.has_animation("battle_ended"):
+			animation.play("battle_ended")
 
 func deliver_reward() -> bool:
 	if not reward:
