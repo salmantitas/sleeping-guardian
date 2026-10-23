@@ -14,6 +14,5 @@ func exit() -> void:
 func physics_update( _delta : float ) -> void:
 	if blackboard.target == null:
 		return 
-	var distance : float = blackboard.target.global_position.distance_to(enemy.global_position)
-	var dir : float = sign(distance)
+	var dir : float = sign( blackboard.target.global_position.x - enemy.global_position.x )
 	enemy.change_direction(dir)

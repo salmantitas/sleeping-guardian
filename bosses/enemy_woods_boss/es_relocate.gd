@@ -15,25 +15,31 @@ func _ready() -> void:
 			c.queue_free()
 
 func enter() -> void:
-	VisualEffects.camera_shake(5)
+	enemy.animation.play("relocate")
+	enemy.animation.pause()
 	blackboard.can_decide = false
-	# choose location
+	
 	var target_location : Vector2 = locations.pick_random()
-	while enemy.global_position == target_location:
+	while enemy.global_position.x == target_location.x:
 		target_location = locations.pick_random()
 	
+	VisualEffects.camera_shake(5)
 	relocate(target_location)
 
 func exit() -> void:
 	blackboard.can_decide = true
 	run_cooldown()
 
-#func physics_update( _delta : float ) -> void:
-	#if enemy.is_on_floor():
-		#CameraController._apply_shake(15)
+func physics_update( _delta : float ) -> void:
+	set_anim_frame()
+	
+	if blackboard.target == null:
+		return 
+	var dir : float = sign( blackboard.target.global_position.x - enemy.global_position.x )
+	
+	enemy.change_direction(dir)
 
 func relocate(target_location : Vector2) -> void:
-	#VisualEffects.camera_shake(15)
 	on_cooldown = true
 	
 	enemy.velocity.y = -jump_velocity
@@ -58,3 +64,7 @@ func can_enter() -> bool:
 func run_cooldown() -> void:
 	await get_tree().create_timer(cooldown).timeout
 	on_cooldown = false
+
+func set_anim_frame() -> void:
+	var frame : float = remap(enemy.velocity.y, -jump_velocity, jump_velocity, 0.0, 1.6)
+	enemy.animation.seek(frame, true)

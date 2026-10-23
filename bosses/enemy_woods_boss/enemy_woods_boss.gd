@@ -1,0 +1,18 @@
+class_name EnemyWoodsBoss
+extends Enemy
+
+@onready var arm_pivot: Node2D = $ArmPivot
+
+func intro_jump() -> void:
+	pass
+
+func change_direction( new_dir : float) -> void:
+	blackboard.dir = -new_dir
+	direction_changed.emit( -new_dir )
+	if sprite:
+		if -new_dir < 0:
+			sprite.flip_h = true
+			arm_pivot.scale.x = -new_dir
+		elif -new_dir > 0:
+			sprite.flip_h = false
+			arm_pivot.scale.x = -new_dir

@@ -8,7 +8,7 @@ extends DecisionEngine
 @onready var idle: ESIdle = %Idle
 @onready var relocate: ESRelocate = %Relocate
 @onready var death: ESDeath = %Death
-#@onready var attack: ESAttackRanged = %Attack
+@onready var arm_barrage: ESAttackArmBarrage = %ArmBarrage
 
 func _ready() -> void:
 	await super() # Maintains important setup code & timing
@@ -24,15 +24,15 @@ func decide() -> EnemyState:
 	if current_state is ESDeath or not blackboard.can_decide:
 		return null
 	
+	if blackboard.edge_detected:
+		enemy.change_direction(-blackboard.dir)
+
+	if blackboard.target:
+		if arm_barrage.can_enter():
+			return arm_barrage
+	
 	if relocate.can_enter():
 		print("Relocate")
 		return relocate
-	
-	if blackboard.edge_detected:
-		enemy.change_direction(-blackboard.dir)
-	
-	#if blackboard.target:
-		#if attack.can_enter():
-			#return attack
 			
 	return idle # default state
