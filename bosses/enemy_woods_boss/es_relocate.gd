@@ -3,7 +3,7 @@ extends EnemyState
 
 @export var cooldown : float = 5
 @export var jump_mult : float = 5
-@export var move_speed : float = 200
+@export var move_speed : float = 300
 
 var locations : Array[Vector2]
 var relocate_duration : float
@@ -20,7 +20,7 @@ func _ready() -> void:
 			c.queue_free()
 
 func enter() -> void:
-	print(str("Entry pos",$"../../ArmPivot".global_position))
+	#print(str("Entry pos",$"../../ArmPivot".position))
 	enemy.animation.play("relocate")
 	enemy.animation.pause()
 	blackboard.can_decide = false
@@ -35,7 +35,8 @@ func enter() -> void:
 
 func exit() -> void:
 	timer = 0
-	print(str("Exit pos",$"../../ArmPivot".global_position))
+	enemy.animation.seek(1.6, true)
+	#print(str("Exit pos",$"../../ArmPivot".position))
 	blackboard.can_decide = true
 	run_cooldown()
 

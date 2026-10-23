@@ -18,6 +18,10 @@ func enter() -> void:
 	arm_front_original_position = arm_front_pivot.global_position
 	arm_back_original_position = arm_back_pivot.global_position
 	
+	#print(str("Pivot Original: ", arm_front_original_position	))
+	
+	timer = 0
+	
 	start()
 	
 func re_enter() -> void:
@@ -28,11 +32,9 @@ func exit() -> void:
 	blackboard.can_decide = true
 	run_cooldown()
 	
-#func physics_updatcan_decide = true
+func physics_update(delta : float) -> void:
 		
-	#timer += delta
-	#if timer >= duration:
-		#blackboard.can_decide = true
+	timer += delta
 
 func start() -> void:
 	var dir : float = sign( blackboard.target.global_position.x - enemy.global_position.x )
@@ -40,33 +42,12 @@ func start() -> void:
 	var anim_num : int = (combo_counter % 2) + 1
 	enemy.play_animation(str("attack_", anim_num))
 	
-	var player_position : Vector2 = GameData.player.global_position
-	var target_position : Vector2
-	
-	var pivot_offset : Vector2 
-	pivot_offset = Vector2(0, 100)
-	target_position = player_position - pivot_offset
-	
-	var tween : Tween = create_tween()
-	var dur : float = 0.1
-	if anim_num == 1:
-		pivot_offset = Vector2(0, 100)
-		target_position = player_position - pivot_offset
-		tween.tween_property(arm_front_pivot, "global_position", target_position, dur)
-	elif anim_num == 2:
-		pivot_offset = Vector2(0, 110)
-		target_position = player_position - pivot_offset
-		tween.tween_property(arm_back_pivot, "global_position", target_position, dur)
-	
-	tween.tween_callback(_on_tween_finished)
-	#duration = enemy.animation.current_animation_length
-	#timer = 0
-	#blackboard.can_decide = false
-	#on_cooldown = true
+	_on_tween_finished()
 
 func _on_tween_finished() -> void:
 	
 	if enemy.animation.current_animation_position > 0.9:
+		VisualEffects.camera_shake(3 * (combo_counter + 1))
 		return
 	
 	var tween : Tween = create_tween()
@@ -76,36 +57,60 @@ func _on_tween_finished() -> void:
 	var player_position : Vector2 = GameData.player.global_position
 	var target_position : Vector2
 	
-	var pivot_offset : Vector2 
-	pivot_offset = Vector2(0, 100)
-	target_position = player_position - pivot_offset
+	var pivot_offset : Vector2
+	var total_distance : float
+	var distance_per_step : float
 	
 	if anim_num == 1:
 		pivot_offset = Vector2(0, 100)
-		target_position = player_position - pivot_offset
+		
+		total_distance = (player_position - pivot_offset).x - arm_front_pivot.global_position.x
+		distance_per_step = total_distance * timer / enemy.animation.current_animation_length
+		target_position = arm_front_pivot.global_position + Vector2(distance_per_step, 0)
+		
 		tween.tween_property(arm_front_pivot, "global_position", target_position, dur)
 	elif anim_num == 2:
 		pivot_offset = Vector2(0, 110)
-		target_position = player_position - pivot_offset
-		tween.tween_property(arm_back_pivot, "global_position", target_position, dur)
+		
+		total_distance = (player_position - pivot_offset).x - arm_back_pivot.global_position.x
+		distance_per_step = total_distance * timer / enemy.animation.current_animation_length
+		target_position = arm_back_pivot.global_position + Vector2(distance_per_step, 0)
+		
+		tween.tween_property(arm_back_pivot, "global_position", target_position , dur)
 	
 	tween.tween_callback(_on_tween_finished)
 
 func _on_anim_finished(_name : String) -> void:
 	combo_counter += 1
+	timer = 0
+	
+	var camera_shake_strenght = 3
 	
 	if combo_counter >= max_combo:
-		var tween : Tween = create_tween()
-		var dur : float = 0.5
-		tween.tween_property(arm_front_pivot, "global_position", arm_front_original_position, dur)
-		tween.parallel().tween_property(arm_back_pivot, "global_position", arm_back_original_position, dur)
+		var tween_up : Tween = create_tween()
+		var dur_up : float = 0.2
 		
-		await tween.finished
+		#print(str("Pivot Original: ", arm_front_original_position	))
 		
-		blackboard.can_decide = true
-		on_cooldown = true
+		tween_up.tween_property(arm_front_pivot, "global_position", arm_front_pivot.global_position - Vector2(0, 320), dur_up)
+		tween_up.parallel().tween_property(arm_back_pivot, "global_position", arm_back_pivot.global_position - Vector2(0, 320), dur_up)
+		
+		tween_up.tween_callback(tween_return)
+		
+		
 	else:
 		start()
+
+func tween_return() -> void:
+	var tween_return : Tween = create_tween()
+	var dur_return : float = 0.2
+	tween_return.tween_property(arm_front_pivot, "global_position", arm_front_original_position, dur_return)
+	tween_return.parallel().tween_property(arm_back_pivot, "global_position", arm_back_original_position, dur_return)
+	
+	await tween_return.finished
+	
+	blackboard.can_decide = true
+	on_cooldown = true
 
 func can_enter() -> bool:
 	return not on_cooldown

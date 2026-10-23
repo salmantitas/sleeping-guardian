@@ -193,22 +193,27 @@ libraries/ = SubResource("AnimationLibrary_fp3lg")
 position = Vector2(603, 190)
 
 [node name="RelocationMarker" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=1613458755]
-position = Vector2(-531, -21)
-script = ExtResource("10_b5ter")
-metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
-
-[node name="RelocationMarker4" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=412472463]
-position = Vector2(-178, -20)
+position = Vector2(-545, -23)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
 [node name="RelocationMarker2" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=129339088]
-position = Vector2(-425, -21)
+position = Vector2(-450, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
 [node name="RelocationMarker3" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=500589080]
-position = Vector2(-341, -22)
+position = Vector2(-328, -22)
+script = ExtResource("10_b5ter")
+metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
+
+[node name="RelocationMarker4" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=412472463]
+position = Vector2(-190, -21)
+script = ExtResource("10_b5ter")
+metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
+
+[node name="RelocationMarker5" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=674130615]
+position = Vector2(-267, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
