@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b80tg53a23tuo" path="res://ui/pause_menu/pause_menu.gd" id="1_jbgdu"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_mnjdh"]
+[ext_resource type="PackedScene" uid="uid://bnkq6wjyfssaa" path="res://ui/control_scheme.tscn" id="3_le02u"]
 
 [sub_resource type="Gradient" id="Gradient_jbgdu"]
 offsets = PackedFloat32Array(0, 0.40963852, 0.76506025, 1)
@@ -193,6 +194,7 @@ position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_mg8bu")
 
 [node name="PausedLabel" type="Label" parent="Control" unique_id=1316028864]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -200,9 +202,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -48.0
-offset_top = -31.0
+offset_top = -95.0
 offset_right = 48.0
-offset_bottom = -8.0
+offset_bottom = -72.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_mnjdh")
@@ -216,15 +218,22 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -216.0
-offset_top = -0.5
+offset_top = -88.5
 offset_right = 216.0
-offset_bottom = 22.5
+offset_bottom = -65.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_mnjdh")
 text = "QUEST"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ControlScheme" parent="Control" unique_id=1550882312 instance=ExtResource("3_le02u")]
+layout_mode = 1
+offset_left = 99.0
+offset_top = 98.0
+offset_right = 99.0
+offset_bottom = 98.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2053995679]
 libraries/ = SubResource("AnimationLibrary_mnjdh")

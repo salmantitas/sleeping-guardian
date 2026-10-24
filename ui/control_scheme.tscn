@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bnkq6wjyfssaa"]
+
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_atpbd"]
+
+[sub_resource type="Gradient" id="Gradient_coepu"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_coepu")
+
+[node name="ControlScheme" type="Control" unique_id=1550882312]
+layout_mode = 3
+anchor_right = 0.65
+anchor_bottom = 0.6
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_atpbd")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1191536942]
+modulate = Color(1, 1, 1, 0.19607843)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1582202067]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -78.0
+offset_right = 157.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=986293747]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=662843339]
+layout_mode = 2
+text = "Action"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=942585192]
+layout_mode = 2
+text = "Movement"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=279465801]
+layout_mode = 2
+text = "Jump"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1262929800]
+layout_mode = 2
+text = "Attack"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=772739947]
+layout_mode = 2
+text = "Interact"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=387180601]
+layout_mode = 2
+text = "(Un)Pause"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1602801308]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1700304097]
+layout_mode = 2
+text = "Button"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=258679971]
+layout_mode = 2
+text = "Arrow Keys"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=701591519]
+layout_mode = 2
+text = "Z"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1439346406]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=2030960468]
+layout_mode = 2
+text = "Up"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1653572097]
+layout_mode = 2
+text = "P"
+horizontal_alignment = 1

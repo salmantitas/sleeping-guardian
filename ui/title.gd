@@ -1,11 +1,11 @@
 extends CanvasLayer
 
 const CHAPTER_DISPLAY : String = "uid://bhli2i0di8bvg"
+const CONTROLS_DISPLAY : String = "uid://c1rdk0074jxju"
 
 @onready var start_button: Button = %StartButton
 @onready var load_button: Button = %LoadButton
 @onready var chapters_button: Button = %ChaptersButton
-
 
 @onready var main_buttons_container: VBoxContainer = $Control/MainButtonsContainer
 @onready var start_buttons_container: VBoxContainer = $Control/StartButtonsContainer
@@ -98,13 +98,10 @@ func _on_back_button_pressed() -> void:
 func start_game(slot_num : int, chap_num : int = 1) -> void:
 	GameData.current_chapter = chap_num
 	QuestManager.main_quest_index = QuestManager.MAIN_QUEST_NOT_STARTED
-	SceneManager.transition_scene(CHAPTER_DISPLAY, "", Vector2.ZERO, "up")
+	SceneManager.transition_scene(CONTROLS_DISPLAY, "", Vector2.ZERO, "up")
 
 func load_game(slot_num : int) -> void:
 	SaveManager.load_game(slot_num)
-	#GameData.current_chapter = chap_num
-	#QuestManager.main_quest_index = QuestManager.MAIN_QUEST_NOT_STARTED
-	#SceneManager.transition_scene(CHAPTER_DISPLAY, "", Vector2.ZERO, "up")
 
 #region /// Show/Hide Buttons
 func show_main_buttons() -> void:

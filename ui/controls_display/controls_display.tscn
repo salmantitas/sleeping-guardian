@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c1rdk0074jxju"]
+
+[ext_resource type="Script" uid="uid://bdtq4qfa33oxl" path="res://ui/controls_display/controls_display.gd" id="1_agn7s"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_iriw6"]
+[ext_resource type="PackedScene" uid="uid://bnkq6wjyfssaa" path="res://ui/control_scheme.tscn" id="2_agn7s"]
+
+[sub_resource type="Animation" id="Animation_iriw6"]
+resource_name = "default"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_agn7s"]
+_data = {
+&"default": SubResource("Animation_iriw6")
+}
+
+[node name="ControlsDisplay" type="CanvasLayer" unique_id=1098829685]
+script = ExtResource("1_agn7s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=538183859]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1129254755]
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 480.0
+offset_bottom = 67.0
+theme = ExtResource("1_iriw6")
+text = "Keybinding will be available 
+in the full version"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlScheme" parent="." unique_id=1550882312 instance=ExtResource("2_agn7s")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 2.0
+offset_bottom = 32.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=596375213]
+libraries/ = SubResource("AnimationLibrary_agn7s")
+autoplay = &"default"

@@ -12,6 +12,12 @@ var current_scene_uid : String = ""
 
 const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
 const CHAPTER_DISPLAY_UID = "uid://bhli2i0di8bvg"
+const CONTROLS_DISPLAY = "uid://c1rdk0074jxju"
+
+var save_exclusion : Array[String] = [
+	CHAPTER_DISPLAY_UID,
+	CONTROLS_DISPLAY
+	]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,5 +53,7 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	get_tree().paused = false
 	load_scene_finished.emit()
 	
-	if current_scene_uid != CHAPTER_DISPLAY_UID:
+	if not save_exclusion.has(current_scene_uid):
+		#var player : Player = GameData.player
+		#player.lives = player.max_lives
 		SaveManager.save_game()
