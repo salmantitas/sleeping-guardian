@@ -46,8 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if (
-		event.is_action_pressed("action") or
-		event.is_action_pressed("ui_accept")
+		event.is_action_pressed("jump") or
+		event.is_action_pressed("attack")
 	):
 		if text_in_progress:
 			content.visible_characters = text_length
@@ -121,7 +121,7 @@ func start_dialogue() -> void:
 
 func show_next_dialogue_button(_is_visible : bool = true) -> void:
 	dialogue_progress_indicator.visible = _is_visible
-	next_label.text = "E"  # set to action button
+	next_label.text = "Z"  # set to action button
 
 func start_dialogue_cutscene(_d : DialogueCutscene) -> void:
 	watching_cutscene = true

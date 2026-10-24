@@ -57,11 +57,11 @@ func _on_area_entered(_area : Area2D) -> void:
 	if quest_prerequisites[0] == -1:
 	#if quest_prerequisite == -1: #No prerequisites, can be interacted whenever
 		animation_player.play("show")
-		SignalBus.input_hint_changed.emit("E")
+		#SignalBus.input_hint_changed.emit("E")
 		SignalBus.player_interacted.connect( _player_interacted)
 	elif check_prereqs_met():
 		animation_player.play("show")
-		SignalBus.input_hint_changed.emit("E")
+		#SignalBus.input_hint_changed.emit("E")
 		SignalBus.player_interacted.connect( _player_interacted)
 	elif prereqs_past():
 		queue_free()

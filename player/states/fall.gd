@@ -47,7 +47,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		#if player.wall_direction != Vector2.ZERO:
 			#return wall_jump
 	
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("attack") and player.sword_pivot.visible:
 		#if player.ground_slam and Input.is_action_pressed("down"):
 			#return ground_slam
 		return attack

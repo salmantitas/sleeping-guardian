@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="4_y6lxr"]
 [ext_resource type="Script" uid="uid://b60h33qc1qqna" path="res://00_globals/dialogue_system/dialogue_portrait.gd" id="5_5qr15"]
 
-
 [sub_resource type="Gradient" id="Gradient_niyg4"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
@@ -354,7 +353,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_y6lxr")
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 8
-text = "E"
+text = "Z"
 horizontal_alignment = 1
 vertical_alignment = 1
 

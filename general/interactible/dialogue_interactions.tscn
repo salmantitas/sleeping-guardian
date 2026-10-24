@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dhpx2xrevcsii" path="res://general/interactible/dialogue_interactions.gd" id="1_xblsv"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_32xo6"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
 
@@ -176,10 +175,11 @@ debug_color = Color(0.41164508, 1.6970049, 1.6065977, 0.277)
 [node name="Label" type="Label" parent="." unique_id=1414155908]
 offset_left = -8.0
 offset_top = -47.0
+offset_right = 8.0
 offset_bottom = -39.0
 theme = ExtResource("2_32xo6")
 theme_override_font_sizes/font_size = 8
-text = "E"
+text = "UP"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1724216561]
 libraries/ = SubResource("AnimationLibrary_gtp5s")

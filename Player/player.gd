@@ -86,6 +86,8 @@ var previous_state : PlayerState :
 
 @onready var attack_sprite: Sprite2D = $AttackSprite
 @onready var attack_area: AttackArea = $AttackArea
+@onready var sword_pivot: Node2D = $SwordPivot
+
 
 #debug
 var god_mode : bool = false
@@ -115,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	#if event.is_action_released("jump") and velocity.y < 0:
 		#velocity.y *= 0.5
 		
-	if Input.is_action_pressed("action"):
+	if Input.is_action_pressed("up"):
 		SignalBus.player_interacted.emit("")
 	elif event.is_action_pressed( "pause"):
 		get_tree().paused = true
@@ -215,13 +217,13 @@ func set_direction() -> void:
 	if direction.x < 0:
 		#LEFT
 		sprite.flip_h = true
-		$SwordPivot.scale.x = -1
+		sword_pivot.scale.x = -1
 		attack_sprite.flip_h = true
 		#attack_sprite.position.x = -7
 	elif direction.x > 0:
 		#RIGHT
 		sprite.flip_h = false
-		$SwordPivot.scale.x = 1
+		sword_pivot.scale.x = 1
 		attack_sprite.flip_h = false
 		#attack_sprite.position.x = 7
 
@@ -276,7 +278,7 @@ func _input_hint_changed(hint : String) -> void:
 
 func _on_quest_updated() -> void:
 	if QuestManager.main_quest_index == 1 or QuestManager.main_quest_index == 10:
-		$SwordPivot.show()
+		sword_pivot.show()
 
 func _get_move_speed() -> float:
 	if walk_toggled:
