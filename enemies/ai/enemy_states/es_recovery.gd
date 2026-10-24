@@ -10,10 +10,10 @@ extends ESStun
 
 func start() -> void:
 	var anim : String = anim_name if anim_name else "recovery"
-	if enemy.animation.current_animation == anim:
-		enemy.animation.seek(0)
-	else:
-		enemy.play_animation( anim )
+	#if enemy.animation.current_animation == anim:
+		#enemy.animation.seek(0)
+	#else:
+	enemy.play_animation( anim )
 	stun_duration = enemy.animation.current_animation_length
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)

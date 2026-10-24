@@ -20,7 +20,7 @@ func _ready() -> void:
 	
 	var relative_pos : Vector2 = target - global_position
 	
-	print(relative_pos)
+	#print(relative_pos)
 	
 	if relative_pos.y >= 0:
 		if relative_pos.y >= 40:

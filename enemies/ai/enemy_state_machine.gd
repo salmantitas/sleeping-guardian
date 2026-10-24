@@ -36,6 +36,7 @@ func change_state( new_state : EnemyState) -> void:
 	
 	states.push_front(new_state)
 	current_state.enter()
+	print(current_state.name)
 	
 	if enemy:
 		enemy.decision_engine.current_state = new_state
@@ -43,5 +44,4 @@ func change_state( new_state : EnemyState) -> void:
 
 func physics_update( delta : float ) -> void:
 	if current_state:
-		current_state.physics_update( delta) 
-		#print(current_state.name)
+		current_state.physics_update( delta)

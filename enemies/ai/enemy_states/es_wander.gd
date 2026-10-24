@@ -10,7 +10,7 @@ const DIRECTIONS = [Vector2.LEFT, Vector2.RIGHT]
 var _direction : Vector2
 var original_position : Vector2
 var wander_timer : float = 0
-@export var cooldown : float = 1
+#@export var cooldown : float = 1
 
 func _ready() -> void:
 	await get_tree().process_frame

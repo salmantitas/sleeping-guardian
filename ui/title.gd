@@ -66,7 +66,7 @@ func initialize_load_button_container() -> void:
 		slot.text = str("Load Slot ", i + 1)
 		load_slot_container.add_child(slot)
 		
-		slot.pressed.connect(start_game.bind(i))
+		slot.pressed.connect(load_game.bind(i))
 		
 	load_slot_container.remove_child(load_slot_template)
 
@@ -99,6 +99,12 @@ func start_game(slot_num : int, chap_num : int = 1) -> void:
 	GameData.current_chapter = chap_num
 	QuestManager.main_quest_index = QuestManager.MAIN_QUEST_NOT_STARTED
 	SceneManager.transition_scene(CHAPTER_DISPLAY, "", Vector2.ZERO, "up")
+
+func load_game(slot_num : int) -> void:
+	SaveManager.load_game(slot_num)
+	#GameData.current_chapter = chap_num
+	#QuestManager.main_quest_index = QuestManager.MAIN_QUEST_NOT_STARTED
+	#SceneManager.transition_scene(CHAPTER_DISPLAY, "", Vector2.ZERO, "up")
 
 #region /// Show/Hide Buttons
 func show_main_buttons() -> void:

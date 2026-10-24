@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-signal quest_updated
+signal quest_updated()
 signal quest_completed(quest_index : int)
 
 const MAIN_QUEST_NOT_STARTED = -100
@@ -36,6 +36,7 @@ func setup_quests() -> void:
 	var quest_first_enemy : int = 70
 	var quest_first_enemy_killed : int = 80
 	var quest_the_way_back : int = 90
+	var quest_defeat_boss_1 : int = 100
 	
 	main_quests = {
 		quest_not_started: description1,
@@ -50,6 +51,7 @@ func setup_quests() -> void:
 		quest_first_enemy: "Defeat the enemy",
 		quest_first_enemy_killed: "Defeat the enemy",
 		quest_the_way_back: "Return to the village",
+		quest_defeat_boss_1: "Defeat the creature"
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:

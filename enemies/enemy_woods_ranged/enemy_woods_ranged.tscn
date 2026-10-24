@@ -211,6 +211,7 @@ projectile_spawner = NodePath("../../ProjectileSpawner")
 projectile_to_spawn = ExtResource("13_60h1a")
 attack_range = 200.0
 move_speed = 0.0
+cooldown = 3.0
 metadata/_custom_type_script = "uid://bhrl0pit3ln4k"
 
 [node name="HitComponent" type="Node" parent="." unique_id=2036939608]

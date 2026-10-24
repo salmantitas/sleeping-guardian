@@ -3,7 +3,6 @@ extends EnemyState
 
 @export var attack_range : float = 100
 @export var move_speed : float = 200
-@export var cooldown : float = 3
 @export var attack_area : AttackArea
 @export var move_speed_curve : Curve
 
@@ -50,7 +49,6 @@ func start() -> void:
 	enemy.velocity.x = move_speed * blackboard.dir
 	if attack_area:
 		attack_area.flip(blackboard.dir)
-
 
 func can_enter() -> bool:
 	return blackboard.distance_to_x(enemy.global_position) <= attack_range and not on_cooldown

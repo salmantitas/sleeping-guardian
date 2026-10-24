@@ -2,8 +2,10 @@ class_name EnemyState
 extends Node
 
 @export var anim_name : String
+@export var duration : float = 0
+@export var cooldown : float = 0
+
 var timer : float = 0
-var duration : float = 0
 var on_cooldown : bool = false
 
 var state_machine : EnemyStateMachine

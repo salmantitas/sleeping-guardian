@@ -1,10 +1,10 @@
 class_name ESAttackArmBarrage
 extends EnemyState
 
-@export var cooldown : float = 3
 var max_combo : int = 4
 var combo_counter : int = 0
 
+@onready var arm_pivot: Node2D = $"../../ArmPivot"
 @onready var arm_front_pivot: Node2D = $"../../ArmPivot/ArmFrontPivot"
 @onready var arm_back_pivot: Node2D = $"../../ArmPivot/ArmBackPivot"
 
@@ -14,6 +14,13 @@ var arm_back_original_position : Vector2
 func enter() -> void:
 	blackboard.can_decide = false
 	enemy.animation.animation_finished.connect(_on_anim_finished)
+	
+	arm_pivot.position = Vector2(0, -74)
+	arm_front_pivot.position =  Vector2(-43, -32)
+	arm_back_pivot.position = Vector2(47, -30)
+	
+	#print(arm_pivot.global_position)
+	#print(arm_pivot.position)
 	
 	arm_front_original_position = arm_front_pivot.global_position
 	arm_back_original_position = arm_back_pivot.global_position
@@ -30,6 +37,10 @@ func re_enter() -> void:
 func exit() -> void:
 	combo_counter = 0
 	blackboard.can_decide = true
+	arm_pivot.position = Vector2(0, -74)
+	arm_front_pivot.position =  Vector2(-43, -32)
+	arm_back_pivot.position = Vector2(47, -30)
+	
 	run_cooldown()
 	
 func physics_update(delta : float) -> void:
@@ -70,7 +81,7 @@ func _on_tween_finished() -> void:
 		
 		tween.tween_property(arm_front_pivot, "global_position", target_position, dur)
 	elif anim_num == 2:
-		pivot_offset = Vector2(0, 110)
+		pivot_offset = Vector2(0, 200)
 		
 		total_distance = (player_position - pivot_offset).x - arm_back_pivot.global_position.x
 		distance_per_step = total_distance * timer / enemy.animation.current_animation_length

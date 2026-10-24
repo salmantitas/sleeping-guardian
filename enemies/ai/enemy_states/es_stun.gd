@@ -24,7 +24,7 @@ func exit() -> void:
 	blackboard.can_decide = true
 	
 	if blackboard.target == null:
-		blackboard.target = get_tree().get_first_node_in_group("Player")
+		blackboard.target = GameData.player
 
 func physics_update( delta : float ) -> void:
 	timer += delta
@@ -38,10 +38,7 @@ func physics_update( delta : float ) -> void:
 
 func start() -> void:
 	var anim : String = anim_name if anim_name else "stun"
-	if enemy.animation.current_animation == anim:
-		enemy.animation.seek(0)
-	else:
-		enemy.play_animation( anim )
+	enemy.play_animation( anim )
 	stun_duration = enemy.animation.current_animation_length
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)

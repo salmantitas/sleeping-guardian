@@ -11,6 +11,7 @@ signal scene_entered (uid : String)
 var current_scene_uid : String = ""
 
 const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
+const CHAPTER_DISPLAY_UID = "uid://bhli2i0di8bvg"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -45,3 +46,6 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	await animation_player.animation_finished
 	get_tree().paused = false
 	load_scene_finished.emit()
+	
+	if current_scene_uid != CHAPTER_DISPLAY_UID:
+		SaveManager.save_game()
