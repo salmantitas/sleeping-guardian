@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dgrfui7pqi80q"]
 
+[ext_resource type="PackedScene" uid="uid://de4u3w6ekecub" path="res://levels/background/background_woods_bottom_02.tscn" id="1_fqf5g"]
 [ext_resource type="Texture2D" uid="uid://cvuae38f2fl7f" path="res://levels/background/background.png" id="1_h862y"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_ixj7i"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_yb6hi"]
@@ -21,10 +22,14 @@ fill_to = Vector2(1, 0.5)
 
 [node name="Forest04Tiles" type="Node2D" unique_id=1593090514]
 
+[node name="BackgroundWoodsBottom_02" parent="." unique_id=2005966681 instance=ExtResource("1_fqf5g")]
+position = Vector2(239, 137)
+
 [node name="Background" type="Node2D" parent="." unique_id=1869934455]
 position = Vector2(239, 137)
 
 [node name="ParallaxLayer" type="Parallax2D" parent="Background" unique_id=1517276850]
+visible = false
 scroll_scale = Vector2(0.1, 1)
 repeat_size = Vector2(480, 270)
 repeat_times = 3
@@ -39,6 +44,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer2" type="Parallax2D" parent="Background" unique_id=1807117457]
+visible = false
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
@@ -54,6 +60,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer3" type="Parallax2D" parent="Background" unique_id=977729497]
+visible = false
 scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
@@ -69,6 +76,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer75" type="Parallax2D" parent="Background" unique_id=914894707]
+visible = false
 scroll_scale = Vector2(0.75, 0.75)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
@@ -84,6 +92,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer8" type="Parallax2D" parent="Background" unique_id=1277846399]
+visible = false
 scroll_scale = Vector2(0.8, 0.8)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
@@ -104,6 +113,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer88" type="Parallax2D" parent="Background" unique_id=1801838684]
+visible = false
 scroll_scale = Vector2(0.88, 1)
 
 [node name="HillLayer" type="TileMapLayer" parent="Background/ParallaxLayer88" unique_id=164147051]
@@ -127,6 +137,7 @@ offset_bottom = 145.0
 texture = SubResource("GradientTexture2D_pnjik")
 
 [node name="ParallaxLayer91" type="Parallax2D" parent="Background" unique_id=1802692202]
+visible = false
 scroll_scale = Vector2(0.91, 1)
 scroll_offset = Vector2(0, -3)
 
@@ -143,6 +154,7 @@ follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxLayer94" type="Parallax2D" parent="Background" unique_id=293307270]
+visible = false
 scroll_scale = Vector2(0.94, 1)
 
 [node name="TreesLayer" type="TileMapLayer" parent="Background/ParallaxLayer94" unique_id=128636859]
