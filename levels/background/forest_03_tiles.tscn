@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bn3oudtptasw2"]
 
-[ext_resource type="PackedScene" uid="uid://de4u3w6ekecub" path="res://levels/background/background_woods_bottom.tscn" id="1_5kxri"]
+[ext_resource type="PackedScene" uid="uid://bwah5hi8iodk7" path="res://levels/background/background_woods_bottom_03.tscn" id="1_72tmu"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_ogs75"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_y3voe"]
 [ext_resource type="PackedScene" uid="uid://cpe5hpd27qfph" path="res://levels/background/branch_s_right_up.tscn" id="4_26r1q"]
@@ -26,12 +26,11 @@ size = Vector2(104.25, 20)
 
 [node name="ForestTiles" type="Node2D" unique_id=1593090514]
 
-[node name="BackgroundWoodsBottom" parent="." unique_id=2005966681 instance=ExtResource("1_5kxri")]
-position = Vector2(932, 213)
-scale = Vector2(0.5, 0.5)
-
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
 position = Vector2(239, 137)
+
+[node name="BackgroundWoodsBottom_02" parent="Background" unique_id=2005966681 instance=ExtResource("1_72tmu")]
+position = Vector2(-239, 9)
 
 [node name="ParallaxLayer85" type="Parallax2D" parent="Background" unique_id=1730754445]
 visible = false
@@ -50,7 +49,7 @@ tile_set = ExtResource("3_y3voe")
 collision_enabled = false
 
 [node name="ParallaxFog" parent="Background/ParallaxLayer85" unique_id=1810451007 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
@@ -67,7 +66,7 @@ tile_set = ExtResource("3_y3voe")
 collision_enabled = false
 
 [node name="ParallaxFog" parent="Background/ParallaxLayer90" unique_id=543362169 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
@@ -86,27 +85,27 @@ tile_set = ExtResource("3_y3voe")
 collision_enabled = false
 
 [node name="ParallaxFog" parent="Background/ParallaxLayer98" unique_id=751136770 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog2" parent="Background/ParallaxLayer98" unique_id=1080644389 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog3" parent="Background/ParallaxLayer98" unique_id=602086059 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog4" parent="Background/ParallaxLayer98" unique_id=258849346 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog5" parent="Background/ParallaxLayer98" unique_id=676803428 instance=ExtResource("2_ogs75")]
-repeat_times = 3
+repeat_times = 5
 follow_viewport = false
 ignore_camera_scroll = true
 

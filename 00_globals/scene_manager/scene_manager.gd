@@ -13,11 +13,14 @@ var current_scene_uid : String = ""
 const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
 const CHAPTER_DISPLAY_UID = "uid://bhli2i0di8bvg"
 const CONTROLS_DISPLAY = "uid://c1rdk0074jxju"
+const GAME_COMPLETE_SCREEN = "uid://c1lydgbujdcs0"
+
 
 var ui_menu : Array[String] = [
 	TITLE_SCREEN_UID,
 	CHAPTER_DISPLAY_UID,
-	CONTROLS_DISPLAY
+	CONTROLS_DISPLAY,
+	GAME_COMPLETE_SCREEN
 	]
 
 # Called when the node enters the scene tree for the first time.

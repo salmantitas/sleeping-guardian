@@ -17,7 +17,7 @@ grow_vertical = 2
 theme = ExtResource("1_atpbd")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1191536942]
-modulate = Color(1, 1, 1, 0.19607843)
+modulate = Color(1, 1, 1, 0.09803922)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -21,7 +21,7 @@
 [ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="17_u8h07"]
 [ext_resource type="Script" uid="uid://dlt112pawhr4k" path="res://general/dialogue/cutscene_action_npc_move_to_player.gd" id="18_prdv5"]
 [ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="19_nvpjp"]
-[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/forest_02_tiles.tscn" id="21_u4tla"]
+[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_02_tiles.tscn" id="21_u4tla"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(114, 19)
@@ -168,6 +168,7 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 [node name="QuestEnemies" type="Node2D" parent="." unique_id=1369583281]
 script = ExtResource("17_eth5g")
 next_quest_index = 80
+show_quest_popup = false
 wait_frames = 90
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("6_e70v1")]

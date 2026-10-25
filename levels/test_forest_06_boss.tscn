@@ -133,6 +133,21 @@ _data = {
 &"pre-battle": SubResource("Animation_rn0yb")
 }
 
+[sub_resource type="GDScript" id="GDScript_xrivr"]
+script/source = "extends Node
+
+@onready var boss_battle_orchestrator: BossBattleOrchestrator = $\"..\"
+
+const GAME_COMPLETE_SCREEN = \"uid://c1lydgbujdcs0\"
+
+
+func _ready() -> void:
+	boss_battle_orchestrator.battle_ended.connect(_on_battle_ended)
+
+func _on_battle_ended() -> void:
+	SceneManager.transition_scene(GAME_COMPLETE_SCREEN, \"\", Vector2.ZERO, \"\")
+"
+
 [node name="ForestTestBoss" type="Node2D" unique_id=271609955]
 
 [node name="Forest06Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_t43bf")]
@@ -226,6 +241,9 @@ metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 position = Vector2(-271, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
+
+[node name="GameComplete" type="Node" parent="BossBattleOrchestrator" unique_id=1770677007]
+script = SubResource("GDScript_xrivr")
 
 [editable path="Forest06Tiles"]
 [editable path="BossBattleOrchestrator/EnemyWoodsBoss"]

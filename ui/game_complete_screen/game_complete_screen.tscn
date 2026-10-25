@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c1lydgbujdcs0"]
+
+[ext_resource type="Script" uid="uid://c13rktn08fol2" path="res://ui/game_complete_screen/game_complete_screen.gd" id="1_4roxr"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_5luf7"]
+
+[sub_resource type="Animation" id="Animation_kp5pb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_wt6tv"]
+resource_name = "default"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kp5pb"]
+_data = {
+&"RESET": SubResource("Animation_kp5pb"),
+&"default": SubResource("Animation_wt6tv")
+}
+
+[node name="GameCompleteScreen" type="CanvasLayer" unique_id=1098829685]
+script = ExtResource("1_4roxr")
+
+[node name="Control" type="Control" parent="." unique_id=1318845116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5luf7")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=538183859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1052297936]
+custom_minimum_size = Vector2(406, 100)
+custom_maximum_size = Vector2(406, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -203.0
+offset_top = -68.0
+offset_right = 203.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Thank you for playing the demo.
+Any and all feedback would be appreciated."
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=473503891]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_kp5pb")
+autoplay = &"default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=617578885]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = 16.0
+offset_right = 73.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="Button" parent="Control/VBoxContainer" unique_id=254155713]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1541192620]
+layout_mode = 2
+text = "Quit"

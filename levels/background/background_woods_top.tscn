@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_fx3qa"]
 [ext_resource type="Texture2D" uid="uid://cmsrirssqy6kq" path="res://levels/background/clouds_1.png" id="3_dbywk"]
 
-[node name="BackgroundVillage" type="Node2D" unique_id=2005966681]
+[node name="BackgroundWoodsTop" type="Node2D" unique_id=2005966681]
 
 [node name="ParallaxLayer01" type="Parallax2D" parent="." unique_id=79839546]
 scroll_scale = Vector2(0.01, 1)
@@ -14,7 +14,7 @@ repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer01" unique_id=44208812]
 texture = ExtResource("1_fx3qa")
-vframes = 5
+vframes = 6
 
 [node name="ParallaxFog" parent="ParallaxLayer01" unique_id=119102692 instance=ExtResource("2_fx3qa")]
 repeat_times = 3
@@ -70,10 +70,26 @@ scroll_scale = Vector2(0.04, 1)
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04" unique_id=492518157]
 position = Vector2(-48, 0)
 texture = ExtResource("1_fx3qa")
-vframes = 5
+vframes = 6
 frame = 1
 
 [node name="ParallaxFog" parent="ParallaxLayer04" unique_id=1437413295 instance=ExtResource("2_fx3qa")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer60" type="Parallax2D" parent="." unique_id=425968332]
+scroll_scale = Vector2(0.6, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer60" unique_id=1658207156]
+position = Vector2(-48, 39)
+texture = ExtResource("1_fx3qa")
+vframes = 6
+frame = 2
+
+[node name="ParallaxFog" parent="ParallaxLayer60" unique_id=1642958574 instance=ExtResource("2_fx3qa")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
@@ -86,8 +102,8 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer70" unique_id=619269281]
 position = Vector2(-48, 39)
 texture = ExtResource("1_fx3qa")
-vframes = 5
-frame = 2
+vframes = 6
+frame = 3
 
 [node name="ParallaxFog" parent="ParallaxLayer70" unique_id=1026723078 instance=ExtResource("2_fx3qa")]
 repeat_times = 3
@@ -102,8 +118,8 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer80" unique_id=1894178527]
 position = Vector2(-48, 34)
 texture = ExtResource("1_fx3qa")
-vframes = 5
-frame = 3
+vframes = 6
+frame = 4
 
 [node name="ParallaxFog" parent="ParallaxLayer80" unique_id=688694746 instance=ExtResource("2_fx3qa")]
 repeat_times = 3
@@ -118,8 +134,8 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer90" unique_id=331140732]
 position = Vector2(-48, 16)
 texture = ExtResource("1_fx3qa")
-vframes = 5
-frame = 4
+vframes = 6
+frame = 5
 
 [node name="ParallaxFog" parent="ParallaxLayer90" unique_id=904851883 instance=ExtResource("2_fx3qa")]
 repeat_times = 3

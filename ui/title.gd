@@ -109,7 +109,7 @@ func show_main_buttons() -> void:
 	start_buttons_container.hide()
 	load_buttons_container.hide()
 	chapters_buttons_container.hide()
-	%ContinueButton.grab_focus()
+	start_button.grab_focus()
 
 func show_start_buttons() -> void:
 	main_buttons_container.hide()

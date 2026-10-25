@@ -129,7 +129,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	# DEBUG
 	if OS.is_debug_build():
-		pass
 		if event is InputEventKey and event.is_pressed():
 			if event.keycode == KEY_MINUS:
 				lives -= 1
@@ -260,8 +259,8 @@ func set_collision_map(tile : TileMapLayer) -> void:
 	collision_map = tile
 
 func _on_damage_taken( _a : AttackArea ) -> void:
-	#if god_mode:
-		#return
+	if god_mode:
+		return
 		
 	lives -= 1 #a.damage
 	damage_taken.emit()
