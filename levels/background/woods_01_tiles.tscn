@@ -25,7 +25,7 @@ size = Vector2(104.25, 20)
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
 position = Vector2(239, 137)
 
-[node name="BackgroundVillage" parent="Background" unique_id=2005966681 instance=ExtResource("1_gyt0c")]
+[node name="BackgroundWoodsTop" parent="Background" unique_id=2005966681 instance=ExtResource("1_gyt0c")]
 
 [node name="ParallaxLayer95" type="Parallax2D" parent="Background" unique_id=1977414824]
 scroll_scale = Vector2(0.95, 0.95)

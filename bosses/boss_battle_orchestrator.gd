@@ -6,6 +6,7 @@ extends Node
 signal battle_started
 signal battle_ended
 signal boss_reward_collected
+signal boss_killed
 
 @export var boss_name : String = "Boss Name"
 @export var boss : Node
@@ -24,6 +25,9 @@ signal boss_reward_collected
 func _ready() -> void:
 	if boss:
 		boss.process_mode = Node.PROCESS_MODE_DISABLED
+	
+		if boss is Enemy:
+			boss.was_killed.connect(_on_boss_killed)
 	
 	if animation:
 		animation.play("pre-battle")
@@ -101,3 +105,6 @@ func unique_name() -> String:
 	var u_name : String = ResourceUID.path_to_uid(owner.scene_file_path)
 	u_name += "/" + get_parent().name + "/" + name
 	return u_name
+
+func _on_boss_killed() -> void:
+	boss_killed.emit()
