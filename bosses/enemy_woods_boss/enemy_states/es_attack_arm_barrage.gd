@@ -143,5 +143,5 @@ func can_enter() -> bool:
 	return not on_cooldown
 
 func run_cooldown() -> void:
-	await get_tree().create_timer(cooldown).timeout
+	
 	on_cooldown = false

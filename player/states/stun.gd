@@ -35,9 +35,8 @@ func handle_input( _event : InputEvent ) -> PlayerState:
 func process(delta: float) -> PlayerState:
 	timer += delta
 	if timer >= stun_duration:
-		#if player.hp <= 0:
-			#pass
-			#return death
+		if player.lives <= 0:
+			return death
 		return idle
 	return null
 	

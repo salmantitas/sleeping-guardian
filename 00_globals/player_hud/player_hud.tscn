@@ -2,8 +2,225 @@
 
 [ext_resource type="Script" uid="uid://b34lu05iihppb" path="res://00_globals/player_hud/player_hud.gd" id="1_c6863"]
 [ext_resource type="Texture2D" uid="uid://bkq121io0eadq" path="res://00_globals/player_hud/lives.png" id="1_wv6yt"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_0sygu"]
+
+[sub_resource type="Gradient" id="Gradient_pa5mj"]
+offsets = PackedFloat32Array(0, 0.40963852, 0.76506025, 1)
+colors = PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0sygu"]
+gradient = SubResource("Gradient_pa5mj")
+width = 480
+height = 270
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_xeycy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_0sygu"]
+resource_name = "hide_game_over"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 1, 0.06738634, 0.0863605, 0.12976913, 1, 0.083168626, 0.114528105, 0.1579085, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 1, 0.08398431, 0.115330726, 0.15895425, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_0oeod"]
+resource_name = "show_game_over"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/Background:texture:gradient:colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 0), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 0, 0.08479999, 0.11613335, 0.16, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 0, 0.0676, 0.08631999, 0.13, 1, 0.08398431, 0.115330726, 0.15895425, 1), PackedColorArray(0.036, 0.03966666, 0.08, 0, 0.062399995, 0.07775998, 0.12, 1, 0.06738634, 0.0863605, 0.12976913, 1, 0.083168626, 0.114528105, 0.1579085, 1), PackedColorArray(0.03529412, 0.039215688, 0.078431375, 1, 0.0627451, 0.078431375, 0.12156863, 1, 0.06717268, 0.086401016, 0.12953827, 1, 0.08235294, 0.11372549, 0.15686275, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivgm3"]
+_data = {
+&"RESET": SubResource("Animation_xeycy"),
+&"hide_game_over": SubResource("Animation_0sygu"),
+&"show_game_over": SubResource("Animation_0oeod")
+}
+
+[sub_resource type="Gradient" id="Gradient_coepu"]
+colors = PackedColorArray(0, 0, 0, 0.5882353, 0, 0, 0, 0.5882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c6863"]
+gradient = SubResource("Gradient_coepu")
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=697186826]
+process_mode = 3
 script = ExtResource("1_c6863")
 
 [node name="Control" type="Control" parent="." unique_id=1808715462]
@@ -61,3 +278,78 @@ grow_vertical = 0
 max_value = 1.0
 value = 0.5
 show_percentage = false
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=1073252208]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_0sygu")
+
+[node name="Fade" type="Control" parent="GameOverScreen" unique_id=1828666321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="GameOverScreen/Fade" unique_id=862145810]
+position = Vector2(240, 135)
+texture = SubResource("GradientTexture2D_0sygu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameOverScreen" unique_id=994285738]
+libraries/ = SubResource("AnimationLibrary_ivgm3")
+
+[node name="TextureRect" type="TextureRect" parent="GameOverScreen" unique_id=1486557118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_c6863")
+
+[node name="Label" type="Label" parent="GameOverScreen" unique_id=707383358]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -16.0
+offset_right = 144.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen/Label" unique_id=1634755205]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = 16.0
+offset_right = 97.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="GameOverScreen/Label/VBoxContainer" unique_id=1743067598]
+layout_mode = 2
+text = "RETRY"
+
+[node name="QuitButton" type="Button" parent="GameOverScreen/Label/VBoxContainer" unique_id=19912979]
+layout_mode = 2
+text = "BACK TO MAIN
+"

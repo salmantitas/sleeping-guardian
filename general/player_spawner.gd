@@ -79,4 +79,7 @@ func assign_camera() -> void:
 	
 	await get_tree().process_frame
 	CameraController.camera.position_smoothing_enabled = true
+	
+	SaveManager.player_position = global_position
+	
 	queue_free()

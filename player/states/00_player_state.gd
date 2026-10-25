@@ -19,6 +19,7 @@ var next_state : PlayerState
 @onready var cutscene: PlayerState = %Cutscene
 @onready var attack: PlayerState = %Attack
 @onready var stun: PlayerStateStun = %Stun
+@onready var death: PlayerStateDeath = %Death
 
 #endregion
 

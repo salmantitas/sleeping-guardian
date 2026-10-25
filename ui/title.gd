@@ -119,8 +119,8 @@ func show_start_buttons() -> void:
 	
 	for i in max_slots:
 		var slot : Button = start_slot_container.get_child(i)
-		# If Savefile exists:
-			#slot.text = str("Replace Slot ", i + 1)
+		if SaveManager.save_file_exists(i):
+			slot.text = str("Replace Slot ", i + 1)
 	
 	start_slot_container.get_child(0).grab_focus()
 	
@@ -132,7 +132,10 @@ func show_load_buttons() -> void:
 
 	for i in max_slots:
 		var slot : Button = load_slot_container.get_child(i)
-		# If Savefile exists:
+		if SaveManager.save_file_exists(i):
+			slot.disabled = false
+		else:
+			slot.disabled = true
 			#slot.text = str("Replace Slot ", i + 1)
 			
 	load_slot_container.get_child(0).grab_focus()

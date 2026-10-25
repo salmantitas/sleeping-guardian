@@ -14,7 +14,8 @@ const TITLE_SCREEN_UID = "uid://dypvcjc57tj61"
 const CHAPTER_DISPLAY_UID = "uid://bhli2i0di8bvg"
 const CONTROLS_DISPLAY = "uid://c1rdk0074jxju"
 
-var save_exclusion : Array[String] = [
+var ui_menu : Array[String] = [
+	TITLE_SCREEN_UID,
 	CHAPTER_DISPLAY_UID,
 	CONTROLS_DISPLAY
 	]
@@ -53,7 +54,11 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	get_tree().paused = false
 	load_scene_finished.emit()
 	
-	if not save_exclusion.has(current_scene_uid):
-		#var player : Player = GameData.player
-		#player.lives = player.max_lives
+	# If scene is a UI Menu, hide HUD. Otherwise, show HUD, save game and restore lives
+	if ui_menu.has(current_scene_uid):
+		PlayerHud.hide_hud()
+	else:
+		PlayerHud.show_hud()
 		SaveManager.save_game()
+		var player : Player = GameData.player
+		player.lives = player.max_lives

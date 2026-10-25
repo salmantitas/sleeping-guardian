@@ -15,6 +15,8 @@ var main_quest_index : int
 
 const new_game_path : String = "uid://bhli2i0di8bvg"
 
+var player_position : Vector2 = Vector2.ZERO
+
 func _ready() -> void:
 	#SceneManager.scene_entered.connect( _on_scene_entered )
 	load_configuration()
@@ -65,8 +67,8 @@ func save_game() -> void:
 	var player : Player = GameData.player
 	save_data = {
 		"scene_path" : SceneManager.current_scene_uid,
-		"x" : player.global_position.x,
-		"y" : player.global_position.y,
+		"x" : player_position.x,
+		"y" : player_position.y,
 		"main_quest_index" : QuestManager.main_quest_index,
 		#"hp" : player.hp,
 		#"max_hp" : player.max_hp,
