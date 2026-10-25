@@ -35,7 +35,7 @@ signal death
 #@export var run_acceleration : float = 60
 #@export var walk_deceleration : float = 60
 #@export var run_deceleration : float = 40
-@export var walk_toggled : bool = true
+@export var walk_toggled : bool = false
 
 @export var max_fall_velocity : float = 600
 
@@ -109,9 +109,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if controls_frozen:
 		return
 	
-	if event.is_action_released("toggle_walk"):
-		walk_toggled = !walk_toggled
-		walk_toggled_signal.emit()
+	#if event.is_action_released("toggle_walk"):
+		#walk_toggled = !walk_toggled
+		#walk_toggled_signal.emit()
 	
 	## Variable Height Jump
 	#if event.is_action_released("jump") and velocity.y < 0:
@@ -277,7 +277,7 @@ func _input_hint_changed(hint : String) -> void:
 	#controls_frozen = freeze
 
 func _on_quest_updated() -> void:
-	if QuestManager.main_quest_index == 1 or QuestManager.main_quest_index == 10:
+	if QuestManager.main_quest_index == 1 or QuestManager.main_quest_index >= 10:
 		sword_pivot.show()
 
 func _get_move_speed() -> float:

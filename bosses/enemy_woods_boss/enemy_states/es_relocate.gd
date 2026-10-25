@@ -6,7 +6,11 @@ extends EnemyState
 
 @onready var arm_pivot: Node2D = $"../../ArmPivot"
 @onready var arm_front_pivot: Node2D = $"../../ArmPivot/ArmFrontPivot"
+@onready var arm_front_top: Sprite2D = $"../../ArmPivot/ArmFrontPivot/ArmFrontTop"
+@onready var arm_front_bottom: Sprite2D = $"../../ArmPivot/ArmFrontPivot/ArmFrontBottom"
 @onready var arm_back_pivot: Node2D = $"../../ArmPivot/ArmBackPivot"
+@onready var arm_back_top: Sprite2D = $"../../ArmPivot/ArmBackPivot/ArmBackTop"
+@onready var arm_back_bottom: Sprite2D = $"../../ArmPivot/ArmBackPivot/ArmBackBottom"
 
 @onready var cooldown_timer: Timer = $Timer
 
@@ -27,10 +31,27 @@ func _ready() -> void:
 	#cooldown_timer.wait_time = cooldown
 	
 func enter() -> void:
-	enemy.animation.play("relocate")
-	enemy.animation.pause()
 	blackboard.can_decide = false
 	blackboard.damage_source = null
+	
+	#var arm_tween : Tween = create_tween()
+	#var tween_duration : float = 0.1
+	#arm_tween.set_parallel()
+	#arm_tween.tween_property(arm_pivot, "position", Vector2(0,-74), tween_duration)
+	#arm_tween.tween_property(arm_front_pivot, "position", Vector2(-43,-32), tween_duration)
+	#arm_tween.tween_property(arm_back_pivot, "position", Vector2(47,-38), tween_duration)
+	#arm_tween.tween_property(arm_front_top, "position", Vector2(-6,9), tween_duration)
+	#arm_tween.tween_property(arm_front_bottom, "position", Vector2(-16,56), tween_duration)
+	#arm_tween.tween_property(arm_back_top, "position", Vector2(9,15), tween_duration)
+	#arm_tween.tween_property(arm_back_bottom, "position", Vector2(18,62), tween_duration)
+	#
+	#arm_tween.tween_callback(arms_in_position)
+	arms_in_position()
+	
+func arms_in_position() -> void:
+	
+	enemy.animation.play("relocate")
+	enemy.animation.pause()
 	
 	var target_location : Vector2 = locations.pick_random()
 	while enemy.global_position.x == target_location.x:
@@ -52,9 +73,13 @@ func exit() -> void:
 
 func physics_update( delta : float ) -> void:
 	#timer += delta
-	
-	#if timer >= relocate_duration / 2 and enemy.velocity.y < 0:
-		#enemy.velocity.y = 0
+	#
+	#if timer >= relocate_duration + 1:
+		##enemy.velocity.y = jump_speed
+		#exit()
+		#timer = 0
+		#enemy.animation.seek(1.6, true)
+		#print(blackboard.can_decide)
 	
 	set_anim_frame()
 	
@@ -86,7 +111,6 @@ func relocate(target_location : Vector2) -> void:
 	tween.tween_property(enemy, "global_position:x", target_location.x, relocate_duration)
 	#tween.tween_interval()
 	tween.tween_callback(landing_effect)
-	
 
 func landing_effect() -> void:
 	VisualEffects.camera_shake(10)
@@ -97,15 +121,18 @@ func landing_effect() -> void:
 func can_enter() -> bool:
 	if locations.size() <= 0:
 		return false	
+	print(on_cooldown)
 	return not on_cooldown
 
 func run_cooldown() -> void:
-	if not cooldown_timer.is_stopped():
-		cooldown_timer.stop()
-	
-	cooldown_timer.start(cooldown)
-	
-	await cooldown_timer.timeout
+	#if not cooldown_timer.is_stopped():
+		#cooldown_timer.stop()
+		#print("Relocate cooldown restarted")
+	#
+	#cooldown_timer.start(cooldown)
+	#
+	#await cooldown_timer.timeout
+	await get_tree().create_timer(cooldown).timeout
 	on_cooldown = false
 
 func set_anim_frame() -> void:
