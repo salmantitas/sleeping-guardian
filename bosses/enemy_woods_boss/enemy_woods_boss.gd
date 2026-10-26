@@ -16,3 +16,12 @@ func change_direction( new_dir : float) -> void:
 		elif -new_dir > 0:
 			sprite.flip_h = false
 			#arm_pivot.scale.x = -new_dir
+
+func _on_damage_taken( a : AttackArea ) -> void:
+	blackboard.damage_source = a
+	blackboard.health -= a.damage
+	if blackboard.health <= 0:
+		damage_area.queue_free()
+		hazard_area.queue_free()
+		#was_killed.emit()
+	was_hit.emit( a )

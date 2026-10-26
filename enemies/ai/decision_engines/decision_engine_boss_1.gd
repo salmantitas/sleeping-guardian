@@ -25,19 +25,21 @@ func decide() -> EnemyState:
 	#print("Deciding")
 	# Example decision
 	
-	#if just_initialized:
-		#just_initialized = false
-		#return recovery
+	if just_initialized:
+		just_initialized = false
+		return recovery
 	
 	if blackboard.damage_source:
 		if blackboard.health <= 0:
 			return death
-		#else:
+		else:
+			
 			#if PlayerHud.boss_hp.value <= 0.5:
 				#queue_ground_break = true
 			#queue_relocate = true
 			#print("queue relocate")
-			#return relocate
+			return relocate
+			pass
 		
 	if current_state is ESDeath or not blackboard.can_decide:
 		return null

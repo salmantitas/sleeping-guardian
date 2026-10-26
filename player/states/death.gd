@@ -8,7 +8,7 @@ func enter() -> void:
 	#Audio.play_spatial_sound(AUDIO_DEATH, player.global_position, true)
 	Audio.play_music(null)
 	await player.animation_player.animation_finished
-	PlayerHud.show_game_over()
+	PlayerHud.show_game_over()	
 	
 func exit() -> void:
 	pass

@@ -31,6 +31,7 @@ func _ready() -> void:
 	#cooldown_timer.wait_time = cooldown
 	
 func enter() -> void:
+	print("Entering")
 	blackboard.can_decide = false
 	blackboard.damage_source = null
 	
@@ -47,7 +48,13 @@ func enter() -> void:
 	#
 	#arm_tween.tween_callback(arms_in_position)
 	arms_in_position()
-	
+
+func re_enter() -> void:
+	print("Re-Entering")
+	on_cooldown = true
+	run_cooldown()
+	#enter()
+
 func arms_in_position() -> void:
 	
 	enemy.animation.play("relocate")
@@ -121,18 +128,18 @@ func landing_effect() -> void:
 func can_enter() -> bool:
 	if locations.size() <= 0:
 		return false	
-	print(on_cooldown)
+	#print(on_cooldown)
 	return not on_cooldown
 
 func run_cooldown() -> void:
-	#if not cooldown_timer.is_stopped():
-		#cooldown_timer.stop()
-		#print("Relocate cooldown restarted")
+	if not cooldown_timer.is_stopped():
+		cooldown_timer.stop()
+		print("Relocate cooldown restarted")
+	
+	cooldown_timer.start(cooldown)
 	#
-	#cooldown_timer.start(cooldown)
-	#
-	#await cooldown_timer.timeout
-	await get_tree().create_timer(cooldown).timeout
+	await cooldown_timer.timeout
+	#await get_tree().create_timer(cooldown).timeout
 	on_cooldown = false
 
 func set_anim_frame() -> void:
