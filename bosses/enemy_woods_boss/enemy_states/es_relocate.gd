@@ -51,6 +51,7 @@ func enter() -> void:
 
 func re_enter() -> void:
 	print("Re-Entering")
+	blackboard.damage_source = null
 	on_cooldown = true
 	run_cooldown()
 	#enter()

@@ -10,6 +10,7 @@ func _ready() -> void:
 	animation_player.play("pause")
 	quest_label.text = QuestManager.get_current_quest_text()
 	button.pressed.connect(_on_button_pressed)
+	button.grab_focus()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

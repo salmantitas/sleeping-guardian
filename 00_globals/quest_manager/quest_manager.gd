@@ -84,4 +84,6 @@ func _on_quest_completed_animation(_name : String, next_quest : int, show_popup 
 	animation_player.animation_finished.disconnect(_on_quest_completed_animation)
 
 func get_current_quest_text() -> String:
+	#if main_quest_index == MAIN_QUEST_NOT_STARTED:
+		#return ""
 	return main_quests.get(main_quest_index)

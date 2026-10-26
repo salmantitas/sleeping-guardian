@@ -96,6 +96,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
 theme = ExtResource("1_pa5mj")
 
 [node name="Background" type="Sprite2D" parent="Control" unique_id=2047521988]

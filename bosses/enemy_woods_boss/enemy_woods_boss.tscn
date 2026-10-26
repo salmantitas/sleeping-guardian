@@ -1050,10 +1050,10 @@ _data = {
 size = Vector2(60, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(22, 32)
+size = Vector2(24, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57llf"]
-size = Vector2(25, 77)
+size = Vector2(22, 77)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtiqc"]
 size = Vector2(58, 7)
@@ -1091,7 +1091,6 @@ hframes = 2
 vframes = 2
 
 [node name="HazardArea" type="Area2D" parent="ArmPivot/ArmFrontPivot/ArmFrontTop" unique_id=799751835]
-visible = false
 position = Vector2(-2, -15)
 collision_layer = 262144
 collision_mask = 32768
@@ -1111,7 +1110,6 @@ vframes = 2
 frame = 1
 
 [node name="HazardArea" type="Area2D" parent="ArmPivot/ArmFrontPivot/ArmFrontBottom" unique_id=1845316566]
-visible = false
 position = Vector2(-7, -13)
 collision_layer = 262144
 collision_mask = 32768
@@ -1133,7 +1131,6 @@ vframes = 2
 frame = 2
 
 [node name="HazardArea" type="Area2D" parent="ArmPivot/ArmBackPivot/ArmBackTop" unique_id=1353176065]
-visible = false
 position = Vector2(1, -23)
 collision_layer = 262144
 collision_mask = 32768
@@ -1153,7 +1150,6 @@ vframes = 2
 frame = 3
 
 [node name="HazardArea" type="Area2D" parent="ArmPivot/ArmBackPivot/ArmBackBottom" unique_id=1890846509]
-visible = false
 position = Vector2(-7, -13)
 collision_layer = 262144
 collision_mask = 32768
@@ -1186,12 +1182,10 @@ audio = ExtResource("6_u8mqn")
 metadata/_custom_type_script = "uid://dsui8o56q7col"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=155333439]
-visible = false
 position = Vector2(4, 3)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="HazardArea" type="Area2D" parent="." unique_id=1997333883]
-visible = false
 position = Vector2(-7, -27)
 collision_layer = 262144
 collision_mask = 32768
@@ -1199,7 +1193,7 @@ script = ExtResource("7_jdje3")
 metadata/_custom_type_script = "uid://bkjked7fsyfsb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1209466408]
-position = Vector2(7.5, -11.5)
+position = Vector2(8, -11.5)
 shape = SubResource("RectangleShape2D_57llf")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HazardArea" unique_id=841527805]

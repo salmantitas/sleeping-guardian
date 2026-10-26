@@ -246,7 +246,7 @@ script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
 [node name="RelocationMarker5" type="Node2D" parent="BossBattleOrchestrator/EnemyWoodsBoss" unique_id=412472463]
-position = Vector2(-210, -21)
+position = Vector2(-212, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
