@@ -6,11 +6,13 @@ const CONTROLS_DISPLAY : String = "uid://c1rdk0074jxju"
 @onready var start_button: Button = %StartButton
 @onready var load_button: Button = %LoadButton
 @onready var chapters_button: Button = %ChaptersButton
+@onready var settings_button: Button = %SettingsButton
 
 @onready var main_buttons_container: VBoxContainer = $Control/MainButtonsContainer
 @onready var start_buttons_container: VBoxContainer = $Control/StartButtonsContainer
 @onready var load_buttons_container: VBoxContainer = $Control/LoadButtonsContainer
 @onready var chapters_buttons_container: VBoxContainer = $Control/ChaptersButtonsContainer
+@onready var settings_menu: SettingsMenu = $Control/SettingsMenu
 
 @onready var start_back_button: Button = $Control/StartButtonsContainer/StartBackButton
 @onready var load_back_button: Button = $Control/LoadButtonsContainer/LoadBackButton
@@ -27,6 +29,7 @@ const CONTROLS_DISPLAY : String = "uid://c1rdk0074jxju"
 @onready var chapters_slot_container: VBoxContainer = $Control/ChaptersButtonsContainer/ChaptersSlotContainer
 @onready var chapter_slot_template: Button = $Control/ChaptersButtonsContainer/ChaptersSlotContainer/ChapterSlot
 
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var max_slots : int = 3
@@ -38,15 +41,18 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_button_pressed)
 	load_button.pressed.connect(_on_load_button_pressed)
 	chapters_button.pressed.connect(_on_chapters_button_pressed)
+	settings_button.pressed.connect(_on_settings_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
 
 	start_back_button.pressed.connect(_on_back_button_pressed)
 	load_back_button.pressed.connect(_on_back_button_pressed)
 	chapters_back_button.pressed.connect(_on_back_button_pressed)
+	settings_menu.back_button.pressed.connect(_on_back_button_pressed)
 	
 	initialize_start_button_container()
 	initialize_load_button_container()
 	initialize_chapters_button_container()
+	initialize_settings_menu()
 	
 	show_main_buttons()
 
@@ -80,6 +86,9 @@ func initialize_chapters_button_container() -> void:
 		
 	chapters_slot_container.remove_child(chapter_slot_template)
 
+func initialize_settings_menu() -> void:
+	settings_menu.initialize()
+
 func _on_animation_finished(name : String) -> void:
 	animation_player.play("default")
 
@@ -91,6 +100,9 @@ func _on_load_button_pressed() -> void:
 
 func _on_chapters_button_pressed() -> void:
 	show_chapters_buttons()
+
+func _on_settings_button_pressed() -> void:
+	show_settings_buttons()
 
 func _on_back_button_pressed() -> void:
 	show_main_buttons()
@@ -109,6 +121,7 @@ func show_main_buttons() -> void:
 	start_buttons_container.hide()
 	load_buttons_container.hide()
 	chapters_buttons_container.hide()
+	settings_menu.hide()
 	start_button.grab_focus()
 
 func show_start_buttons() -> void:
@@ -116,6 +129,7 @@ func show_start_buttons() -> void:
 	load_buttons_container.hide()
 	start_buttons_container.show()
 	chapters_buttons_container.hide()
+	settings_menu.hide()
 	
 	for i in max_slots:
 		var slot : Button = start_slot_container.get_child(i)
@@ -129,6 +143,7 @@ func show_load_buttons() -> void:
 	load_buttons_container.show()
 	start_buttons_container.hide()
 	chapters_buttons_container.hide()
+	settings_menu.hide()
 
 	for i in max_slots:
 		var slot : Button = load_slot_container.get_child(i)
@@ -145,6 +160,7 @@ func show_chapters_buttons() -> void:
 	load_buttons_container.hide()
 	start_buttons_container.hide()
 	chapters_buttons_container.show()
+	settings_menu.hide()
 
 	#for i in chapters.size():
 		#var slot : Button = chapters_slot_container.get_child(i)
@@ -152,6 +168,15 @@ func show_chapters_buttons() -> void:
 			#slot.text = str("Replace Slot ", i + 1)
 	
 	chapters_slot_container.get_child(0).grab_focus()
+
+
+func show_settings_buttons() -> void:
+	main_buttons_container.hide()
+	load_buttons_container.hide()
+	start_buttons_container.hide()
+	chapters_buttons_container.hide()
+	settings_menu.show()
+	
 #endregion
 
 func _on_quit_button_pressed() -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/audio/main_theme.wav" id="1_2itqh"]
 [ext_resource type="Script" uid="uid://c1gocq60uwdaq" path="res://ui/title.gd" id="1_8lx1x"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_pa5mj"]
+[ext_resource type="PackedScene" uid="uid://derwdcfo88voq" path="res://ui/settings_menu/settings_menu.tscn" id="3_k1m56"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
 
 [sub_resource type="Animation" id="Animation_8lx1x"]
@@ -208,6 +209,7 @@ layout_mode = 2
 text = "Back"
 
 [node name="ChaptersButtonsContainer" type="VBoxContainer" parent="Control" unique_id=2067924873]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -232,6 +234,9 @@ text = "Chapter _"
 [node name="ChaptersBackButton" type="Button" parent="Control/ChaptersButtonsContainer" unique_id=1114355626]
 layout_mode = 2
 text = "Back"
+
+[node name="SettingsMenu" parent="Control" unique_id=299799846 instance=ExtResource("3_k1m56")]
+layout_mode = 1
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1553189976]
 script = ExtResource("5_k1m56")

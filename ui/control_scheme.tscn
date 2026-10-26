@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnkq6wjyfssaa"]
 
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_atpbd"]
+[ext_resource type="Script" uid="uid://bfmqal7jrb60c" path="res://ui/control_scheme.gd" id="2_gv5d3"]
 
 [sub_resource type="Gradient" id="Gradient_coepu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -8,13 +9,15 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
 gradient = SubResource("Gradient_coepu")
 
-[node name="ControlScheme" type="Control" unique_id=1550882312]
+[node name="ControlsScheme" type="Control" unique_id=1550882312]
 layout_mode = 3
-anchor_right = 0.65
-anchor_bottom = 0.6
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_atpbd")
+script = ExtResource("2_gv5d3")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1191536942]
 modulate = Color(1, 1, 1, 0.09803922)
@@ -113,3 +116,19 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "P"
 horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=1951877975]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -36.0
+offset_right = 33.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Back"
