@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var quest_label: Label = $Control/QuestLabel
 
 @onready var settings_button: Button = %SettingsButton
-@onready var controls_button: Button = %ControlsButton
+#@onready var controls_button: Button = %ControlsButton
 @onready var menu_button: Button = %MenuButton
 
 @onready var pause_menu: VBoxContainer = %PauseMenu
@@ -20,14 +20,12 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	settings_menu.back_button.pressed.connect(_on_back_button_pressed)
 	
-	controls_button.pressed.connect(_on_controls_button_pressed)
+	#controls_button.pressed.connect(_on_controls_button_pressed)
 	controls_scheme.back_button.pressed.connect(_on_back_button_pressed)
 	
 	menu_button.pressed.connect(_on_menu_button_pressed)
 	
-	settings_menu.initialize()
-	
-	settings_button.grab_focus()
+	#settings_button.grab_focus()
 	show_pause_menu()
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -58,10 +56,11 @@ func show_pause_menu() -> void:
 	settings_menu.hide()
 	controls_scheme.hide()
 	quest_label.show()
+	settings_button.grab_focus()
 
 func show_settings_buttons() -> void:
 	pause_menu.hide()
-	settings_menu.show()
+	settings_menu.show_menu()
 	controls_scheme.hide()
 	quest_label.hide()
 

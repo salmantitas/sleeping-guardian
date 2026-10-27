@@ -52,7 +52,6 @@ func _ready() -> void:
 	initialize_start_button_container()
 	initialize_load_button_container()
 	initialize_chapters_button_container()
-	initialize_settings_menu()
 	
 	show_main_buttons()
 
@@ -85,9 +84,6 @@ func initialize_chapters_button_container() -> void:
 		slot.pressed.connect(start_game.bind(0, chapter_num))
 		
 	chapters_slot_container.remove_child(chapter_slot_template)
-
-func initialize_settings_menu() -> void:
-	settings_menu.initialize()
 
 func _on_animation_finished(name : String) -> void:
 	animation_player.play("default")
@@ -175,7 +171,7 @@ func show_settings_buttons() -> void:
 	load_buttons_container.hide()
 	start_buttons_container.hide()
 	chapters_buttons_container.hide()
-	settings_menu.show()
+	settings_menu.show_menu()
 	
 #endregion
 

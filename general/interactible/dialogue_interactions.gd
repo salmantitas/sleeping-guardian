@@ -52,6 +52,7 @@ func _on_area_entered(_area : Area2D) -> void:
 	if enabled == false or dialogue_items.size() == 0:
 		return
 	
+	label.text = (DefaultControlScheme.get_button_map("up")).to_upper()
 	show()
 	
 	if quest_prerequisites[0] == -1:

@@ -286,11 +286,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "SETTINGS"
 
-[node name="ControlsButton" type="Button" parent="Control/PauseMenu" unique_id=483818299]
-unique_name_in_owner = true
-layout_mode = 2
-text = "CONTROLS"
-
 [node name="MenuButton" type="Button" parent="Control/PauseMenu" unique_id=491985054]
 unique_name_in_owner = true
 layout_mode = 2

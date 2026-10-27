@@ -1,8 +1,48 @@
 [gd_scene format=3 uid="uid://derwdcfo88voq"]
 
 [ext_resource type="Script" uid="uid://bk5iaht2w0u26" path="res://ui/settings_menu/settings_menu.gd" id="1_cobfr"]
+[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_kvsec"]
+[ext_resource type="PackedScene" uid="uid://bnkq6wjyfssaa" path="res://ui/control_scheme.tscn" id="3_2adas"]
 
-[node name="SettingsMenu" type="VBoxContainer" unique_id=299799846]
+[node name="SettingsMenu" type="Control" unique_id=458962937]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kvsec")
+script = ExtResource("1_cobfr")
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1368762337]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AudioButton" type="Button" parent="ButtonsContainer" unique_id=1449061107]
+layout_mode = 2
+text = "AUDIO"
+
+[node name="ControlsButton" type="Button" parent="ButtonsContainer" unique_id=1975711108]
+layout_mode = 2
+text = "CONTROLS"
+
+[node name="SettingsBackButton" type="Button" parent="ButtonsContainer" unique_id=497658225]
+layout_mode = 2
+text = "BACK"
+
+[node name="AudioMenu" type="VBoxContainer" parent="." unique_id=299799846]
+visible = false
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -15,20 +55,19 @@ offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
-script = ExtResource("1_cobfr")
 
-[node name="Label" type="Label" parent="." unique_id=951087798]
+[node name="Label" type="Label" parent="AudioMenu" unique_id=951087798]
 layout_mode = 2
 text = "Volume Settings"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=860693454]
+[node name="HBoxContainer" type="HBoxContainer" parent="AudioMenu" unique_id=860693454]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer" unique_id=1684028039]
+[node name="Label" type="Label" parent="AudioMenu/HBoxContainer" unique_id=1684028039]
 layout_mode = 2
 text = "Music"
 
-[node name="MusicSlider" type="HSlider" parent="HBoxContainer" unique_id=28660108]
+[node name="MusicSlider" type="HSlider" parent="AudioMenu/HBoxContainer" unique_id=28660108]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -36,15 +75,15 @@ max_value = 1.0
 step = 0.05
 value = 0.5
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1070341522]
+[node name="HBoxContainer2" type="HBoxContainer" parent="AudioMenu" unique_id=1070341522]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="Label" type="Label" parent="HBoxContainer2" unique_id=259800822]
+[node name="Label" type="Label" parent="AudioMenu/HBoxContainer2" unique_id=259800822]
 layout_mode = 2
 text = "SFX"
 
-[node name="SFXSlider" type="HSlider" parent="HBoxContainer2" unique_id=1691299806]
+[node name="SFXSlider" type="HSlider" parent="AudioMenu/HBoxContainer2" unique_id=1691299806]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -52,15 +91,15 @@ max_value = 1.0
 step = 0.05
 value = 0.5
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="." unique_id=556605487]
+[node name="HBoxContainer3" type="HBoxContainer" parent="AudioMenu" unique_id=556605487]
 layout_mode = 2
 theme_override_constants/separation = 52
 
-[node name="Label" type="Label" parent="HBoxContainer3" unique_id=1493308169]
+[node name="Label" type="Label" parent="AudioMenu/HBoxContainer3" unique_id=1493308169]
 layout_mode = 2
 text = "UI"
 
-[node name="UISlider" type="HSlider" parent="HBoxContainer3" unique_id=74384579]
+[node name="UISlider" type="HSlider" parent="AudioMenu/HBoxContainer3" unique_id=74384579]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -68,10 +107,10 @@ max_value = 1.0
 step = 0.05
 value = 0.5
 
-[node name="Control" type="Control" parent="." unique_id=257818532]
+[node name="Control" type="Control" parent="AudioMenu" unique_id=257818532]
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="Control" unique_id=1830535838]
+[node name="AudioBackButton" type="Button" parent="AudioMenu/Control" unique_id=1830535838]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -83,3 +122,10 @@ offset_right = 46.0
 offset_bottom = 59.0
 grow_horizontal = 2
 text = "Back"
+
+[node name="Control2" type="Control" parent="AudioMenu" unique_id=1846339152]
+layout_mode = 2
+
+[node name="ControlsScheme" parent="." unique_id=1550882312 instance=ExtResource("3_2adas")]
+visible = false
+layout_mode = 1

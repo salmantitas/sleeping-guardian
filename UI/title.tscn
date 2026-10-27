@@ -97,7 +97,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-focus_mode = 2
 theme = ExtResource("1_pa5mj")
 
 [node name="Background" type="Sprite2D" parent="Control" unique_id=2047521988]
@@ -236,6 +235,7 @@ layout_mode = 2
 text = "Back"
 
 [node name="SettingsMenu" parent="Control" unique_id=299799846 instance=ExtResource("3_k1m56")]
+visible = false
 layout_mode = 1
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1553189976]

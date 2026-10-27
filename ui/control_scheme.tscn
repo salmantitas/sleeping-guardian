@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_atpbd"]
 [ext_resource type="Script" uid="uid://bfmqal7jrb60c" path="res://ui/control_scheme.gd" id="2_gv5d3"]
+[ext_resource type="Script" uid="uid://c1mr0cfgyhlx0" path="res://ui/input_map_button/input_map_button.gd" id="3_er0nv"]
 
 [sub_resource type="Gradient" id="Gradient_coepu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -37,9 +38,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -157.0
-offset_top = -78.0
+offset_top = -132.0
 offset_right = 157.0
-offset_bottom = 78.0
+offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
@@ -53,31 +54,52 @@ alignment = 1
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=662843339]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Action"
 horizontal_alignment = 1
 
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=586581267]
+layout_mode = 2
+
 [node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=942585192]
 layout_mode = 2
-text = "Movement"
+theme_override_font_sizes/font_size = 14
+text = "Move Left"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1943293293]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Move Right"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1270058169]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Crouch"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=772739947]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Interact"
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=279465801]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Jump"
 horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1262929800]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Attack"
-horizontal_alignment = 1
-
-[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=772739947]
-layout_mode = 2
-text = "Interact"
 horizontal_alignment = 1
 
 [node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=387180601]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "(Un)Pause"
 horizontal_alignment = 1
 
@@ -89,35 +111,84 @@ alignment = 1
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1700304097]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Button"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=258679971]
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=93263528]
 layout_mode = 2
-text = "Arrow Keys"
-horizontal_alignment = 1
 
-[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=701591519]
+[node name="InputMapButton" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=871489629]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "LEFT"
+script = ExtResource("3_er0nv")
+action = "left"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
+
+[node name="InputMapButton6" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=1073221150]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "RIGHT"
+script = ExtResource("3_er0nv")
+action = "right"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
+
+[node name="InputMapButton7" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=2021807591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "DOWN"
+script = ExtResource("3_er0nv")
+action = "down"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
+
+[node name="InputMapButton3" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=561327727]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "UP"
+script = ExtResource("3_er0nv")
+action = "up"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
+
+[node name="InputMapButton5" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=687437108]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Z"
-horizontal_alignment = 1
+script = ExtResource("3_er0nv")
+action = "jump"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
 
-[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1439346406]
+[node name="InputMapButton2" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=1649555641]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "X"
-horizontal_alignment = 1
+script = ExtResource("3_er0nv")
+action = "attack"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
 
-[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=2030960468]
+[node name="InputMapButton4" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=295214800]
 layout_mode = 2
-text = "Up"
-horizontal_alignment = 1
-
-[node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1653572097]
-layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "P"
-horizontal_alignment = 1
+script = ExtResource("3_er0nv")
+action = "pause"
+metadata/_custom_type_script = "uid://c1mr0cfgyhlx0"
 
-[node name="BackButton" type="Button" parent="." unique_id=1951877975]
+[node name="Control" type="Control" parent="." unique_id=1009433922]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BackButton" type="Button" parent="Control" unique_id=1951877975]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -125,10 +196,30 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -33.0
-offset_top = -36.0
-offset_right = 33.0
-offset_bottom = -18.0
+offset_left = 44.0
+offset_top = -40.0
+offset_right = 110.0
+offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 0
+focus_neighbor_left = NodePath("../ResetButton")
+focus_next = NodePath("../ResetButton")
 text = "Back"
+
+[node name="ResetButton" type="Button" parent="Control" unique_id=1419757133]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -40.0
+offset_right = -2.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_neighbor_right = NodePath("../BackButton")
+focus_next = NodePath("../../HBoxContainer/VBoxContainer2/InputMapButton")
+text = "Reset"

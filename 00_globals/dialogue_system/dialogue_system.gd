@@ -121,7 +121,9 @@ func start_dialogue() -> void:
 
 func show_next_dialogue_button(_is_visible : bool = true) -> void:
 	dialogue_progress_indicator.visible = _is_visible
-	next_label.text = "Z"  # set to action button
+	next_label.text = (DefaultControlScheme.get_button_map("jump")).to_upper()
+	var ratio : float = remap(dialogue_progress_indicator.size.x, 18, 80, 0, 0.80)
+	dialogue_progress_indicator.offset_transform_position_ratio = Vector2(-ratio, 0)
 
 func start_dialogue_cutscene(_d : DialogueCutscene) -> void:
 	watching_cutscene = true

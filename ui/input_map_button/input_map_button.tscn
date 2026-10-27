@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dcrd1awgxcw1t"]
+
+[ext_resource type="Script" uid="uid://c1mr0cfgyhlx0" path="res://ui/input_map_button/input_map_button.gd" id="1_hlyr2"]
+
+[node name="InputMapButton" type="Button" unique_id=837699815]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_hlyr2")

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c1rdk0074jxju"]
 
 [ext_resource type="Script" uid="uid://bdtq4qfa33oxl" path="res://ui/controls_display/controls_display.gd" id="1_agn7s"]
-[ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_iriw6"]
 [ext_resource type="PackedScene" uid="uid://bnkq6wjyfssaa" path="res://ui/control_scheme.tscn" id="2_agn7s"]
 
 [sub_resource type="Animation" id="Animation_iriw6"]
@@ -22,17 +21,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="." unique_id=1129254755]
-offset_left = 2.0
-offset_top = 32.0
-offset_right = 480.0
-offset_bottom = 67.0
-theme = ExtResource("1_iriw6")
-text = "Keybinding will be available 
-in the full version"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ControlScheme" parent="." unique_id=1550882312 instance=ExtResource("2_agn7s")]
 anchors_preset = 8
