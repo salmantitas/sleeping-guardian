@@ -87,6 +87,5 @@ func do_jump() -> void:
 	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 
 func set_jump_frame() -> void:
-	return
 	var frame : float = remap(player.velocity.y, -jump_velocity, 0.0, 0.0, 0.5)
 	player.animation_player.seek(frame, true)

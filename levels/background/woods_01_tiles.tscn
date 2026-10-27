@@ -28,7 +28,7 @@ position = Vector2(239, 137)
 [node name="BackgroundWoodsTop" parent="Background" unique_id=2005966681 instance=ExtResource("1_gyt0c")]
 
 [node name="ParallaxLayer95" type="Parallax2D" parent="Background" unique_id=1977414824]
-scroll_scale = Vector2(0.95, 0.95)
+scroll_scale = Vector2(0.95, 0.96)
 
 [node name="ForestLayer" type="TileMapLayer" parent="Background/ParallaxLayer95" unique_id=1884752805]
 position = Vector2(-240, -137)

@@ -16,8 +16,8 @@ func init() -> void:
 	pass
 
 func enter() -> void:
-	#player.animation_player.play("jump")
-	#player.animation_player.pause()
+	player.animation_player.play("jump")
+	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
 	
 	#if player.jump_count == 0:
