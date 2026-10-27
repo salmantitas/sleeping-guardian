@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://da0q8bd75ynxx" path="res://levels/background/branch_m_right_up.tscn" id="7_ra5g4"]
 [ext_resource type="PackedScene" uid="uid://dgtccq58kxgx5" path="res://levels/background/branch_m_right_down.tscn" id="8_aygt7"]
 [ext_resource type="PackedScene" uid="uid://dhtvo2e5wfdfq" path="res://levels/background/branch_s_right_down.tscn" id="9_hpo5b"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="14_wslk7"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/audio/village_theme.wav" id="15_r7iyf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1dv1"]
 atlas = ExtResource("5_e1dv1")
@@ -154,6 +156,7 @@ tile_map_data = PackedByteArray("AAABAA8AAAAbABMAAAADAA8AAAAbABMAAAAGAA8AAAAbABM
 tile_set = ExtResource("1_ic4md")
 
 [node name="GrassLayerFront" type="TileMapLayer" parent="VillageLayer" unique_id=2111808934]
+modulate = Color(0.9, 0.9, 0.9, 1)
 z_index = 2
 position = Vector2(8, 7)
 tile_map_data = PackedByteArray("AAADAA8AAAAbABMAAAAGAA8AAAAbABMAAAAAAA8AAAAbABMAAAAKAA8AAAAbABMAAAAPAA8AAAAbABMAAAATAA8AAAAbABMAAAAWAA8AAAAbABMAAAAZAA8AAAAbABMAAAAdAA8AAAAbABMAAAAkAA8AAAAbABMAAAAoAA8AAAAbABMAAAAsAA8AAAAbABMAAAAtAA8AAAAbABMAAAAyAA8AAAAbABMAAAA3AA8AAAAbABMAAAA6AA8AAAAbABMAAAA+AA8AAAAbABMAAABAAA8AAAAbABMAAABBAA8AAAAbABMAAABEAA8AAAAbABMAAABFAA8AAAAbABMAAABLAA8AAAAbABMAAABMAA8AAAAbABMAAABNAA8AAAAcABMAAABOAA8AAAAbABMAAABPAA8AAAAbABMAAABQAA8AAAAbABMAAABRAA8AAAAcABMAAABSAA8AAAAbABMAAABTAA8AAAAbABMAAABUAA8AAAAcABMAAABVAA8AAAAbABMAAABWAA8AAAAcABMAAABXAA8AAAAcABMAAABYAA8AAAAbABMAAABZAA8AAAAbABMAAABaAA8AAAAbABMAAABbAA8AAAAbABMAAABcAA8AAAAbABMAAABdAA8AAAAbABMAAABeAA8AAAAbABMAAABfAA8AAAAbABMAAABgAA8AAAAbABMAAABDAA8AAAAbABMAAAA=")
@@ -331,3 +334,8 @@ size = 16
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2047807925]
 color = Color(1, 1, 0.9, 1)
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1234355400]
+script = ExtResource("14_wslk7")
+track = ExtResource("15_r7iyf")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"

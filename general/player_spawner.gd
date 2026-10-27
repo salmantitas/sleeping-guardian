@@ -32,6 +32,7 @@ func _ready() -> void:
 	
 	if c != null:
 		if c.spawns_player:
+			SaveManager.player_position = global_position
 			return
 
 	assign_camera()

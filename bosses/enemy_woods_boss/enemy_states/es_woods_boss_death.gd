@@ -2,6 +2,12 @@ class_name ESWoodsBossDeath
 extends ESDeath
 
 func enter() -> void:
+	
+	$"../../ArmPivot/ArmFrontPivot/ArmFrontTop/HazardArea".queue_free()
+	$"../../ArmPivot/ArmFrontPivot/ArmFrontBottom/HazardArea".queue_free()
+	$"../../ArmPivot/ArmBackPivot/ArmBackTop/HazardArea".queue_free()
+	$"../../ArmPivot/ArmBackPivot/ArmBackBottom/HazardArea".queue_free()
+
 	enemy.play_animation( anim_name if anim_name else "death")
 	Audio.play_spatial_sound(audio, enemy.global_position)
 	

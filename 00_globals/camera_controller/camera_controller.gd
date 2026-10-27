@@ -13,6 +13,8 @@ var shake_strength : float = 0.0
 @export var max_shake_offset : float = 20.0
 var original_offset : Vector2
 
+var zoom_tween : Tween
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	SignalBus.camera_limit_updated.connect(_on_camera_limit_update)
@@ -74,8 +76,11 @@ func set_zoom(value : float) -> void:
 	camera.zoom = Vector2(value, value)
 
 func tween_zoom(value : float, time: float = 1) -> void:
-	var tween : Tween = get_tree().create_tween()
-	tween.tween_property(camera, "zoom", Vector2(value, value), time)
+	if zoom_tween:
+		zoom_tween.kill()
+	
+	zoom_tween = get_tree().create_tween()
+	zoom_tween.tween_property(camera, "zoom", Vector2(value, value), time)
 
 func tween_offset(value : Vector2, time : float = 0.5) -> void:
 	if camera.offset == value:
@@ -193,6 +198,9 @@ func _apply_shake( strength : float ) -> void:
 func _on_scene_transition(_t, _o) -> void:
 	if camera:
 		camera.reset_smoothing.call_deferred()
+	
+	if zoom_tween:
+		zoom_tween.kill()
 
 func _on_player_direction_changed(direction : Vector2) -> void:
 	return
