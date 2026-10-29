@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="8_o71ek"]
 [ext_resource type="PackedScene" uid="uid://cmmsgyf4mk382" path="res://npc/npc_behavior/npc_behavior_patrol.tscn" id="9_c8t8u"]
 [ext_resource type="PackedScene" uid="uid://qspge6ii65am" path="res://npc/npc_behavior/patrol_location.tscn" id="10_l20km"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="11_rqylf"]
 
 [node name="TestRoom" type="Node2D" unique_id=1029720771]
 
@@ -23,11 +22,11 @@ target_level = "uid://b60yqlcedsqh3"
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Lavender" parent="NPCs" unique_id=815108327 instance=ExtResource("4_by5af")]
-position = Vector2(137, 208)
+position = Vector2(97, 192)
 npc_resource = ExtResource("5_tk4u8")
 
 [node name="Npc" parent="NPCs" unique_id=149670502 instance=ExtResource("6_6mfg6")]
-position = Vector2(128, 257)
+position = Vector2(89, 244)
 
 [node name="NpcWanderBehavior" parent="NPCs/Npc" unique_id=1997067265 instance=ExtResource("7_c1h1j")]
 wander_range = 64
@@ -66,8 +65,3 @@ target_position = Vector2(215, 245)
 
 [node name="Npc4" parent="NPCs" unique_id=293490062 instance=ExtResource("6_6mfg6")]
 position = Vector2(1222, 259)
-
-[node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("11_rqylf")]
-position = Vector2(238, 260)
-starting_camera_zoom = 1.0
-facing_right = false

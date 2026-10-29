@@ -19,40 +19,15 @@
 [ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="17_04nig"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="18_gvdn8"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="18_orwao"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="20_3owob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
 
 [sub_resource type="Animation" id="Animation_hf14s"]
 resource_name = "1"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../NPCs/Lavender:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(137, 208), Vector2(143.5, 199), Vector2(150, 243)]
-}
 
 [sub_resource type="Animation" id="Animation_8arog"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../NPCs/Lavender:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(137, 208)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8arog"]
 _data = {
@@ -77,12 +52,12 @@ target_level = "uid://5eha6bcqcjif"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
-[node name="Lavender" parent="NPCs" unique_id=815108327 instance=ExtResource("10_h0wpu")]
-position = Vector2(137, 208)
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("10_h0wpu")]
+position = Vector2(99, 192)
 npc_resource = ExtResource("11_01diu")
 
-[node name="Npc" parent="NPCs" unique_id=149670502 instance=ExtResource("5_ry68c")]
-position = Vector2(128, 260)
+[node name="Npc" parent="NPCs" unique_id=316140892 instance=ExtResource("5_ry68c")]
+position = Vector2(94, 244)
 npc_resource = ExtResource("6_3owob")
 
 [node name="NpcWanderBehavior" parent="NPCs/Npc" unique_id=1997067265 instance=ExtResource("6_muf76")]
@@ -151,7 +126,7 @@ wait_time = 1.0
 target_position = Vector2(1211, 249)
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("12_ervyi")]
-position = Vector2(215, 244)
+position = Vector2(169, 228)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=217455352]
 shape = SubResource("RectangleShape2D_xrivr")
@@ -168,18 +143,18 @@ script = ExtResource("16_rgsnq")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=25225753 node_paths=PackedStringArray("npc")]
-position = Vector2(157, 226)
+position = Vector2(126, 210)
 script = ExtResource("17_04nig")
 jump_velocity = 200.0
-npc = NodePath("../../../../NPCs/Lavender")
+npc = NodePath("../../../../NPCs/Bluebell")
 wait_frames = 15
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="CutsceneActionNPCJump2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1774264487 node_paths=PackedStringArray("npc")]
-position = Vector2(171, 254)
+position = Vector2(139, 238)
 script = ExtResource("17_04nig")
 jump_velocity = 200.0
-npc = NodePath("../../../../NPCs/Lavender")
+npc = NodePath("../../../../NPCs/Bluebell")
 mask_reactivation_distance = 0.0
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
@@ -203,7 +178,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 position = Vector2(363, 251)
 script = ExtResource("18_gvdn8")
 timing_method = 1
-object_to_move = NodePath("../../../../NPCs/Lavender")
+object_to_move = NodePath("../../../../NPCs/Bluebell")
 move_speed = 100.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
@@ -221,12 +196,12 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 position = Vector2(729, 251)
 script = ExtResource("18_gvdn8")
 timing_method = 2
-object_to_move = NodePath("../../../../NPCs/Lavender")
+object_to_move = NodePath("../../../../NPCs/Bluebell")
 move_speed = 100.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="LeftAreaTrigger" parent="." unique_id=1533627513 instance=ExtResource("12_ervyi")]
-position = Vector2(10, 250)
+position = Vector2(10, 234)
 repeatable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftAreaTrigger" unique_id=634309714]
@@ -335,9 +310,3 @@ script = ExtResource("14_fvle3")
 text = "Whatever you say."
 npc_info = ExtResource("15_gprhg")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="PlayerMarker" parent="." unique_id=532627325 instance=ExtResource("20_3owob")]
-position = Vector2(215, 260)
-starting_camera_zoom = 2.0
-facing_right = false
-quest = 10
