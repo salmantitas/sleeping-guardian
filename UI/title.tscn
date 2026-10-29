@@ -103,30 +103,33 @@ theme = ExtResource("1_pa5mj")
 position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_xrivr")
 
+[node name="Label" type="Label" parent="Control" unique_id=114933604]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.1
+anchor_right = 0.5
+anchor_bottom = 0.2
+offset_left = -152.0
+offset_right = 152.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "Within The Forest Circle"
+
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.6
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.6
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0
 offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Label" type="Label" parent="Control/MainButtonsContainer" unique_id=114933604]
-visible = false
-layout_mode = 2
-text = "WIP Title: Lavender"
-
-[node name="ContinueButton" type="Button" parent="Control/MainButtonsContainer" unique_id=961111925]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "CONTINUE"
 
 [node name="StartButton" type="Button" parent="Control/MainButtonsContainer" unique_id=1515670197]
 unique_name_in_owner = true
@@ -243,7 +246,6 @@ script = ExtResource("5_k1m56")
 track = ExtResource("1_2itqh")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
-[connection signal="pressed" from="Control/MainButtonsContainer/ContinueButton" to="Control/MainButtonsContainer/ContinueButton" method="_on_pressed"]
 [connection signal="pressed" from="Control/MainButtonsContainer/StartButton" to="Control/MainButtonsContainer/StartButton" method="_on_pressed"]
 [connection signal="pressed" from="Control/StartButtonsContainer/StartSlotContainer/StartSlot" to="Control/StartButtonsContainer/StartSlotContainer/StartSlot" method="_on_pressed"]
 [connection signal="pressed" from="Control/LoadButtonsContainer/LoadSlotContainer/LoadSlot" to="Control/LoadButtonsContainer/LoadSlotContainer/LoadSlot" method="_on_pressed"]
