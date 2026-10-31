@@ -5,13 +5,14 @@
 [ext_resource type="Script" uid="uid://cp2pv7puxp3vw" path="res://bosses/boss_battle_orchestrator.gd" id="3_kghas"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_oqebw"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="3_w37lg"]
-[ext_resource type="AudioStream" uid="uid://wokxi4v4t757" path="res://assets/audio/boss_1_theme.wav" id="4_fp3lg"]
+[ext_resource type="AudioStream" uid="uid://wokxi4v4t757" path="res://assets/music/boss_1_theme.wav" id="4_fp3lg"]
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="4_oqebw"]
 [ext_resource type="PackedScene" uid="uid://c5sor5bujv85d" path="res://bosses/enemy_woods_boss/enemy_woods_boss.tscn" id="4_rn0yb"]
 [ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="6_fc4vs"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="7_t4d1j"]
 [ext_resource type="Script" uid="uid://csb0nesvfqjyy" path="res://general/dialogue/cutscene_action_canvas_modulate.gd" id="8_m7yoo"]
 [ext_resource type="Script" uid="uid://c2xyffvw0dgp3" path="res://enemies/relocation_marker.gd" id="10_b5ter"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(58, 237)

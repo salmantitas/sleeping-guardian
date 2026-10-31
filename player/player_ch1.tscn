@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cji1fe3s1tpcw"]
 
 [ext_resource type="Script" uid="uid://b4m6oeuo5tpgf" path="res://player/player.gd" id="1_u8n11"]
-[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_chapter_1.png" id="2_xkeke"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_ch1.png" id="2_xkeke"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_5vlj5"]
 [ext_resource type="Script" uid="uid://ddf7r2550lue4" path="res://player/states/idle.gd" id="4_r1u67"]
 [ext_resource type="Script" uid="uid://df3mnc8sxd455" path="res://player/states/move.gd" id="5_6mrhh"]
@@ -413,7 +413,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(32, 32)
+size = Vector2(16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
 size = Vector2(10, 2)
@@ -430,7 +430,7 @@ size = Vector2(6, 20)
 [node name="Player_Ch_1" type="CharacterBody2D" unique_id=966350828]
 z_index = 1
 collision_layer = 32768
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_u8n11")
 max_fall_velocity = 500.0
 
@@ -540,7 +540,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayerInteraction" type="Area2D" parent="." unique_id=1718559815]
-visible = false
 collision_layer = 8192
 collision_mask = 0
 monitoring = false

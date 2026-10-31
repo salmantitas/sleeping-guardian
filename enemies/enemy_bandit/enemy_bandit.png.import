@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3pbhtyvkjevu"
-path="res://.godot/imported/player_chapter_1.png-6e88c3b763baa6fb8af45d38c4b83610.ctex"
+uid="uid://dtjrk1ju2f1v8"
+path="res://.godot/imported/enemy_bandit.png-fb4328a9540952cd2d8955d1c00feb3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/player_chapter_1.png"
-dest_files=["res://.godot/imported/player_chapter_1.png-6e88c3b763baa6fb8af45d38c4b83610.ctex"]
+source_file="res://enemies/enemy_bandit/enemy_bandit.png"
+dest_files=["res://.godot/imported/enemy_bandit.png-fb4328a9540952cd2d8955d1c00feb3f.ctex"]
 
 [params]
 

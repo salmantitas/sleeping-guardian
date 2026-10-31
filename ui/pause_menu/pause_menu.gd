@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var quest_label: Label = $Control/QuestLabel
 
+@onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
 #@onready var controls_button: Button = %ControlsButton
 @onready var menu_button: Button = %MenuButton
@@ -17,6 +18,7 @@ func _ready() -> void:
 	animation_player.play("pause")
 	quest_label.text = QuestManager.get_current_quest_text()
 	
+	resume_button.pressed.connect(_on_resume_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	settings_menu.back_button.pressed.connect(_on_back_button_pressed)
 	
@@ -29,18 +31,23 @@ func _ready() -> void:
 	show_pause_menu()
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
+	if event.is_action_pressed("pause") or event.is_action_pressed("attack"):
 		
 		if not pause_menu.visible:
 			_on_back_button_pressed()
 			return
 		
 		get_viewport().set_input_as_handled()
-		animation_player.play("unpause")
-		await animation_player.animation_finished
-		get_tree().paused = false
-		queue_free()
+		resume()
 
+func resume() -> void:
+	animation_player.play("unpause")
+	await animation_player.animation_finished
+	get_tree().paused = false
+	queue_free()
+
+func _on_resume_button_pressed() -> void:
+	resume()
 
 func _on_settings_button_pressed() -> void:
 	show_settings_buttons()
@@ -56,7 +63,7 @@ func show_pause_menu() -> void:
 	settings_menu.hide()
 	controls_scheme.hide()
 	quest_label.show()
-	settings_button.grab_focus()
+	resume_button.grab_focus()
 
 func show_settings_buttons() -> void:
 	pause_menu.hide()

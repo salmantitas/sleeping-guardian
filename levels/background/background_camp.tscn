@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://cnrvlrmcpxsi5"]
+
+[ext_resource type="Texture2D" uid="uid://cutg42sjxnsru" path="res://levels/background/background_village.png" id="1_w1y57"]
+[ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_edkdq"]
+[ext_resource type="Texture2D" uid="uid://cmsrirssqy6kq" path="res://levels/background/clouds_1.png" id="3_4wi1g"]
+
+[node name="BackgroundCamp" type="Node2D" unique_id=2005966681]
+
+[node name="ParallaxLayer01" type="Parallax2D" parent="." unique_id=79839546]
+scroll_scale = Vector2(0.01, 1)
+repeat_size = Vector2(480, 270)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer01" unique_id=44208812]
+texture = ExtResource("1_w1y57")
+vframes = 10
+
+[node name="ParallaxFog" parent="ParallaxLayer01" unique_id=119102692 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer02" type="Parallax2D" parent="." unique_id=1921673288]
+scroll_scale = Vector2(0.02, 1)
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(0.2, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=1564909254]
+texture = ExtResource("3_4wi1g")
+vframes = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer02" unique_id=2007825376]
+position = Vector2(196, 10)
+texture = ExtResource("3_4wi1g")
+vframes = 3
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxLayer02" unique_id=1381098243]
+position = Vector2(280, 37)
+texture = ExtResource("3_4wi1g")
+vframes = 3
+frame = 2
+
+[node name="ParallaxFog" parent="ParallaxLayer02" unique_id=329644787 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer03" type="Parallax2D" parent="." unique_id=290156261]
+scroll_scale = Vector2(0.03, 1)
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(0.3, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer03" unique_id=913925534]
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 1
+
+[node name="ParallaxFog" parent="ParallaxLayer03" unique_id=59968925 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer04" type="Parallax2D" parent="." unique_id=2076331213]
+scroll_scale = Vector2(0.04, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04" unique_id=1639946315]
+position = Vector2(40, 0)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 2
+
+[node name="ParallaxFog" parent="ParallaxLayer04" unique_id=1437413295 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer05" type="Parallax2D" parent="." unique_id=2019535394]
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer05" unique_id=2059377175]
+position = Vector2(48, 0)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 3
+
+[node name="ParallaxFog" parent="ParallaxLayer05" unique_id=1026723078 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer06" type="Parallax2D" parent="." unique_id=1942484217]
+scroll_scale = Vector2(0.06, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer06" unique_id=1080056652]
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 4
+
+[node name="ParallaxFog" parent="ParallaxLayer06" unique_id=688694746 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer07" type="Parallax2D" parent="." unique_id=1956491220]
+scroll_scale = Vector2(0.07, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer07" unique_id=1844427148]
+position = Vector2(96, 0)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 5
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer07" unique_id=576023072]
+position = Vector2(96, 0)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 6
+
+[node name="ParallaxFog" parent="ParallaxLayer07" unique_id=904851883 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer30" type="Parallax2D" parent="." unique_id=1520475399]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer30" unique_id=2766531]
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 7
+
+[node name="ParallaxFog" parent="ParallaxLayer30" unique_id=1923036639 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer60" type="Parallax2D" parent="." unique_id=47278094]
+scroll_scale = Vector2(0.6, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer60" unique_id=1974739929]
+position = Vector2(0, -8)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 8
+
+[node name="ParallaxFog" parent="ParallaxLayer60" unique_id=1495459492 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxLayer80" type="Parallax2D" parent="." unique_id=1010149652]
+scroll_scale = Vector2(0.8, 1)
+repeat_size = Vector2(480, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer80" unique_id=994848461]
+position = Vector2(0, -11)
+texture = ExtResource("1_w1y57")
+vframes = 10
+frame = 9
+
+[node name="ParallaxFog" parent="ParallaxLayer80" unique_id=1835487349 instance=ExtResource("2_edkdq")]
+repeat_times = 3
+follow_viewport = false
+ignore_camera_scroll = true

@@ -173,6 +173,7 @@ shape = SubResource("RectangleShape2D_xrivr")
 debug_color = Color(0.41164508, 1.6970049, 1.6065977, 0.277)
 
 [node name="Label" type="Label" parent="." unique_id=1414155908]
+z_index = 20
 offset_left = -8.0
 offset_top = -47.0
 offset_right = 8.0

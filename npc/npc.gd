@@ -10,6 +10,7 @@ var direction : Vector2 = Vector2.LEFT
 var direction_name : String = "left"
 var do_behavior : bool = true
 
+@export var facing_left : bool = true
 @export var run_velocity : float = 100
 @export var gravity_affected : bool = true
 
@@ -31,6 +32,10 @@ func _ready() -> void:
 		return
 	gather_interactibles()
 	do_behavior_enabled.emit()
+	
+	if !facing_left:
+		direction = Vector2.RIGHT
+	update_direction(global_position + direction)
 	
 	interaction_finished_override = func() -> void :
 		pass
@@ -60,8 +65,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 
-func update_animation() -> void:
-	animation_player.play( state )
+func update_animation(anim_name : String = state) -> void:
+	animation_player.play( anim_name)
 
 func update_direction(target_position : Vector2) -> void:
 	direction = global_position.direction_to(target_position)

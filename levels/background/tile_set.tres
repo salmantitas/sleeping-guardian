@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_1wt4b"]
 [ext_resource type="PackedScene" uid="uid://dkh8fgvx0pwri" path="res://levels/background/alcove.tscn" id="2_8pjng"]
 [ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/door.tscn" id="2_u2poj"]
+[ext_resource type="PackedScene" uid="uid://dvssw3qpopvrs" path="res://levels/props/campfire.tscn" id="4_3iggp"]
 [ext_resource type="Texture2D" uid="uid://c23vvh148btbb" path="res://levels/background/Water.png" id="4_710yj"]
+[ext_resource type="Texture2D" uid="uid://lcxb43pppldl" path="res://levels/background/placeholder_tileset.png" id="6_3fa7c"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_710yj"]
 tile_data = PackedInt32Array(0, 1703936, 21, 65536, 1703936, 22, 131072, 1703936, 23, 1, 1769472, 21, 65537, 1769472, 22, 131073, 1769472, 23, 196609, 1769472, 24, 262145, 1769472, 25, 2, 1835008, 21, 65538, 1835008, 22, 131074, 1835008, 23)
@@ -923,6 +925,7 @@ texture = ExtResource("1_1wt4b")
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_u2poj"]
 scenes/1/scene = ExtResource("2_u2poj")
 scenes/2/scene = ExtResource("2_8pjng")
+scenes/4/scene = ExtResource("4_3iggp")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3iggp"]
 texture = ExtResource("4_710yj")
@@ -954,6 +957,59 @@ texture = ExtResource("4_710yj")
 0:2/animation_frame_5/duration = 1.0
 0:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olmdb"]
+texture = ExtResource("6_3fa7c")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+2:3/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+1:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+
 [resource]
 occlusion_layer_0/light_mask = 1
 physics_layer_0/collision_layer = 1
@@ -962,9 +1018,12 @@ physics_layer_1/collision_layer = 2
 physics_layer_1/collision_mask = 0
 physics_layer_2/collision_layer = 4
 physics_layer_2/collision_mask = 0
+physics_layer_3/collision_layer = 8
+physics_layer_3/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_blgbu")
 sources/1 = SubResource("TileSetScenesCollectionSource_u2poj")
 sources/2 = SubResource("TileSetAtlasSource_3iggp")
+sources/3 = SubResource("TileSetAtlasSource_olmdb")
 pattern_0 = SubResource("TileMapPattern_710yj")
 pattern_1 = SubResource("TileMapPattern_3iggp")
 pattern_2 = SubResource("TileMapPattern_3fa7c")

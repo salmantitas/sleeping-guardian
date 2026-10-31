@@ -15,7 +15,6 @@ const CHAPTER_DISPLAY_UID = "uid://bhli2i0di8bvg"
 const CONTROLS_DISPLAY = "uid://c1rdk0074jxju"
 const GAME_COMPLETE_SCREEN = "uid://c1lydgbujdcs0"
 
-
 var ui_menu : Array[String] = [
 	TITLE_SCREEN_UID,
 	CHAPTER_DISPLAY_UID,
@@ -33,7 +32,6 @@ func _ready() -> void:
 	scene_entered.emit(current_scene_uid)
 
 func transition_scene( new_scene : String, target_area : String, player_offset : Vector2, dir : String) -> void:
-	
 	get_tree().paused = true
 	
 	load_scene_started.emit()
@@ -64,4 +62,9 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 		PlayerHud.show_hud()
 		SaveManager.save_game()
 		var player : Player = GameData.player
+		
+		while not player:
+			await get_tree().process_frame
+			player = GameData.player
+		
 		player.lives = player.max_lives

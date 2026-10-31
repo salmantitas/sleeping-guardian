@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_su3cf"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_20xhc"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_ftn8j"]
-[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="6_1ise1"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/forest_combat_theme.wav" id="6_1ise1"]
 [ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="7_obqne"]
 [ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_36oev"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="9_6k3x8"]

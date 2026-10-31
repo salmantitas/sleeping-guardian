@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://dvssw3qpopvrs"]
+
+[ext_resource type="Texture2D" uid="uid://djq75jv7qy50a" path="res://levels/props/campfire.png" id="1_hukuy"]
+[ext_resource type="Script" uid="uid://b50q7bowxa0rc" path="res://levels/props/light_flicker.gd" id="2_2sjkn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sjkn"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlvqb"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muiul"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yg3g7"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jho4"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ij0n"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7a4n"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_saylr"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq1sm"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1jlg"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hadgp"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4k8h"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_latla"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w4jc"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b45xt"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8d6r"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdkr4"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(256, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqgrj"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(272, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbppn"]
+atlas = ExtResource("1_hukuy")
+region = Rect2(288, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hukuy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sjkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlvqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muiul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yg3g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jho4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ij0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7a4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_saylr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq1sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1jlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hadgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4k8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_latla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w4jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b45xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8d6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdkr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqgrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbppn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_nti38"]
+script/source = "@tool
+extends AnimatedSprite2D
+
+@export var energy : float = 1
+"
+
+[sub_resource type="Gradient" id="Gradient_2sjkn"]
+offsets = PackedFloat32Array(0, 0.23163842, 0.5819209, 1)
+colors = PackedColorArray(1, 1, 0, 1, 0.76862746, 0.5411765, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2sjkn"]
+gradient = SubResource("Gradient_2sjkn")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vlvqb"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vlvqb"]
+gradient = SubResource("Gradient_vlvqb")
+
+[node name="Campfire" type="AnimatedSprite2D" unique_id=1052214143]
+sprite_frames = SubResource("SpriteFrames_hukuy")
+autoplay = "default"
+frame_progress = 0.6270625
+offset = Vector2(0, -8)
+script = SubResource("GDScript_nti38")
+energy = 0.5
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=800471791]
+position = Vector2(0, -3)
+texture = SubResource("GradientTexture2D_2sjkn")
+script = ExtResource("2_2sjkn")
+
+[node name="Background" type="Sprite2D" parent="PointLight2D" unique_id=1771247875]
+visible = false
+z_index = -1
+position = Vector2(0, -8)
+texture = SubResource("GradientTexture2D_vlvqb")

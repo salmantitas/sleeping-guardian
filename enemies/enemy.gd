@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal direction_changed( new_dir )
 signal was_hit (a : AttackArea )
 signal was_killed()
+signal sensor_overriden
 
 @export var enemy_resource : NPCResource  : set = _set_npc_resource
 @export var health : float = 3
@@ -115,3 +116,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	if not find_children("*", "DecisionEngine", false):
 		warnings.append("Requires an DecisionEngine")
 	return warnings
+
+func override_sensor() -> void:
+	sensor_overriden.emit()
+	blackboard.target = GameData.player

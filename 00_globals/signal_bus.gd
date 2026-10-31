@@ -1,6 +1,9 @@
 extends Node
 
 @warning_ignore("unused_signal")
+signal player_spawned ()
+
+@warning_ignore("unused_signal")
 signal camera_limit_updated(camera : Camera2D)
 
 @warning_ignore("unused_signal")

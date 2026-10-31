@@ -22,13 +22,10 @@ func _ready() -> void:
 
 func setup_quests() -> void:
 	
-	var description1 : String = "Meet Bluebell at the woods"
-	var description2 : String = "Take your sword"
+	var description1 : String = ""
 	var quest_not_started : int = 0 # Needs to take sword and talk to mom
-	var quest_sword_taken : int = 1
-	var quest_spoken_to_mum : int = 2
-	var quest_out_of_house : int = 10
-	var quest_go_to_forest : int = 20
+	var quest_kill_bandits_1 : int = 10
+	var quest_bandits_killed : int = 20
 	var quest_forest_blocked : int = 30
 	var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
@@ -40,10 +37,10 @@ func setup_quests() -> void:
 	
 	main_quests = {
 		quest_not_started: description1,
-		quest_sword_taken: description1,
-		quest_spoken_to_mum: description2,
-		quest_out_of_house : description1,
-		quest_go_to_forest: "Go to the forest",
+		quest_kill_bandits_1: "Protect the villagers",
+		#quest_spoken_to_mum: description2,
+		#quest_bandits_killed : description1,
+		quest_bandits_killed: "Talk to the villagers",
 		quest_forest_blocked: "Find a way into the forest",
 		quest_got_across: "Go to the forest",
 		quest_explore_forest : "Explore the forest",

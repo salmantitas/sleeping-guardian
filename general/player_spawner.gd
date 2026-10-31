@@ -57,6 +57,7 @@ func spawn_player() -> void:
 			
 		if collision_map:
 			player.set_collision_map(collision_map)
+
 	# Position player in the level
 	GameData.player.global_position = self.global_position
 	
@@ -70,7 +71,8 @@ func assign_camera() -> void:
 		CameraController.set_camera(new_cam)
 		CameraController.assign_camera_to_player()
 	
-	CameraController.set_offset( camera_offset)
+	CameraController.set_offset(camera_offset)
+	
 	CameraController.reset_camera_on_player()
 	CameraController.camera.position_smoothing_enabled = false
 	#CameraController.camera.global_position = GameData.player.global_position	
@@ -82,5 +84,7 @@ func assign_camera() -> void:
 	CameraController.camera.position_smoothing_enabled = true
 	
 	SaveManager.player_position = global_position
+	
+	SignalBus.player_spawned.emit()
 	
 	queue_free()

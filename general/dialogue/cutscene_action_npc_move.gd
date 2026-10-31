@@ -8,8 +8,10 @@ enum Method {DURATION, SPEED, FUNCTION}
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
-@export_range(10, 1000, 1, "px/s") var move_speed : float = 1000
+@export_range(10, 1000, 1, "px/s") var move_speed : float = 100
 @export var animation_speed_factor : float = 40
+
+@export var anim_name : String = "walk"
 
 var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
@@ -33,7 +35,7 @@ func play() -> void:
 					npc.state = "walk"
 					npc.direction = move_direction
 					npc.update_direction(npc.global_position + move_direction)
-					npc.update_animation()
+					npc.update_animation(anim_name)
 					npc.animation_player.speed_scale = move_speed / animation_speed_factor
 					npc.velocity.x = move_speed * move_direction.x
 				
@@ -61,7 +63,7 @@ func play() -> void:
 			npc.state = "walk"
 			npc.direction = move_direction
 			npc.update_direction(target_location)
-			npc.update_animation()
+			npc.update_animation(anim_name)
 			npc.animation_player.speed_scale = move_speed / animation_speed_factor
 		
 		var tween : Tween = create_tween()
@@ -95,7 +97,7 @@ func _on_tween_finished() -> void:
 			npc.state = "idle"
 			npc.animation_player.speed_scale = 1
 			npc.do_behavior_enabled.emit()
-			npc.update_animation()
+			npc.update_animation(anim_name)
 			npc.process_mode = Node.PROCESS_MODE_INHERIT
 			
 	finished.emit()

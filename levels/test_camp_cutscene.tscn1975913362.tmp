@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://d0qtehwqgwrw0"]
+
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_3cu3q"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_tcr0y"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="5_d4iso"]
+[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="6_eccpa"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_18xb8"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="9_pgu4s"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="10_lktty"]
+[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="12_dq2me"]
+[ext_resource type="Resource" uid="uid://rgtp7d6wi4wh" path="res://npc/00_npcs_resources/npc_bully.tres" id="13_e77ym"]
+[ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="13_qxat0"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="14_hs307"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="14_lkqlh"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_red.tres" id="14_p3twu"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="15_kleby"]
+[ext_resource type="PackedScene" uid="uid://bdi7rfj6a7c3i" path="res://enemies/enemy_bandit/enemy_bandit.tscn" id="16_p3twu"]
+[ext_resource type="PackedScene" uid="uid://b1ir3bb4mktl2" path="res://levels/background/camp_tiles.tscn" id="18_6gu5t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_hf14s"]
+resource_name = "1"
+
+[sub_resource type="Animation" id="Animation_8arog"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8arog"]
+_data = {
+&"1": SubResource("Animation_hf14s"),
+&"RESET": SubResource("Animation_8arog")
+}
+
+[node name="TestRoom" type="Node2D" unique_id=1029720771]
+
+[node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("18_6gu5t")]
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_3cu3q")]
+position = Vector2(313, 260)
+npc_resource = ExtResource("4_tcr0y")
+
+[node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("5_d4iso")]
+position = Vector2(295, 260)
+npc_resource = ExtResource("6_eccpa")
+
+[node name="Npc2" parent="NPCs" unique_id=2082088811 instance=ExtResource("5_d4iso")]
+position = Vector2(216, 257)
+
+[node name="Npc4" parent="NPCs" unique_id=100858160 instance=ExtResource("5_d4iso")]
+position = Vector2(1230, 257)
+npc_resource = ExtResource("13_e77ym")
+
+[node name="IntroCutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("14_hs307")]
+position = Vector2(233, 244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=217455352]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutsceneTrigger" unique_id=922750290]
+libraries/ = SubResource("AnimationLibrary_8arog")
+
+[node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=1044032614 instance=ExtResource("8_18xb8")]
+position = Vector2(-10, -205)
+next_quest_index = 20
+
+[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1590803018]
+script = ExtResource("9_pgu4s")
+text = "Bandits... Stay with them, [Player]. "
+npc_info = ExtResource("10_lktty")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=526598463]
+script = ExtResource("15_kleby")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1182783281 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(492, 256)
+script = ExtResource("12_dq2me")
+timing_method = 1
+object_to_move = NodePath("../../../../NPCs/Mother")
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1021425498]
+script = ExtResource("15_kleby")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=140774388]
+position = Vector2(9, 248)
+script = ExtResource("13_qxat0")
+move_duration = 1.0
+hold_duration = 0.1
+metadata/_custom_type_script = "uid://dtuyn6dt38or4"
+
+[node name="DialogueCutscene4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=202888505]
+script = ExtResource("15_kleby")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1537681344 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(492, 256)
+script = ExtResource("12_dq2me")
+timing_method = 1
+object_to_move = NodePath("../../../../EnemyBandit")
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1824038579]
+script = ExtResource("9_pgu4s")
+text = "They're coming around from the other side!"
+npc_info = ExtResource("6_eccpa")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1366190032]
+script = ExtResource("9_pgu4s")
+text = "That's why I'm here. Stay behind me!"
+npc_info = ExtResource("14_p3twu")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1240353885]
+script = ExtResource("9_pgu4s")
+text = "But..."
+npc_info = ExtResource("6_eccpa")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=154032730]
+script = ExtResource("9_pgu4s")
+text = "Don't worry about me, they're nothing compared to Mom."
+npc_info = ExtResource("14_p3twu")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1579920248]
+script = ExtResource("15_kleby")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1128803662]
+script = ExtResource("14_lkqlh")
+zoom_duration = 1.0
+target_zoom = 1.0
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="EnemyBandit" parent="." unique_id=466991387 instance=ExtResource("16_p3twu")]
+position = Vector2(-18, 245)

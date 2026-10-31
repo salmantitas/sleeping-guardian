@@ -36,7 +36,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 	#if (event.is_action_pressed("dash")) and player.can_dash():
 		#return dash
 		
-	if (event.is_action_pressed("attack") and player.sword_pivot.visible):
+	if (event.is_action_pressed("attack")):
 		#if player.ground_slam and Input.is_action_pressed("down"):
 			#return ground_slam
 		return attack

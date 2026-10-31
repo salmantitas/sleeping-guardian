@@ -24,18 +24,20 @@ func _ready() -> void:
 	
 func _on_enemy_added( child : Node) -> void:
 	if child is Enemy:
-		child.was_killed.connect(_enemy_killed)
+		child.was_killed.connect(_enemy_killed.bind(child) )
 		count += 1
-		
-func _enemy_killed() -> void:
+
+func _enemy_killed(enemy : Enemy) -> void:
 	count -= 1
 	
 	if count == 0:
 		if next_quest_index != -1:
 			QuestManager.complete_quest(next_quest_index, show_quest_popup)
 			
-			for i in wait_frames:
-				await get_tree().process_frame
+			await enemy.animation.animation_finished
+			
+			#for i in wait_frames:
+				#await get_tree().process_frame
 			
 			if dialogue:
 				dialogue._player_interacted("")

@@ -50,6 +50,7 @@ func _process(delta: float) -> void:
 		camera_shaking = false
 		#camera.offset = original_offset
 		camera_shake_ended.emit()
+		print("func : _process")
 		tween_offset(original_offset)
 		#original_offset = Vector2.ZERO
 	

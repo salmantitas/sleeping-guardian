@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cajx6ynyjkl3k"
-path="res://.godot/imported/village_theme.wav-bb41bc29174bb1add3a930ed33747bc3.sample"
+path="res://.godot/imported/village_theme.wav-d52d804bbbd5df801f9f547ffa72b693.sample"
 
 [deps]
 
-source_file="res://assets/audio/village_theme.wav"
-dest_files=["res://.godot/imported/village_theme.wav-bb41bc29174bb1add3a930ed33747bc3.sample"]
+source_file="res://assets/music/village_theme.wav"
+dest_files=["res://.godot/imported/village_theme.wav-d52d804bbbd5df801f9f547ffa72b693.sample"]
 
 [params]
 

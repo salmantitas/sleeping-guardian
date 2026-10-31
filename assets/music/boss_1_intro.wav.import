@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bbi6bsvrj8cas"
-path="res://.godot/imported/boss_1_intro.wav-42b72fc7987f59ea2c8a22b7c75b3d90.sample"
+path="res://.godot/imported/boss_1_intro.wav-ec80b3c234d289e9935e88fcd4309da5.sample"
 
 [deps]
 
-source_file="res://assets/audio/boss_1_intro.wav"
-dest_files=["res://.godot/imported/boss_1_intro.wav-42b72fc7987f59ea2c8a22b7c75b3d90.sample"]
+source_file="res://assets/music/boss_1_intro.wav"
+dest_files=["res://.godot/imported/boss_1_intro.wav-ec80b3c234d289e9935e88fcd4309da5.sample"]
 
 [params]
 

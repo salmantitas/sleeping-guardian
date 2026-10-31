@@ -5,9 +5,10 @@
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_8tga0"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="7_euou1"]
 [ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_isk0x"]
-[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/audio/forest_combat_theme.wav" id="14_fq88w"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/forest_combat_theme.wav" id="14_fq88w"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="16_3kpqi"]
 [ext_resource type="PackedScene" uid="uid://bn3oudtptasw2" path="res://levels/background/woods_03_tiles.tscn" id="19_vlngf"]
+
 
 [node name="TestForest03Enemies" type="Node2D" unique_id=1029720771]
 

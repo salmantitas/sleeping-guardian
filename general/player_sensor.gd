@@ -14,12 +14,13 @@ var enemy : Enemy
 var search_timer : float 
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _ready() -> void:	
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)
 	
 	if owner is Enemy:
 		enemy = owner
+		enemy.sensor_overriden.connect(_on_sensor_overriden)
 		body_entered.connect( _on_body_entered )
 		body_exited.connect( _on_body_exited )
 		set_collision_mask_value(16, true)
@@ -63,4 +64,8 @@ func _on_player_sound (pos : Vector2, volume : float) -> void:
 	var perceived_volume : float = volume * sound_ratio
 	if perceived_volume >= min_audio_sense:
 		search_timer = search_duration
-		enemy.blackboard.target = get_tree().get_first_node_in_group("Player")
+		enemy.blackboard.target = GameData.player
+
+func _on_sensor_overriden() -> void:
+	enemy.blackboard.target = GameData.player
+	process_mode = Node.PROCESS_MODE_DISABLED

@@ -281,7 +281,12 @@ offset_bottom = 39.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SettingsButton" type="Button" parent="Control/PauseMenu" unique_id=2019867892]
+[node name="ResumeButton" type="Button" parent="Control/PauseMenu" unique_id=2019867892]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="Control/PauseMenu" unique_id=491673413]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SETTINGS"
