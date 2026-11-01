@@ -1,5 +1,5 @@
 @tool
-class_name CutsceneActionPlayer extends CutsceneAction
+class_name CutsceneActionPlayerMove extends CutsceneAction
 
 enum Method {DURATION, SPEED}
 

@@ -149,11 +149,18 @@ script/source = "@tool
 extends AnimatedSprite2D
 
 @export var energy : float = 1
+@export_range(0.1, 2.0, 0.1) var radius : float = 1 : 
+	set(value) :
+		radius = value
+		_update_radius()
+
+func _update_radius() -> void:
+	$PointLight2D.scale = Vector2(radius, radius)
 "
 
 [sub_resource type="Gradient" id="Gradient_2sjkn"]
-offsets = PackedFloat32Array(0, 0.23163842, 0.5819209, 1)
-colors = PackedColorArray(1, 1, 0, 1, 0.76862746, 0.5411765, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.3548387, 0.64193547, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0.7, 0, 1, 1, 0.32156864, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2sjkn"]
 gradient = SubResource("Gradient_2sjkn")
@@ -176,6 +183,7 @@ frame_progress = 0.6270625
 offset = Vector2(0, -8)
 script = SubResource("GDScript_nti38")
 energy = 0.5
+radius = null
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=800471791]
 position = Vector2(0, -3)

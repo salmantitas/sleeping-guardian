@@ -94,7 +94,7 @@ func _on_interaction_finished() -> void:
 	update_animation()
 	do_behavior = true
 	do_behavior_enabled.emit()
-	interaction_finished_override.call()
+	#interaction_finished_override.call()
 
 func _set_npc_resource(_npc : NPCResource) -> void:
 	npc_resource = _npc

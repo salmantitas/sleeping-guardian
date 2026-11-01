@@ -95,15 +95,17 @@ func _on_tween_finished() -> void:
 			var npc : NPC = object_to_move
 			npc.do_behavior = true
 			npc.state = "idle"
+			anim_name = "idle"
 			npc.animation_player.speed_scale = 1
 			npc.do_behavior_enabled.emit()
 			npc.update_animation(anim_name)
 			npc.process_mode = Node.PROCESS_MODE_INHERIT
+	
 			
 	finished.emit()
 
 func _on_tween_finished_2() -> void:
-	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT			
+	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT	
 	finished.emit()
 	
 	if object_to_move is NPC:

@@ -23,9 +23,10 @@ func _ready() -> void:
 func setup_quests() -> void:
 	
 	var description1 : String = ""
-	var quest_not_started : int = 0 # Needs to take sword and talk to mom
-	var quest_kill_bandits_1 : int = 10
-	var quest_bandits_killed : int = 20
+	var quest_not_started : int = 0
+	var quest_camp_sleep : int = 1
+	var quest_camp_spoken_to_villager : int = 2
+	var quest_road_started : int = 10
 	var quest_forest_blocked : int = 30
 	var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
@@ -37,10 +38,9 @@ func setup_quests() -> void:
 	
 	main_quests = {
 		quest_not_started: description1,
-		quest_kill_bandits_1: "Protect the villagers",
-		#quest_spoken_to_mum: description2,
-		#quest_bandits_killed : description1,
-		quest_bandits_killed: "Talk to the villagers",
+		quest_camp_sleep: "Go to sleep",
+		quest_camp_spoken_to_villager: "Go to sleep",
+		quest_road_started: "Lead the travelers to safety",
 		quest_forest_blocked: "Find a way into the forest",
 		quest_got_across: "Go to the forest",
 		quest_explore_forest : "Explore the forest",
@@ -83,4 +83,5 @@ func _on_quest_completed_animation(_name : String, next_quest : int, show_popup 
 func get_current_quest_text() -> String:
 	#if main_quest_index == MAIN_QUEST_NOT_STARTED:
 		#return ""
+	
 	return main_quests.get(main_quest_index)

@@ -489,7 +489,7 @@ size = Vector2(43, 20)
 
 [node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2v6q7")]
 
-[node name="ObstacleTree" parent="ForestTiles/ForestLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="2" unique_id=1499829914]
+[node name="ObstacleTree" parent="ForestTiles/ForestLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="4" unique_id=1499829914]
 position = Vector2(1454, 68)
 frame = 8
 
@@ -504,6 +504,9 @@ position = Vector2(20, 14)
 
 [node name="ArmBackBottom" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="3" unique_id=1087992672]
 position = Vector2(29, 41)
+
+[node name="PlayerSpawner" parent="ForestTiles" index="9" unique_id=532627325]
+starting_zoom = 1.5
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_urmen")]
 position = Vector2(223, -10)
@@ -542,7 +545,6 @@ position = Vector2(241, 250)
 script = ExtResource("9_kyt3k")
 timing_method = 2
 object_to_move = NodePath("../../../../Bluebell")
-move_speed = 100.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="GroundCollapseTrigger" parent="." unique_id=1135737397 instance=ExtResource("5_qtifi")]
@@ -766,7 +768,6 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [node name="NPCActionTrigger" parent="NPCActionTriggers" unique_id=1313689743 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(406, 271)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger" unique_id=653693947]
@@ -779,7 +780,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger2" parent="NPCActionTriggers" unique_id=124516787 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(486, 250)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger2" unique_id=1957427272]
@@ -792,7 +792,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger4" parent="NPCActionTriggers" unique_id=25783212 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(550, 218)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger4" unique_id=1517838405]
@@ -805,7 +804,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger5" parent="NPCActionTriggers" unique_id=1506355817 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(629, 187)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger5" unique_id=788406301]
@@ -818,7 +816,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger6" parent="NPCActionTriggers" unique_id=303840208 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(680, 210)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger6" unique_id=1622803881]
@@ -832,7 +829,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger7" parent="NPCActionTriggers" unique_id=311481442 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(719, 186)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger7" unique_id=39018543]
@@ -846,7 +842,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger8" parent="NPCActionTriggers" unique_id=743469753 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(771, 161)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger8" unique_id=550891792]
@@ -859,7 +854,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger9" parent="NPCActionTriggers" unique_id=891875760 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(1298, 219)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger9" unique_id=1338772480]
@@ -872,7 +866,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger10" parent="NPCActionTriggers" unique_id=876049447 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(1349, 187)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger10" unique_id=208793802]
@@ -885,7 +878,6 @@ metadata/_custom_type_script = "uid://cvtnbxxofcbkg"
 
 [node name="NPCActionTrigger3" parent="NPCActionTriggers" unique_id=944686198 node_paths=PackedStringArray("npc") instance=ExtResource("21_ucxb6")]
 position = Vector2(1409, 155)
-collision_mask = 16384
 npc = NodePath("../../Bluebell")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTriggers/NPCActionTrigger3" unique_id=2128680422]

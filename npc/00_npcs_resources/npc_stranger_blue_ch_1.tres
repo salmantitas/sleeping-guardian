@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://jtcf62crqqgy"]
+
+[ext_resource type="Texture2D" uid="uid://yvhil0rar3tb" path="res://npc/portrait.png" id="1_f7unp"]
+[ext_resource type="Script" uid="uid://nbhtg0xflymn" path="res://npc/npc_resource.gd" id="2_50ocd"]
+[ext_resource type="Texture2D" uid="uid://diu2sfmyjwpcc" path="res://npc/bestie_chapter_1.png" id="3_i6414"]
+
+[resource]
+script = ExtResource("2_50ocd")
+npc_name = "Bluebell"
+sprite = ExtResource("3_i6414")
+portrait = ExtResource("1_f7unp")
+metadata/_custom_type_script = "uid://nbhtg0xflymn"
