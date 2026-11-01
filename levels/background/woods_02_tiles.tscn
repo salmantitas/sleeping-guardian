@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_dklte"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_ms4lr"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="10_o8u2m"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="11_ck7js"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="11_ck7js"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="11_jk2qq"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="12_ltlk7"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="13_cpnjd"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="14_umrl7"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="15_cuygo"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="16_o8u2m"]
+
 
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rnal5"]

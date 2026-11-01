@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cpe5hpd27qfph" path="res://levels/background/branch_s_right_up.tscn" id="5_puxnn"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="6_iniiu"]
 [ext_resource type="PackedScene" uid="uid://da0q8bd75ynxx" path="res://levels/background/branch_m_right_up.tscn" id="6_ox2hv"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="7_jxr5y"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="7_jxr5y"]
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="7_ox2hv"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="8_g3gpu"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="10_ox2hv"]
@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="13_gip37"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="14_rvgrl"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="15_2syqg"]
+
 
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4f3h"]

@@ -55,12 +55,20 @@ func apply_area_settings() -> void:
 
 func _player_entered(_n : Node2D) -> void:
 	player_inside = true
+	
+	if camera_offset == NULL_VECTOR:
+		return
+	
 	original_offset = CameraController.original_offset
 	print("class: gradient: func : _player_entered")
 	CameraController.tween_offset(camera_offset)
 
 func _player_exited(_n : Node2D) -> void:
 	player_inside = false
+	
+	if camera_offset == NULL_VECTOR:
+		return
+	
 	if reset_offset_on_exit:
 		print("class: gradient, func : _player_exited")
 		CameraController.tween_offset(original_offset)

@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_4eep8"]
 [ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_ch1.png" id="11_2w3d3"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="12_t1alf"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="13_ovwsr"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="13_ovwsr"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="15_11kso"]
 [ext_resource type="PackedScene" uid="uid://puqq2vywiiab" path="res://npc/npc_behavior/npc_behavior_wander_around.tscn" id="16_r7t7l"]
 [ext_resource type="PackedScene" uid="uid://b2eeb181tfxkj" path="res://levels/background/sword.tscn" id="17_h8ake"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="18_h3fg3"]
 [ext_resource type="Script" uid="uid://33nhpjehmw6a" path="res://general/dialogue/cutscene_action_player_visibility.gd" id="19_3x1vv"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="21_c5r8j"]
+
 
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]

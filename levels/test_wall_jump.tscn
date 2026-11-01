@@ -2,7 +2,8 @@
 
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="1_60obj"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_qdag5"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="6_tlk7b"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="6_tlk7b"]
+
 
 
 [node name="TestWallJump" type="Node2D" unique_id=1029720771]

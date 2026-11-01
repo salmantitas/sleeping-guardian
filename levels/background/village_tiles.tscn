@@ -15,7 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://dhtvo2e5wfdfq" path="res://levels/background/branch_s_right_down.tscn" id="9_hpo5b"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="14_wslk7"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/music/village_theme.wav" id="15_r7iyf"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="16_r7iyf"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="16_r7iyf"]
+
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1dv1"]
 atlas = ExtResource("5_e1dv1")

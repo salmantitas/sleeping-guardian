@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c08urs27gpvcd" path="res://assets/music/camp_theme.wav" id="8_fhqa8"]
 [ext_resource type="PackedScene" uid="uid://dvssw3qpopvrs" path="res://levels/props/campfire.tscn" id="10_wf1cw"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="12_enaen"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="16_thpkj"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="16_thpkj"]
 
 [node name="CampTiles" type="Node2D" unique_id=1593090514]
 

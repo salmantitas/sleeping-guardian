@@ -12,6 +12,7 @@ enum Method {DURATION, SPEED, FUNCTION}
 @export var animation_speed_factor : float = 40
 
 @export var anim_name : String = "walk"
+@export_enum("none", "left", "right") var finished_direction : String = "none"  
 
 var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
@@ -98,6 +99,10 @@ func _on_tween_finished() -> void:
 			anim_name = "idle"
 			npc.animation_player.speed_scale = 1
 			npc.do_behavior_enabled.emit()
+			
+			if finished_direction != "none":
+				npc.update_direction(npc.global_position + get_facing_direction())
+			
 			npc.update_animation(anim_name)
 			npc.process_mode = Node.PROCESS_MODE_INHERIT
 	
@@ -116,3 +121,12 @@ func _on_tween_finished_2() -> void:
 		
 		if npc_child == null:
 			npc.interaction_finished_override.call()
+
+func get_facing_direction() -> Vector2:
+	match finished_direction:
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+		_:
+			return Vector2.LEFT

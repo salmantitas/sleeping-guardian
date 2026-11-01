@@ -282,7 +282,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="DialogueText27" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=689036613]
 script = ExtResource("4_exjoe")
 text = "Bluebell."
-npc_info = ExtResource("20_0wf62")
+npc_info = ExtResource("6_twr7e")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText28" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=717354026]

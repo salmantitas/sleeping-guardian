@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://db3altcftk1ir"]
+
+[ext_resource type="Script" uid="uid://bw6a00w5tlf61" path="res://general/tutorial/tutorial_box.gd" id="1_ls5cp"]
+
+[node name="TutorialBox" type="Area2D" unique_id=714786030]
+collision_layer = 0
+collision_mask = 2048
+script = ExtResource("1_ls5cp")

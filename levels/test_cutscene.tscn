@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cgxukcrs50scw" path="res://levels/background/village_tiles.tscn" id="1_jc37q"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_o8qt1"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="6_jsgwq"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="6_jsgwq"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="7_7stgl"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_o8qt1"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="9_a3xgs"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="11_jsgwq"]
 [ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/music/main_theme.wav" id="12_elpwo"]
 [ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="12_jsgwq"]
+
 
 
 [sub_resource type="Animation" id="Animation_o8qt1"]

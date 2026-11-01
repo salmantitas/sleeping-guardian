@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dhtvo2e5wfdfq" path="res://levels/background/branch_s_right_down.tscn" id="9_1y2qt"]
 [ext_resource type="PackedScene" uid="uid://c5rajoy52ql37" path="res://levels/background/branch_s_left_up.tscn" id="10_jkkqd"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="11_tteef"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="12_vurn3"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="12_vurn3"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="13_oa2nm"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="13_ve1ag"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="14_1oyhl"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="17_ibxhx"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="18_4nqsc"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="19_vvgk1"]
+
 
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck7js"]

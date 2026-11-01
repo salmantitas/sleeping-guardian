@@ -12,8 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://c5rajoy52ql37" path="res://levels/background/branch_s_left_up.tscn" id="6_mn03y"]
 [ext_resource type="PackedScene" uid="uid://dhtvo2e5wfdfq" path="res://levels/background/branch_s_right_down.tscn" id="7_df4qo"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_t0en4"]
-[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner.tscn" id="10_fb5qy"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="10_fb5qy"]
 [ext_resource type="Script" uid="uid://dtjo3k0gvjywq" path="res://general/quest_items/quest_item_show.gd" id="11_ijtt1"]
+
 
 [node name="Forest06Tiles" type="Node2D" unique_id=1593090514]
 

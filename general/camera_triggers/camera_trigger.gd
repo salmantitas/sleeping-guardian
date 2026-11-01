@@ -4,11 +4,13 @@
 class_name CameraTrigger
 extends Node2D
 
+const NULL_VECTOR : Vector2 = Vector2(-1000,-1000)
+
 @export var zoom_left : float = 1
 @export var zoom_right : float = 2
 @export var horizontal : bool = true
 
-@export var camera_offset : Vector2 = Vector2(0,0)
+@export var camera_offset : Vector2 = NULL_VECTOR
 @export var reset_offset_on_exit : bool = true
 
 var original_offset : Vector2 = Vector2(0,0)
