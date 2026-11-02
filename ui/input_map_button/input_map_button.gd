@@ -7,7 +7,7 @@ extends Button
 func _ready() -> void:
 	toggle_mode = true
 	_toggled(false)
-	DefaultControlScheme.default_restored.connect(_on_default_restored)
+	ControlMapping.default_restored.connect(_on_default_restored)
 
 func _toggled(toggled_on: bool) -> void:
 	if !action or !InputMap.has_action(action):

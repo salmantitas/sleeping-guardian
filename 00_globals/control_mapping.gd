@@ -51,13 +51,13 @@ func remap_control(action : String, event_string : String) -> void:
 	var action_events_list = InputMap.action_get_events(action)
 	InputMap.action_erase_event(action, action_events_list[0])
 	
-	var event : InputEvent = DefaultControlScheme.string_to_input_event(event_string)
+	var event : InputEvent = ControlMapping.string_to_input_event(event_string)
 	InputMap.action_add_event(action, event)
 	
 func reset_to_default() -> void:
-	for action : String in DefaultControlScheme.actions_list:
-		var event_string : String = DefaultControlScheme.default_mapping.get(action)
+	for action : String in ControlMapping.actions_list:
+		var event_string : String = ControlMapping.default_mapping.get(action)
 		
-		DefaultControlScheme.remap_control(action, event_string)
+		ControlMapping.remap_control(action, event_string)
 
 	default_restored.emit()

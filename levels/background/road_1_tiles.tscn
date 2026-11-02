@@ -138,7 +138,6 @@ color = Color(0.2, 0.20999995, 0.4, 1)
 position = Vector2(16, 261)
 starting_zoom = 2.0
 camera_offset = Vector2(0, -48)
-quest = 10
 show_quest_popup = false
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=549079843]
@@ -167,6 +166,13 @@ position = Vector2(478, 212)
 hint = "jump higher"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tutorials/TutorialBoxJump2" unique_id=309581993]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="TutorialBoxPause" parent="Tutorials" unique_id=1131734864 instance=ExtResource("8_2shqc")]
+position = Vector2(637, 180)
+hint = "pause"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tutorials/TutorialBoxPause" unique_id=1594399655]
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="CameraTrigger" parent="." unique_id=2018023214 instance=ExtResource("2_m7enj")]

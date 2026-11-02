@@ -8,7 +8,7 @@ func _ready() -> void:
 	reset_button.pressed.connect(_reset_to_default)
 	
 func _reset_to_default() -> void:
-	DefaultControlScheme.reset_to_default()
+	ControlMapping.reset_to_default()
 	
 func show_menu() -> void:
 	show()

@@ -24,6 +24,7 @@ func setup_quests() -> void:
 	
 	var description1 : String = ""
 	var quest_not_started : int = 0
+	var quest_road_1_find_camp : int = 1
 	var quest_camp_sleep : int = 1
 	var quest_camp_spoken_to_villager : int = 2
 	var quest_road_started : int = 10
@@ -38,7 +39,8 @@ func setup_quests() -> void:
 	
 	main_quests = {
 		quest_not_started: description1,
-		quest_camp_sleep: "Go to sleep",
+		quest_road_1_find_camp: "Find a spot to camp",
+		#quest_camp_sleep: "Go to sleep",
 		quest_camp_spoken_to_villager: "Go to sleep",
 		quest_road_started: "Lead the travelers to safety",
 		quest_forest_blocked: "Find a way into the forest",

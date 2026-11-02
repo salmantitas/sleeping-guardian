@@ -5,12 +5,13 @@ extends Control
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const HINT_MAP : Dictionary = {
-	"movement" : "ARROW KEYS",
-	"jump" : "Z",
-	"jump higher" : "Z",
-	"crouch" : "Crouch",
-	"drop down" : "Drop Down",
-	"attack" : "Attack",
+	"movement" : ["left", "right"],
+	"jump" : ["jump"],
+	"jump higher" : ["jump"],
+	"crouch" : ["down"],
+	"drop down" : ["down"],
+	"attack" : ["attack"],
+	"pause" : ["pause"]
 }
 
 func _ready() -> void:
@@ -23,7 +24,12 @@ func _on_hint_changed( hint : String):
 	else:
 		animation_player.play("show")
 		var input_type : String = "Press "
-		var keys : String = HINT_MAP.get(hint.to_lower(), "")
+		var hint_map_value : Array = HINT_MAP.get(hint.to_lower(), [""])
+		var keys : String = ControlMapping.get_button_map(hint_map_value[0])
+		
+		for i in range(1, hint_map_value.size()):
+			keys += str(" / ", ControlMapping.get_button_map(hint_map_value[i]))
+		 
 		var preposition : String = " to"
 		
 		if hint == "movement":

@@ -49,6 +49,8 @@ shape = SubResource("RectangleShape2D_gkwh7")
 
 [node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("7_ixw3g")]
 position = Vector2(-13, -327)
+next_quest_index = 1
+show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1668245101]
 script = ExtResource("11_yjfpi")

@@ -142,8 +142,8 @@ func save_configuration() -> void:
 	config.set_value("audio", "sfx", AudioServer.get_bus_volume_linear(3))
 	config.set_value("audio", "ui", AudioServer.get_bus_volume_linear(4))
 	
-	for action : String in DefaultControlScheme.actions_list:
-		config.set_value("controls", action, DefaultControlScheme.get_button_map(action))
+	for action : String in ControlMapping.actions_list:
+		config.set_value("controls", action, ControlMapping.get_button_map(action))
 	
 	config.save( CONFIG_FILE_PATH )
 
@@ -161,6 +161,6 @@ func load_configuration() -> void:
 	AudioServer.set_bus_volume_linear(3, config.get_value("audio", "sfx", 0.4))
 	AudioServer.set_bus_volume_linear(4, config.get_value("audio", "ui", 0.2))
 	
-	for action in DefaultControlScheme.actions_list:
-		var event_string : String = config.get_value("controls", action, DefaultControlScheme.default_mapping.get(action))
-		DefaultControlScheme.remap_control(action, event_string)
+	for action in ControlMapping.actions_list:
+		var event_string : String = config.get_value("controls", action, ControlMapping.default_mapping.get(action))
+		ControlMapping.remap_control(action, event_string)
