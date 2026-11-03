@@ -22,12 +22,14 @@ func _ready() -> void:
 
 func setup_quests() -> void:
 	
-	var description1 : String = ""
 	var quest_not_started : int = 0
 	var quest_road_1_find_camp : int = 1
-	var quest_camp_sleep : int = 1
-	var quest_camp_spoken_to_villager : int = 2
-	var quest_road_started : int = 10
+	var quest_camp_1_start : int = 10
+	var quest_camp_1_sleep : int = 11
+	var quest_camp_1_villager_1 : int = 12
+	var quest_camp_1_villager_2 : int = 13	
+	var quest_road_2_started : int = 20
+	
 	var quest_forest_blocked : int = 30
 	var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
@@ -38,11 +40,14 @@ func setup_quests() -> void:
 	var quest_defeat_boss_1 : int = 100
 	
 	main_quests = {
-		quest_not_started: description1,
+		quest_not_started: "",
 		quest_road_1_find_camp: "Find a spot to camp",
-		#quest_camp_sleep: "Go to sleep",
-		quest_camp_spoken_to_villager: "Go to sleep",
-		quest_road_started: "Lead the travelers to safety",
+		quest_camp_1_start: "",
+		quest_camp_1_sleep: "Go to sleep or talk to the travelers",
+		quest_camp_1_villager_1: "Go to sleep",
+		quest_camp_1_villager_2: "",
+		#quest_camp_spoken_to_villager: "",
+		quest_road_2_started: "Lead the travelers to safety",
 		quest_forest_blocked: "Find a way into the forest",
 		quest_got_across: "Go to the forest",
 		quest_explore_forest : "Explore the forest",
@@ -83,7 +88,7 @@ func _on_quest_completed_animation(_name : String, next_quest : int, show_popup 
 	animation_player.animation_finished.disconnect(_on_quest_completed_animation)
 
 func get_current_quest_text() -> String:
-	#if main_quest_index == MAIN_QUEST_NOT_STARTED:
-		#return ""
+	if main_quest_index == MAIN_QUEST_NOT_STARTED:
+		return ""
 	
 	return main_quests.get(main_quest_index)

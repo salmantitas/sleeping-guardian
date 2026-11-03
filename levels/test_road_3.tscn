@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bbvqeaiygol5c"]
+
+[ext_resource type="PackedScene" uid="uid://bml3q3h2le0lt" path="res://levels/background/road_2_tiles.tscn" id="1_4murs"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_lcfjm"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_hqdbb"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_nf7ci"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="5_psnf1"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_x4lyo"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_rxbpt"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_58ls5"]
+[ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="9_uoc3d"]
+[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="10_bhff4"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="11_keci3"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_je8wy"]
+[ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="13_xjerb"]
+[ext_resource type="PackedScene" uid="uid://bdi7rfj6a7c3i" path="res://enemies/enemy_bandit/enemy_bandit.tscn" id="14_vw18r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 32)
+
+[node name="TestRoad2" type="Node2D" unique_id=1029720771]
+
+[node name="Road2Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_4murs")]
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("2_lcfjm")]
+position = Vector2(1018, 191)
+npc_resource = ExtResource("3_hqdbb")
+
+[node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("4_nf7ci")]
+position = Vector2(1000, 191)
+npc_resource = ExtResource("5_psnf1")
+
+[node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_x4lyo")]
+position = Vector2(1041, 183)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("7_rxbpt")]
+position = Vector2(-13, -327)
+
+[node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1668245101]
+script = ExtResource("8_58ls5")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayer" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=240411631]
+position = Vector2(1081, 186)
+script = ExtResource("9_uoc3d")
+anim_name = "run"
+timing_method = 1
+metadata/_custom_type_script = "uid://mb6joqmkdgrg"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1862445630 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(1037, 186)
+script = ExtResource("10_bhff4")
+timing_method = 1
+object_to_move = NodePath("../../../../NPCs/Villager")
+animation_speed_factor = 90.0
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1045310659 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(1060, 186)
+script = ExtResource("10_bhff4")
+timing_method = 1
+object_to_move = NodePath("../../../../NPCs/Bluebell")
+animation_speed_factor = 90.0
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=92413268]
+script = ExtResource("11_keci3")
+text = "Stay here and remain hidden."
+npc_info = ExtResource("12_je8wy")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1979141907]
+script = ExtResource("11_keci3")
+text = "I'm going to scout out the area in front."
+npc_info = ExtResource("12_je8wy")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="QuestEnemies" type="Node2D" parent="." unique_id=1320135393]
+script = ExtResource("13_xjerb")
+
+[node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_vw18r")]
+position = Vector2(1275, 198)
+
+[node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("7_rxbpt")]
+
+[node name="DialogueText" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=98987608]
+script = ExtResource("11_keci3")
+text = "He really is dead..."
+npc_info = ExtResource("12_je8wy")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1235998389]
+script = ExtResource("11_keci3")
+text = "No, there's no time for that."
+npc_info = ExtResource("12_je8wy")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1182210082]
+script = ExtResource("11_keci3")
+text = "Get it together."
+npc_info = ExtResource("12_je8wy")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"

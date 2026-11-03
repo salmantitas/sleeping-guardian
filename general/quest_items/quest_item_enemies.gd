@@ -16,6 +16,12 @@ func _ready() -> void:
 	child_entered_tree.connect( _on_enemy_added )
 	
 	for c in get_children():
+		_on_enemy_added(c)
+		#if c is Enemy:
+			#c.was_killed.connect(_enemy_killed.bind(c) )
+			#count += 1
+	
+	for c in get_children():
 		if c is DialogueInteractions:
 			dialogue = c
 			#if c.quest_prerequisites[0] > -1:
@@ -34,10 +40,11 @@ func _enemy_killed(enemy : Enemy) -> void:
 		if next_quest_index != -1:
 			QuestManager.complete_quest(next_quest_index, show_quest_popup)
 			
-			await enemy.animation.animation_finished
+			
 			
 			#for i in wait_frames:
 				#await get_tree().process_frame
 			
-			if dialogue:
-				dialogue._player_interacted("")
+		if dialogue:
+			await enemy.animation.animation_finished
+			dialogue._player_interacted("")

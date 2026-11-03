@@ -1,7 +1,7 @@
 class_name PauseMenu
 extends CanvasLayer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var quest_label: Label = $Control/QuestLabel
+@onready var quest_label: RichTextLabel = %QuestLabel
 
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton

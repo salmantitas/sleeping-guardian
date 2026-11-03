@@ -6,12 +6,12 @@
 
 [node name="BackgroundRoad" type="Node2D" unique_id=2005966681]
 
-[node name="ParallaxLayer01" type="Parallax2D" parent="." unique_id=79839546]
+[node name="ParallaxLayer01" type="Parallax2D" parent="." unique_id=507549560]
 scroll_scale = Vector2(0.01, 1)
 repeat_size = Vector2(480, 270)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer01" unique_id=44208812]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer01" unique_id=1335612143]
 texture = ExtResource("1_53sfv")
 vframes = 10
 
@@ -20,160 +20,157 @@ repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer02" type="Parallax2D" parent="." unique_id=1921673288]
-scroll_scale = Vector2(0.02, 0.02)
+[node name="ParallaxLayer02" type="Parallax2D" parent="." unique_id=1834632415]
+scroll_scale = Vector2(0.02, 1)
 repeat_size = Vector2(480, 0)
 autoscroll = Vector2(0.2, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=1564909254]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=1202334136]
 texture = ExtResource("3_vs0sc")
 vframes = 3
 
-[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer02" unique_id=2007825376]
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer02" unique_id=1145943072]
 position = Vector2(196, 10)
 texture = ExtResource("3_vs0sc")
 vframes = 3
 frame = 1
 
-[node name="Sprite2D3" type="Sprite2D" parent="ParallaxLayer02" unique_id=1381098243]
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxLayer02" unique_id=2005634475]
 position = Vector2(280, 37)
 texture = ExtResource("3_vs0sc")
 vframes = 3
 frame = 2
 
-[node name="ParallaxFog" parent="ParallaxLayer02" unique_id=329644787 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer02" unique_id=1001457020 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer03" type="Parallax2D" parent="." unique_id=290156261]
-scroll_scale = Vector2(0.03, 0.03)
+[node name="ParallaxLayer03" type="Parallax2D" parent="." unique_id=455732774]
+scroll_scale = Vector2(0.03, 1)
 repeat_size = Vector2(480, 0)
 autoscroll = Vector2(0.3, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer03" unique_id=913925534]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer03" unique_id=412231793]
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 1
 
-[node name="ParallaxFog" parent="ParallaxLayer03" unique_id=59968925 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer03" unique_id=1920525345 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer04" type="Parallax2D" parent="." unique_id=2076331213]
-scroll_scale = Vector2(0.04, 0.04)
+[node name="ParallaxLayer04" type="Parallax2D" parent="." unique_id=1780808224]
+scroll_scale = Vector2(0.04, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04" unique_id=1639946315]
-position = Vector2(40, -24)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04" unique_id=235373315]
+position = Vector2(40, 0)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 2
 
-[node name="ParallaxFog" parent="ParallaxLayer04" unique_id=1437413295 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer04" unique_id=2138625169 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer05" type="Parallax2D" parent="." unique_id=2019535394]
-scroll_scale = Vector2(0.05, 0.05)
+[node name="ParallaxLayer05" type="Parallax2D" parent="." unique_id=1697072675]
+scroll_scale = Vector2(0.05, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer05" unique_id=2059377175]
-position = Vector2(48, -32)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer05" unique_id=1892218161]
+position = Vector2(48, 0)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 3
 
-[node name="ParallaxFog" parent="ParallaxLayer05" unique_id=1026723078 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer05" unique_id=568329029 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer06" type="Parallax2D" parent="." unique_id=1942484217]
-scroll_scale = Vector2(0.06, 0.06)
+[node name="ParallaxLayer06" type="Parallax2D" parent="." unique_id=1701789779]
+scroll_scale = Vector2(0.06, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer06" unique_id=1080056652]
-position = Vector2(0, -24)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer06" unique_id=618060710]
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 4
 
-[node name="ParallaxFog" parent="ParallaxLayer06" unique_id=688694746 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer06" unique_id=2134357719 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer07" type="Parallax2D" parent="." unique_id=1956491220]
-scroll_scale = Vector2(0.07, 0.07)
+[node name="ParallaxLayer07" type="Parallax2D" parent="." unique_id=380680917]
+scroll_scale = Vector2(0.07, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer07" unique_id=1844427148]
-position = Vector2(96, -32)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer07" unique_id=1723037080]
+position = Vector2(96, 0)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 5
 
-[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer07" unique_id=576023072]
-position = Vector2(96, -32)
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer07" unique_id=1444934371]
+position = Vector2(96, 0)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 6
 
-[node name="ParallaxFog" parent="ParallaxLayer07" unique_id=904851883 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer07" unique_id=1031588875 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer30" type="Parallax2D" parent="." unique_id=1520475399]
-scroll_scale = Vector2(0.3, 0.3)
-scroll_offset = Vector2(0, -8)
+[node name="ParallaxLayer30" type="Parallax2D" parent="." unique_id=2037599274]
+scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer30" unique_id=2766531]
-position = Vector2(0, -16)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer30" unique_id=945945564]
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 7
 
-[node name="ParallaxFog" parent="ParallaxLayer30" unique_id=1923036639 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer30" unique_id=264683803 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer60" type="Parallax2D" parent="." unique_id=47278094]
-scroll_scale = Vector2(0.6, 0.6)
+[node name="ParallaxLayer60" type="Parallax2D" parent="." unique_id=107010650]
+scroll_scale = Vector2(0.6, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer60" unique_id=1974739929]
-position = Vector2(0, -24)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer60" unique_id=727659298]
+position = Vector2(0, -8)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 8
 
-[node name="ParallaxFog" parent="ParallaxLayer60" unique_id=1495459492 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer60" unique_id=379228455 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxLayer80" type="Parallax2D" parent="." unique_id=1010149652]
-scroll_scale = Vector2(0.8, 0.8)
+[node name="ParallaxLayer80" type="Parallax2D" parent="." unique_id=657621914]
+scroll_scale = Vector2(0.8, 1)
 repeat_size = Vector2(480, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer80" unique_id=994848461]
-position = Vector2(0, -15)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer80" unique_id=1942486071]
+position = Vector2(0, -11)
 texture = ExtResource("1_53sfv")
 vframes = 10
 frame = 9
 
-[node name="ParallaxFog" parent="ParallaxLayer80" unique_id=1835487349 instance=ExtResource("2_ivfg7")]
+[node name="ParallaxFog" parent="ParallaxLayer80" unique_id=1784911694 instance=ExtResource("2_ivfg7")]
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true

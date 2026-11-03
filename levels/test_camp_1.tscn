@@ -91,31 +91,137 @@ _data = {
 
 [node name="PlayerSpawner" parent="CampTiles" index="5" unique_id=532627325]
 starting_zoom = 1.0
+quest = 10
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("2_hl1wg")]
-position = Vector2(55, 260)
+position = Vector2(714, 197)
 
 [node name="DialogueInteractions" parent="NPCs/Mother" unique_id=684919507 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([10])
+next_quest_index = 11
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1273442636]
 script = ExtResource("4_exjoe")
-text = "Why are you still up?"
+text = "Enjoying the camp, kiddo?"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=9796895]
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1156271889]
 script = ExtResource("4_exjoe")
-text = "You're supposed to be on watch in 4 hours."
+text = "It's the best part of being a mercenary"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=9796895]
+script = ExtResource("4_exjoe")
+text = "I thought the best part was fighting, but sure."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=489402678]
+script = ExtResource("4_exjoe")
+text = "Better than the road, I guess."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=304308126]
+script = ExtResource("4_exjoe")
+text = "No need to be that eager, kiddo. Your time will come."
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1762297781]
+script = ExtResource("4_exjoe")
+text = "While we're here, why don't you go talk to the travelers?"
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1438550736]
+script = ExtResource("4_exjoe")
+text = "I guess I could."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=921886050]
+script = ExtResource("4_exjoe")
+text = "Just don't stay up too late. You're on watch in four hours."
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1450992976]
+script = ExtResource("4_exjoe")
+text = "Oh, joy."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1165499422 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([12])
+next_quest_index = 13
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=2130211654]
+script = ExtResource("4_exjoe")
+text = "Enjoying the camp, kiddo?"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1202026370]
+script = ExtResource("4_exjoe")
+text = "It's the best part of being a mercenary"
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1549820639]
+script = ExtResource("4_exjoe")
+text = "I thought the best part was fighting, but sure."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1931394620]
+script = ExtResource("4_exjoe")
+text = "Better than the road, I guess."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1909228477]
+script = ExtResource("4_exjoe")
+text = "No need to be that eager, kiddo. Your time will come."
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=35684644]
+script = ExtResource("4_exjoe")
+text = "I'm glad you're talking to the travelers."
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=426688308]
+script = ExtResource("4_exjoe")
+text = "Just don't stay up too late. You're on watch in four hours."
+npc_info = ExtResource("12_xj6s3")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=331408083]
+script = ExtResource("4_exjoe")
+text = "Oh, joy."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions3" parent="NPCs/Mother" unique_id=1568531805 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([11, 13])
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions3" unique_id=1730893291]
+script = ExtResource("4_exjoe")
+text = "Don't stay up too late."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("5_iokfh")]
-position = Vector2(289, 260)
+position = Vector2(824, 197)
 npc_resource = ExtResource("6_twr7e")
 
 [node name="DialogueInteractions" parent="NPCs/Bluebell" unique_id=1706726582 instance=ExtResource("3_m8nf7")]
 position = Vector2(-2, 0)
+quest_prerequisites = Array[int]([10, 11])
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1894586605]
@@ -127,93 +233,263 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 [node name="DialogueText2" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1160453026]
 script = ExtResource("4_exjoe")
 text = "*silence*"
+npc_info = ExtResource("20_0wf62")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1622145211]
+script = ExtResource("4_exjoe")
+text = "Long day?"
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1409138146]
+script = ExtResource("4_exjoe")
+text = "*silence*"
+npc_info = ExtResource("20_0wf62")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1977212045]
+script = ExtResource("4_exjoe")
+text = "Okay."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="NPCs/Bluebell" unique_id=1085724225 instance=ExtResource("3_m8nf7")]
+position = Vector2(-2, 0)
+quest_prerequisites = Array[int]([12, 13])
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="NPCs/Bluebell/DialogueInteractions2" unique_id=1204075070]
+script = ExtResource("4_exjoe")
+text = "Umm... hello..."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Bluebell/DialogueInteractions2" unique_id=568481533]
+script = ExtResource("4_exjoe")
+text = "*silence*"
 npc_info = ExtResource("6_twr7e")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_hl1wg")]
-position = Vector2(335, 260)
+position = Vector2(870, 197)
 npc_resource = ExtResource("8_k8q7o")
 
-[node name="DialogueInteractions" parent="NPCs/Villager" unique_id=546460706 instance=ExtResource("3_m8nf7")]
-quest_prerequisites = Array[int]([1])
-next_quest_index = 2
+[node name="DialogueInteractions" parent="NPCs/Villager" unique_id=1494121219 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([10])
+next_quest_index = 12
 show_quest_popup = false
 
-[node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=316863856]
+[node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=2139686009]
+script = ExtResource("4_exjoe")
+text = "Hello. You're the mercenary's son, right?"
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=803202947]
+script = ExtResource("4_exjoe")
+text = "That's right."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1671916039]
+script = ExtResource("4_exjoe")
+text = "We didn't get a chance to talk earlier."
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1105706765]
+script = ExtResource("4_exjoe")
+text = "Thank you for taking on our request."
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=465113236]
+script = ExtResource("4_exjoe")
+text = "No problem."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=8608608]
+script = ExtResource("4_exjoe")
+text = "This is my daughter. She's not very talkative."
+npc_info = ExtResource("8_k8q7o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=223748978]
+script = ExtResource("4_exjoe")
+text = "Go on, introduce yourself."
+npc_info = ExtResource("8_k8q7o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=502648293]
+script = ExtResource("4_exjoe")
+text = "Bluebell."
+npc_info = ExtResource("20_0wf62")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=768030893]
+script = ExtResource("4_exjoe")
+text = "... Nice to meet you. I'm [Player]"
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText10" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=894160718]
+script = ExtResource("4_exjoe")
+text = "Bluebell."
+npc_info = ExtResource("6_twr7e")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions2" parent="NPCs/Villager" unique_id=996983327 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([11])
+next_quest_index = 13
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1161332662]
+script = ExtResource("4_exjoe")
+text = "Hello. You're the mercenary's son, right?"
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1429427780]
+script = ExtResource("4_exjoe")
+text = "That's right."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1147062369]
+script = ExtResource("4_exjoe")
+text = "We didn't get a chance to talk earlier."
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=697122469]
+script = ExtResource("4_exjoe")
+text = "Thank you for taking on our request."
+npc_info = ExtResource("9_33f7g")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1961190129]
+script = ExtResource("4_exjoe")
+text = "No problem."
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1248111810]
+script = ExtResource("4_exjoe")
+text = "This is my daughter. She's not very talkative."
+npc_info = ExtResource("8_k8q7o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=896007193]
+script = ExtResource("4_exjoe")
+text = "Go on, introduce yourself."
+npc_info = ExtResource("8_k8q7o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=317679680]
+script = ExtResource("4_exjoe")
+text = "Bluebell."
+npc_info = ExtResource("20_0wf62")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=631210116]
+script = ExtResource("4_exjoe")
+text = "... Nice to meet you. I'm [Player]"
+npc_info = ExtResource("7_1magd")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText10" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1889840613]
+script = ExtResource("4_exjoe")
+text = "Bluebell."
+npc_info = ExtResource("6_twr7e")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueInteractions3" parent="NPCs/Villager" unique_id=546460706 instance=ExtResource("3_m8nf7")]
+quest_prerequisites = Array[int]([13])
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=316863856]
 script = ExtResource("4_exjoe")
 text = "Yes?"
 npc_info = ExtResource("9_33f7g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=609177969]
+[node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=609177969]
 script = ExtResource("4_exjoe")
 text = "I had a question, if you don't mind me asking."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1416367708]
+[node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1416367708]
 script = ExtResource("4_exjoe")
 text = "Of course!"
 npc_info = ExtResource("9_33f7g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1109794362]
+[node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1109794362]
 script = ExtResource("4_exjoe")
 text = "Why did you leave your village?"
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=635457582]
+[node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=635457582]
 script = ExtResource("4_exjoe")
 text = "Well..."
 npc_info = ExtResource("9_33f7g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText13" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1085049647]
+[node name="DialogueText13" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1085049647]
 script = ExtResource("4_exjoe")
 text = "I'm sorry if I'm prying. You don't need to tell me."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText14" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=787020900]
+[node name="DialogueText14" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=787020900]
 script = ExtResource("4_exjoe")
 text = "It's fine."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText16" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1956670793]
+[node name="DialogueText16" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1956670793]
 script = ExtResource("4_exjoe")
-text = "Denizens of my previous villager were wary of Bluebell."
+text = "We had to leave."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=837028508]
+[node name="DialogueText17" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1788035023]
+script = ExtResource("4_exjoe")
+text = "People from my village were wary of Bluebell."
+npc_info = ExtResource("8_k8q7o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=837028508]
 script = ExtResource("4_exjoe")
 text = "I see. I think you'll like our village a lot more."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=785982060]
+[node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=785982060]
 script = ExtResource("4_exjoe")
 text = "The people are very nice!"
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText15" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1073141149]
+[node name="DialogueText15" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1073141149]
 script = ExtResource("4_exjoe")
 text = "I'm looking forward to it."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("19_b7bho")]
-position = Vector2(253, 246)
+position = Vector2(779, 181)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("3_m8nf7")]
 position = Vector2(-13, -327)
-next_quest_index = 1
+next_quest_index = 10
 show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1143931168]
@@ -225,101 +501,46 @@ script = ExtResource("15_k87ld")
 zoom_duration = 2.0
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
-[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=92413268]
-script = ExtResource("4_exjoe")
-text = "So... long day?"
-npc_info = ExtResource("7_1magd")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="IntroCutsceneTrigger2" parent="." unique_id=1663972647 instance=ExtResource("19_b7bho")]
+position = Vector2(583, 63)
 
-[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=349837360]
-script = ExtResource("4_exjoe")
-text = "* silence *"
-npc_info = ExtResource("20_0wf62")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger2" unique_id=630803478]
+shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1364508993]
-script = ExtResource("4_exjoe")
-text = "It's my first time on the road."
-npc_info = ExtResource("7_1magd")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="DialogueInteractions" parent="IntroCutsceneTrigger2" unique_id=177577823 instance=ExtResource("3_m8nf7")]
+position = Vector2(-13, -327)
+next_quest_index = 1
+show_quest_popup = false
 
-[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=587446748]
-script = ExtResource("4_exjoe")
-text = "* silence *"
-npc_info = ExtResource("20_0wf62")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=453116746]
-script = ExtResource("4_exjoe")
-text = "Right. Good talk."
-npc_info = ExtResource("7_1magd")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=790248286]
-script = ExtResource("4_exjoe")
-text = "Sorry, my daughter's not very talkative."
-npc_info = ExtResource("8_k8q7o")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=105226024]
-script = ExtResource("4_exjoe")
-text = "My bad."
-npc_info = ExtResource("7_1magd")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=999695158]
-script = ExtResource("4_exjoe")
-text = "Not at all! I'd love for her to have friends her age. "
-npc_info = ExtResource("8_k8q7o")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText26" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1024235871]
-script = ExtResource("4_exjoe")
-text = "Go on, introduce yourself."
-npc_info = ExtResource("8_k8q7o")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText27" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=689036613]
-script = ExtResource("4_exjoe")
-text = "Bluebell."
-npc_info = ExtResource("6_twr7e")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText28" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=717354026]
-script = ExtResource("4_exjoe")
-text = "... Nice to meet you. I'm [Player]"
-npc_info = ExtResource("7_1magd")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText13" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1734839676]
+[node name="DialogueText13" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1620438240]
 script = ExtResource("4_exjoe")
 text = "How are you related to the mercenary?"
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1409791645]
+[node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=2011555256]
 script = ExtResource("4_exjoe")
 text = "She's my mother."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText10" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=691976327]
+[node name="DialogueText10" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1485662101]
 script = ExtResource("4_exjoe")
 text = "That's nice. Are you enjoying adventuring with your mother?"
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1113097444]
+[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=174869397]
 script = ExtResource("4_exjoe")
 text = "Not at all! We've just been walking between towns!"
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=666598474]
+[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=889318164]
 script = ExtResource("10_2y8is")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=973030281 node_paths=PackedStringArray("object_to_move")]
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger2/DialogueInteractions/DialogueCutscene2" unique_id=216937073 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(142, 248)
 script = ExtResource("11_5p43r")
 object_to_move = NodePath("../../../../NPCs/Mother")
@@ -327,7 +548,7 @@ move_duration = 0.1
 anim_name = "run"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=891794383 node_paths=PackedStringArray("object_to_move")]
+[node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger2/DialogueInteractions/DialogueCutscene2" unique_id=1895031764 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(222, 248)
 script = ExtResource("11_5p43r")
 timing_method = 1
@@ -336,83 +557,83 @@ move_duration = 0.1
 anim_name = "run"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=401495326]
+[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1885579257]
 script = ExtResource("4_exjoe")
 text = "And that's what most of adventuring is."
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText14" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1917350132]
+[node name="DialogueText14" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=103534151]
 script = ExtResource("4_exjoe")
 text = "Don't say I didn't want you!"
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText15" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1674034845]
+[node name="DialogueText15" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1024759594]
 script = ExtResource("4_exjoe")
 text = "I thought you were exaggerating."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText16" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2119605183]
+[node name="DialogueText16" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1441250608]
 script = ExtResource("4_exjoe")
 text = "Let this be a lesson, young man!"
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText19" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1536787074]
+[node name="DialogueText19" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1331316911]
 script = ExtResource("4_exjoe")
 text = "And how are you two doing?"
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText20" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1731590217]
+[node name="DialogueText20" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=264126838]
 script = ExtResource("4_exjoe")
 text = "We are well. I cannot thank you enough for accompanying us."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText21" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1095674902]
+[node name="DialogueText21" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=2019976302]
 script = ExtResource("4_exjoe")
 text = "Please, none of that! I'm just doing my job."
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText22" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=969037432]
+[node name="DialogueText22" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1104668054]
 script = ExtResource("4_exjoe")
 text = "Yet, I'm eternally grateful."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText23" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1108736872]
+[node name="DialogueText23" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1931464791]
 script = ExtResource("4_exjoe")
 text = "Without your help, we would still be stuck there."
 npc_info = ExtResource("8_k8q7o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText17" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1131604587]
+[node name="DialogueText17" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=181198193]
 script = ExtResource("4_exjoe")
 text = "Thank me when we get to the destination..."
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText24" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1975997943]
+[node name="DialogueText24" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=358562706]
 script = ExtResource("4_exjoe")
 text = "Anyway, I'll stay on watch."
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText18" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1973365208]
+[node name="DialogueText18" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=498725377]
 script = ExtResource("4_exjoe")
 text = "Don't stay up too long, we're waking up early."
 npc_info = ExtResource("12_xj6s3")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=453632772]
+[node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=25180361]
 script = ExtResource("10_2y8is")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=438157052 node_paths=PackedStringArray("object_to_move")]
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger2/DialogueInteractions/DialogueCutscene3" unique_id=438945011 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(376, 248)
 script = ExtResource("11_5p43r")
 timing_method = 1
@@ -421,7 +642,7 @@ move_duration = 0.1
 anim_name = "run"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=105434817 node_paths=PackedStringArray("object_to_move")]
+[node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger2/DialogueInteractions/DialogueCutscene3" unique_id=77656560 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(399, 248)
 script = ExtResource("11_5p43r")
 timing_method = 2
@@ -430,13 +651,13 @@ move_duration = 0.1
 anim_name = "run"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="DialogueText25" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2123904192]
+[node name="DialogueText25" type="Node" parent="IntroCutsceneTrigger2/DialogueInteractions" unique_id=1004244575]
 script = ExtResource("4_exjoe")
 text = "She gets embarassed when people thank her."
 npc_info = ExtResource("7_1magd")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="NPCActionTrigger" parent="." unique_id=1663972647 node_paths=PackedStringArray("npc") instance=ExtResource("23_ol5hc")]
+[node name="NPCActionTrigger" parent="." unique_id=1937291791 node_paths=PackedStringArray("npc") instance=ExtResource("23_ol5hc")]
 position = Vector2(460, 247)
 npc = NodePath("../NPCs/Mother")
 
@@ -449,7 +670,8 @@ face_left = false
 metadata/_custom_type_script = "uid://cpptrdidok2dy"
 
 [node name="EndLevel" parent="." unique_id=14597112 instance=ExtResource("3_m8nf7")]
-position = Vector2(215, 260)
+position = Vector2(770, 197)
+quest_prerequisites = Array[int]([11, 13])
 show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="EndLevel" unique_id=2088478409]

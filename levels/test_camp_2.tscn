@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="8_mr5jq"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="10_88sqd"]
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="12_3yedt"]
+[ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="12_adgh4"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="12_jn6ei"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="18_3m8mq"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="19_2ga3t"]
@@ -90,24 +91,23 @@ radius = 0.5
 color = Color(0.0627451, 0.06666667, 0.15294118, 1)
 
 [node name="PlayerSpawner" parent="CampTiles" index="5" unique_id=532627325]
-position = Vector2(222, 261)
 quest = 2
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("2_ilal4")]
-position = Vector2(253, 260)
+position = Vector2(774, 196)
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("5_4eplu")]
-position = Vector2(289, 260)
+position = Vector2(810, 196)
 npc_resource = ExtResource("6_px33q")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_ilal4")]
-position = Vector2(303, 260)
+position = Vector2(824, 196)
 npc_resource = ExtResource("8_mr5jq")
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("19_2ga3t")]
-position = Vector2(217, 245)
+position = Vector2(771, 179)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_xrivr")
@@ -126,6 +126,15 @@ script = ExtResource("4_5nxju")
 text = "Hmm? Is it time already?"
 npc_info = ExtResource("7_a2kbj")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1709129259]
+script = ExtResource("10_88sqd")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1571553942]
+script = ExtResource("12_adgh4")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1364508993]
 script = ExtResource("4_5nxju")
@@ -203,7 +212,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=749026608]
 script = ExtResource("18_3m8mq")
-target_level = "uid://bi2mbc60g7htw"
+target_level = "uid://cfn8j1gtcnoki"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutsceneTrigger" unique_id=233635998]
