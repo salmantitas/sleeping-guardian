@@ -179,6 +179,9 @@ size = Vector2(9, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(14, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(96, 256)
+
 [node name="EnemyBandit" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_wvq5i")
@@ -236,9 +239,10 @@ debug_color = Color(0.7, 0, 0, 0.41960785)
 script = ExtResource("18_xro2w")
 metadata/_custom_type_script = "uid://beq7bxbv5bbf3"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerSensor" unique_id=395858455]
-position = Vector2(0, -8)
-polygon = PackedVector2Array(0, 0, 32, 16, 32, -16)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSensor" unique_id=1794528364]
+position = Vector2(48, -9)
+shape = SubResource("RectangleShape2D_b1lj4")
+debug_color = Color(0.7019608, 0.45882353, 0, 0.41960785)
 
 [node name="DecisionEngineAttack" type="Node" parent="." unique_id=1797294289]
 script = ExtResource("8_lfe4o")
@@ -276,7 +280,7 @@ metadata/_custom_type_script = "uid://xe6xngu23d61"
 [node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=629424008 node_paths=PackedStringArray("attack_area")]
 unique_name_in_owner = true
 script = ExtResource("16_eaoko")
-attack_range = 16.0
+attack_range = 0.0
 move_speed = 0.0
 attack_area = NodePath("../../AttackArea")
 cooldown = 2.0

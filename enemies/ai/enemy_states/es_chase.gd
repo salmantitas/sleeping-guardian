@@ -16,11 +16,17 @@ func exit() -> void:
 
 func physics_update( _delta : float ) -> void:
 	var dir : float = sign( blackboard.target.global_position.x - enemy.global_position.x )
-	enemy.change_direction(dir)
-	enemy.velocity.x = chase_speed * dir
+	if enemy.is_on_floor():
+		enemy.change_direction(dir)
+	enemy.velocity.x = chase_speed * blackboard.dir
 
 func can_enter() -> bool:
+	var range : float = attack_state.attack_range
+	
+	if attack_state.attack_area:
+		range += attack_state.attack_area.size.x
+	
 	if attack_state:
-		return blackboard.distance_to_x(enemy.global_position) > attack_state.attack_range
+		return blackboard.distance_to_x(enemy.global_position) > range
 	else:
 		return super()

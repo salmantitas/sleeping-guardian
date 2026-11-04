@@ -9,6 +9,7 @@ extends EnemyState
 @export var attack_sprite : Sprite2D
 
 func _ready() -> void:
+	
 	if attack_sprite:
 		attack_sprite.hide()
 
@@ -51,8 +52,15 @@ func start() -> void:
 		attack_area.flip(blackboard.dir)
 
 func can_enter() -> bool:
-	return blackboard.distance_to_x(enemy.global_position) <= attack_range and not on_cooldown
-
+	if on_cooldown:
+		return false
+	
+	if blackboard.distance_to_y(enemy.global_position) >= (attack_area.size.y + attack_range) :
+		return false
+	if blackboard.distance_to_x(enemy.global_position) >= (attack_area.size.x + attack_range):
+		return false
+	return true
+	
 func run_cooldown() -> void:
 	await get_tree().create_timer(cooldown).timeout
 	on_cooldown = false

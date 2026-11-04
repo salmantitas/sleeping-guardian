@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbvqeaiygol5c"]
 
-[ext_resource type="PackedScene" uid="uid://bml3q3h2le0lt" path="res://levels/background/road_2_tiles.tscn" id="1_4murs"]
+[ext_resource type="PackedScene" uid="uid://j4887co8c6va" path="res://levels/background/road_3_tiles.tscn" id="1_4murs"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_lcfjm"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_hqdbb"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_nf7ci"]
@@ -14,13 +14,14 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_je8wy"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="13_xjerb"]
 [ext_resource type="PackedScene" uid="uid://bdi7rfj6a7c3i" path="res://enemies/enemy_bandit/enemy_bandit.tscn" id="14_vw18r"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="15_lcfjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
 
-[node name="TestRoad2" type="Node2D" unique_id=1029720771]
+[node name="TestRoad3" type="Node2D" unique_id=1029720771]
 
-[node name="Road2Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_4murs")]
+[node name="Road3Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_4murs")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
@@ -85,24 +86,31 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 script = ExtResource("13_xjerb")
 
 [node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_vw18r")]
-position = Vector2(1275, 198)
+position = Vector2(1513, 198)
+face_left_on_start = true
+
+[node name="EnemyBandit2" parent="QuestEnemies" unique_id=141257149 instance=ExtResource("14_vw18r")]
+position = Vector2(1673, 198)
+face_left_on_start = true
+
+[node name="EnemyBandit3" parent="QuestEnemies" unique_id=946176593 instance=ExtResource("14_vw18r")]
+position = Vector2(1848, 131)
+face_left_on_start = true
+
+[node name="EnemyBandit4" parent="QuestEnemies" unique_id=1951252121 instance=ExtResource("14_vw18r")]
+position = Vector2(1915, 131)
+
+[node name="EnemyBandit5" parent="QuestEnemies" unique_id=146196506 instance=ExtResource("14_vw18r")]
+position = Vector2(2007, 196)
+face_left_on_start = true
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("7_rxbpt")]
 
-[node name="DialogueText" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=98987608]
-script = ExtResource("11_keci3")
-text = "He really is dead..."
-npc_info = ExtResource("12_je8wy")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="DialogueCutscene" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=517825203]
+script = ExtResource("8_58ls5")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="DialogueText2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1235998389]
-script = ExtResource("11_keci3")
-text = "No, there's no time for that."
-npc_info = ExtResource("12_je8wy")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText3" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1182210082]
-script = ExtResource("11_keci3")
-text = "Get it together."
-npc_info = ExtResource("12_je8wy")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=732299747]
+script = ExtResource("15_lcfjm")
+target_level = "uid://qpynyfmxbl51"
+metadata/_custom_type_script = "uid://byifdi5023ywa"

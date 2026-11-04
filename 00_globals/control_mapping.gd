@@ -24,7 +24,10 @@ func get_default_mapping() -> void:
 		
 func get_button_map(action : String, action_event_index : int = 0) -> String:
 	var text : String
-	var input : InputEvent = InputMap.action_get_events(action)[action_event_index]
+	var action_events : Array[InputEvent] = InputMap.action_get_events(action)
+	#print(action_events)
+	#print(action_events[0])
+	var input : InputEvent = action_events[action_event_index]
 	#if input is InputEventJoypadButton:
 		#if CONTROLLER_LABELS.has(input.button_index):
 			#text = CONTROLLER_LABELS.get(input.button_index)
@@ -60,4 +63,5 @@ func reset_to_default() -> void:
 		
 		ControlMapping.remap_control(action, event_string)
 
+	SaveManager.save_configuration()
 	default_restored.emit()

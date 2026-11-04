@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://bdi7rfj6a7c3i" path="res://enemies/enemy_bandit/enemy_bandit.tscn" id="13_2xe84"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="13_ibuav"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="15_4v7ot"]
+[ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="15_ccvvj"]
+[ext_resource type="AudioStream" uid="uid://cp7o85ouq2igm" path="res://assets/music/road_combat_theme.wav" id="16_ccvvj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -87,6 +89,7 @@ script = ExtResource("13_ibuav")
 
 [node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("13_2xe84")]
 position = Vector2(1275, 198)
+face_left_on_start = true
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("7_702py")]
 
@@ -95,6 +98,16 @@ script = ExtResource("11_dgopk")
 text = "He really is dead..."
 npc_info = ExtResource("12_t27bo")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=759148660]
+script = ExtResource("8_vwnhc")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=1497062814]
+script = ExtResource("15_ccvvj")
+track = ExtResource("16_ccvvj")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="DialogueText2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1235998389]
 script = ExtResource("11_dgopk")
@@ -108,11 +121,11 @@ text = "Get it together."
 npc_info = ExtResource("12_t27bo")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=759148660]
+[node name="DialogueCutscene2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1665951474]
 script = ExtResource("8_vwnhc")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=2034041616]
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=607007932]
 script = ExtResource("15_4v7ot")
 target_level = "uid://bbvqeaiygol5c"
 metadata/_custom_type_script = "uid://byifdi5023ywa"

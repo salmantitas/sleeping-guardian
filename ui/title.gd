@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const CHAPTER_DISPLAY : String = "uid://bhli2i0di8bvg"
 const CONTROLS_DISPLAY : String = "uid://c1rdk0074jxju"
+const TEST_ROAD_1 : String = "uid://bi2mbc60g7htw"
 
 @onready var start_button: Button = %StartButton
 @onready var load_button: Button = %LoadButton
@@ -106,7 +107,8 @@ func _on_back_button_pressed() -> void:
 func start_game(slot_num : int, chap_num : int = 1) -> void:
 	GameData.current_chapter = chap_num
 	QuestManager.main_quest_index = QuestManager.MAIN_QUEST_NOT_STARTED
-	SceneManager.transition_scene(CONTROLS_DISPLAY, "", Vector2.ZERO, "up")
+	#SceneManager.transition_scene(CONTROLS_DISPLAY, "", Vector2.ZERO, "up")
+	SceneManager.transition_scene(TEST_ROAD_1, "", Vector2.ZERO, "up")
 
 func load_game(slot_num : int) -> void:
 	SaveManager.load_game(slot_num)

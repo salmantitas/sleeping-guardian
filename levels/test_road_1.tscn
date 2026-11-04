@@ -26,7 +26,7 @@ size = Vector2(156, 65)
 [node name="RoadTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2w4o2")]
 
 [node name="CanvasModulate" parent="RoadTiles" index="4" unique_id=2047807925]
-color = Color(0.42745098, 0.18431373, 0.32156864, 1)
+color = Color(0.7, 0.308, 0.308, 1)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 

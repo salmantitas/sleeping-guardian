@@ -10,3 +10,12 @@ func start() -> void:
 	projectile.global_position = projectile_spawner.global_position
 	projectile.target = GameData.player.global_position
 	enemy.add_sibling(projectile)
+
+func can_enter() -> bool:
+	if on_cooldown:
+		return false
+	
+	if blackboard.distance_to_y(enemy.global_position) >= attack_range :
+		return false
+	
+	return true

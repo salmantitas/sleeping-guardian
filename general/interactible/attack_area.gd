@@ -4,10 +4,16 @@ extends Area2D
 signal attacked
 
 @export var damage : float = 1 
+var size : Vector2 = Vector2.ZERO
 #@onready var hitstop: Hitstop = $Hitstop
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for c in get_children():
+		if c is CollisionShape2D:
+			var shape : RectangleShape2D = c.shape as RectangleShape2D
+			size = shape.size
+	
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_body_entered)
 	visible = false
