@@ -72,8 +72,13 @@ func play() -> void:
 		tween.set_trans(transition_type)
 		tween.tween_property(object_to_move, "global_position:x", target_location.x, move_duration)
 		
-		tween.tween_callback(_on_tween_finished)
-		
+		if await_finished:
+			tween.tween_callback(_on_tween_finished)
+		else:
+			await get_tree().process_frame
+			finished.emit()
+			await get_tree().create_timer(move_duration).timeout
+			reset_object()
 	else:
 		finished.emit()
 
@@ -90,24 +95,24 @@ func _draw() -> void:
 		draw_circle( Vector2.ZERO, 10, Color(1, 0,0,0.5), false, 1.0 )
 
 func _on_tween_finished() -> void:
-	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT
-	
-	if object_to_move is NPC:
-			var npc : NPC = object_to_move
-			npc.do_behavior = true
-			npc.state = "idle"
-			anim_name = "idle"
-			npc.animation_player.speed_scale = 1
-			npc.do_behavior_enabled.emit()
-			
-			if finished_direction != "none":
-				npc.update_direction(npc.global_position + get_facing_direction())
-			
-			npc.update_animation(anim_name)
-			npc.process_mode = Node.PROCESS_MODE_INHERIT
-	
-			
+	reset_object()
 	finished.emit()
+
+func reset_object() -> void:
+	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT
+	if object_to_move is NPC:
+		var npc : NPC = object_to_move
+		npc.do_behavior = true
+		npc.state = "idle"
+		anim_name = "idle"
+		npc.animation_player.speed_scale = 1
+		npc.do_behavior_enabled.emit()
+		
+		if finished_direction != "none":
+			npc.update_direction(npc.global_position + get_facing_direction())
+		
+		npc.update_animation(anim_name)
+		npc.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _on_tween_finished_2() -> void:
 	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT	

@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://c1gocq60uwdaq" path="res://ui/title.gd" id="1_8lx1x"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_pa5mj"]
 [ext_resource type="PackedScene" uid="uid://derwdcfo88voq" path="res://ui/settings_menu/settings_menu.tscn" id="3_k1m56"]
+[ext_resource type="Texture2D" uid="uid://btl6l1o2ggrdc" path="res://levels/background/background_woods_bottom.png" id="3_wsk5t"]
+[ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="4_wtvfu"]
+[ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="5_2fgto"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
 
 [sub_resource type="Animation" id="Animation_8lx1x"]
@@ -11,7 +14,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/Background:texture:fill_to")
+tracks/0/path = NodePath("Control/Background/Background:texture:fill_to")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -23,7 +26,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/Background:texture:gradient:colors")
+tracks/1/path = NodePath("Control/Background/Background:texture:gradient:colors")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -40,7 +43,7 @@ loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/Background:texture:fill_to")
+tracks/0/path = NodePath("Control/Background/Background:texture:fill_to")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -55,7 +58,7 @@ resource_name = "intro"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/Background:texture:gradient:colors")
+tracks/0/path = NodePath("Control/Background/Background:texture:gradient:colors")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -99,9 +102,71 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_pa5mj")
 
-[node name="Background" type="Sprite2D" parent="Control" unique_id=2047521988]
+[node name="Background" type="Node2D" parent="Control" unique_id=359899250]
+z_index = -1
+
+[node name="Background" type="Sprite2D" parent="Control/Background" unique_id=2047521988]
 position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Background" unique_id=1056084504]
+modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
+position = Vector2(0, 134)
+texture = ExtResource("3_wsk5t")
+vframes = 2
+frame = 1
+
+[node name="Sprite2D2" type="Sprite2D" parent="Control/Background" unique_id=295731244]
+modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
+position = Vector2(-152, 134)
+texture = ExtResource("3_wsk5t")
+vframes = 2
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="Control/Background" unique_id=521572196]
+modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
+position = Vector2(476, 134)
+texture = ExtResource("3_wsk5t")
+vframes = 2
+frame = 1
+
+[node name="ObstacleTree" type="Sprite2D" parent="Control/Background" unique_id=1195227745]
+modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
+show_behind_parent = true
+z_index = 1
+position = Vector2(238, 206)
+texture = ExtResource("4_wtvfu")
+hframes = 8
+vframes = 7
+
+[node name="ArmPivot" type="Node2D" parent="Control/Background/ObstacleTree" unique_id=416932997]
+
+[node name="ArmFrontTop" type="Sprite2D" parent="Control/Background/ObstacleTree/ArmPivot" unique_id=875330246]
+position = Vector2(-16, 2)
+texture = ExtResource("5_2fgto")
+hframes = 2
+vframes = 2
+
+[node name="ArmFrontBottom" type="Sprite2D" parent="Control/Background/ObstacleTree/ArmPivot" unique_id=1685034938]
+position = Vector2(-26, 33)
+texture = ExtResource("5_2fgto")
+hframes = 2
+vframes = 2
+frame = 1
+
+[node name="ArmBackTop" type="Sprite2D" parent="Control/Background/ObstacleTree/ArmPivot" unique_id=1536677058]
+position = Vector2(20, 6)
+texture = ExtResource("5_2fgto")
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="ArmBackBottom" type="Sprite2D" parent="Control/Background/ObstacleTree/ArmPivot" unique_id=1445736720]
+position = Vector2(29, 33)
+texture = ExtResource("5_2fgto")
+hframes = 2
+vframes = 2
+frame = 3
 
 [node name="Label" type="Label" parent="Control" unique_id=114933604]
 layout_mode = 1
@@ -114,8 +179,8 @@ offset_left = -152.0
 offset_right = 152.0
 offset_bottom = 16.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 22
-text = "The Sleeping Guardian"
+theme_override_font_sizes/font_size = 24
+text = "Sleeping Guardian"
 
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
 layout_mode = 1
@@ -143,6 +208,7 @@ text = "LOAD GAME"
 
 [node name="ChaptersButton" type="Button" parent="Control/MainButtonsContainer" unique_id=170137338]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "CHAPTERS"
 
@@ -159,18 +225,17 @@ text = "QUIT"
 [node name="StartButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1685705203]
 visible = false
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.6
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.6
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0
 offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
 
 [node name="StartSlotContainer" type="VBoxContainer" parent="Control/StartButtonsContainer" unique_id=1845852685]
 layout_mode = 2
@@ -186,11 +251,11 @@ text = "Back"
 [node name="LoadButtonsContainer" type="VBoxContainer" parent="Control" unique_id=2109031873]
 visible = false
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.6
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.6
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0

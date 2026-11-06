@@ -16,8 +16,7 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="13_gip37"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="14_rvgrl"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="15_2syqg"]
-
-
+[ext_resource type="PackedScene" uid="uid://ba5ep262o5yuu" path="res://wildlife/rabbit.tscn" id="17_a0p3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4f3h"]
 size = Vector2(104.25, 20)
@@ -200,7 +199,7 @@ metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("7_jxr5y")]
 position = Vector2(84, 260)
-starting_camera_zoom = 1.5
+starting_zoom = 1.5
 camera_offset = Vector2(0, -48)
 quest = 50
 collision_map = NodePath("../ForestLayer")
@@ -235,3 +234,8 @@ metadata/_custom_type_script = "uid://mb6joqmkdgrg"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2123990714]
 color = Color(1, 1, 0.9, 1)
+
+[node name="Wildlife" type="Node2D" parent="." unique_id=882496225]
+
+[node name="Rabbit" parent="Wildlife" unique_id=499577701 instance=ExtResource("17_a0p3j")]
+position = Vector2(100, 254)

@@ -15,6 +15,8 @@ var original_offset : Vector2
 
 var zoom_tween : Tween
 
+#var in_cutscene : bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	SignalBus.camera_limit_updated.connect(_on_camera_limit_update)
@@ -164,8 +166,6 @@ func reset_camera_on_player(time : float = 0.5) -> void:
 		pass
 	else:
 		camera = get_viewport().get_camera_2d()
-	
-	
 	
 	#if not camera:
 		#return

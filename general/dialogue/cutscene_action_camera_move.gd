@@ -17,6 +17,8 @@ var start_location : Vector2 = Vector2.ZERO
 var target_location : Vector2 = Vector2.ZERO
 var distance_to_target : float = 0
 
+var camera_tween : Tween
+
 func _ready() -> void:
 	target_location = global_position
 
@@ -25,6 +27,7 @@ func play() -> void:
 	camera = get_viewport().get_camera_2d()
 	
 	if camera:
+		print(camera.process_mode)
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
 		start_location = camera.global_position
 		distance_to_target = start_location.distance_to(target_location)
@@ -44,7 +47,6 @@ func play() -> void:
 		tween.set_ease(easing_method)
 		tween.set_trans(transition_type)
 		tween.tween_property(follow_node, "global_position", target_location, move_duration)
-		
 		
 		if return_to_player:
 			tween.chain().tween_property(follow_node, "global_position", target_location, hold_duration)

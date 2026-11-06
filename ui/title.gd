@@ -4,6 +4,8 @@ const CHAPTER_DISPLAY : String = "uid://bhli2i0di8bvg"
 const CONTROLS_DISPLAY : String = "uid://c1rdk0074jxju"
 const TEST_ROAD_1 : String = "uid://bi2mbc60g7htw"
 
+@onready var title: Label = $Control/Label
+
 @onready var start_button: Button = %StartButton
 @onready var load_button: Button = %LoadButton
 @onready var chapters_button: Button = %ChaptersButton
@@ -29,7 +31,6 @@ const TEST_ROAD_1 : String = "uid://bi2mbc60g7htw"
 
 @onready var chapters_slot_container: VBoxContainer = $Control/ChaptersButtonsContainer/ChaptersSlotContainer
 @onready var chapter_slot_template: Button = $Control/ChaptersButtonsContainer/ChaptersSlotContainer/ChapterSlot
-
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -120,6 +121,7 @@ func show_main_buttons() -> void:
 	load_buttons_container.hide()
 	chapters_buttons_container.hide()
 	settings_menu.hide()
+	title.show()
 	start_button.grab_focus()
 
 func show_start_buttons() -> void:
@@ -128,6 +130,7 @@ func show_start_buttons() -> void:
 	start_buttons_container.show()
 	chapters_buttons_container.hide()
 	settings_menu.hide()
+	title.hide()
 	
 	for i in max_slots:
 		var slot : Button = start_slot_container.get_child(i)
@@ -142,6 +145,7 @@ func show_load_buttons() -> void:
 	start_buttons_container.hide()
 	chapters_buttons_container.hide()
 	settings_menu.hide()
+	title.hide()
 
 	for i in max_slots:
 		var slot : Button = load_slot_container.get_child(i)
@@ -159,6 +163,7 @@ func show_chapters_buttons() -> void:
 	start_buttons_container.hide()
 	chapters_buttons_container.show()
 	settings_menu.hide()
+	title.hide()
 
 	#for i in chapters.size():
 		#var slot : Button = chapters_slot_container.get_child(i)
@@ -174,6 +179,7 @@ func show_settings_buttons() -> void:
 	start_buttons_container.hide()
 	chapters_buttons_container.hide()
 	settings_menu.show_menu()
+	title.hide()
 	
 #endregion
 

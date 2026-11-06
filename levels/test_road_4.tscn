@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="9_q6og3"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="10_2qnph"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="11_wlopd"]
+[ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="12_ervht"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="12_hcfto"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_ylm3c"]
 
@@ -65,6 +66,10 @@ object_to_move = NodePath("../../../../NPCs/Mother")
 animation_speed_factor = 110.0
 anim_name = "run"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="CutsceneActionPlayerTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1042246486]
+script = ExtResource("12_ervht")
+metadata/_custom_type_script = "uid://buu8e16oscj00"
 
 [node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1979141907]
 script = ExtResource("11_wlopd")
@@ -121,7 +126,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1699153077]
 script = ExtResource("12_hcfto")
-target_level = "uid://rwsyx4kgo5hu"
+target_level = "uid://8p8t3uokfp2m"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Road3Tiles"]

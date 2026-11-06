@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b1ir3bb4mktl2"]
 
-[ext_resource type="PackedScene" uid="uid://cnrvlrmcpxsi5" path="res://levels/background/background_camp.tscn" id="1_ggt4o"]
+[ext_resource type="PackedScene" uid="uid://ba5o2fd5di7s" path="res://levels/background/background_road.tscn" id="1_ewwof"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="2_twelt"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="3_kowpd"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_ewwof"]
@@ -14,7 +14,7 @@
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
 position = Vector2(239, 137)
 
-[node name="BackgroundCamp" parent="Background" unique_id=2005966681 instance=ExtResource("1_ggt4o")]
+[node name="BackgroundRoad" parent="Background" unique_id=2005966681 instance=ExtResource("1_ewwof")]
 
 [node name="ParallaxLayer90" type="Parallax2D" parent="Background" unique_id=1312878]
 visible = false

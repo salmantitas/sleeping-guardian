@@ -40,7 +40,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_active == false:
 		return
-	
 	if watching_cutscene:
 		skip_cutscene()
 		return
@@ -49,15 +48,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		event.is_action_pressed("jump") or
 		event.is_action_pressed("attack")
 	):
+		#print(watching_cutscene)
 		if text_in_progress:
 			content.visible_characters = text_length
 			timer.stop()
 			text_in_progress = false
 			show_next_dialogue_button()
 			return
-		
 		#check_for_quests()
-		
 		advance_dialogue()
 
 func advance_dialogue() -> void:
