@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://n06x7raqpl7n"]
+[gd_scene format=4 uid="uid://n06x7raqpl7n"]
 
 [ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_a3fii"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_wgbff"]
@@ -59,6 +59,7 @@ _data = {
 
 [node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
 position = Vector2(761, 0)
+tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAAD9AAYAAwACAAMAAAD9AAcAAwACAAMAAAD9AAgAAwACAAMAAAD9AAkAAwACAAMAAAD9AAoAAwACAAMAAAD9AAsAAwACAAMAAAD9AAwAAwACAAMAAAD9AA0AAwACAAMAAAD9AA4AAwACAAMAAAD9AA8AAwACAAMAAAD9ABAAAwACAAMAAAD9ABEAAwACAAMAAAD9ABIAAwACAAMAAAA=")
 
 [node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
 position = Vector2(3065, 16)
