@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="9_fft6h"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="10_bqo12"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="11_e0qml"]
+[ext_resource type="Resource" uid="uid://ccfii32r58pcp" path="res://npc/00_npcs_resources/npc_guard.tres" id="11_s3jgl"]
 
 [sub_resource type="Gradient" id="Gradient_7obmh"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -19,6 +20,7 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_7obmh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ssk3"]
+size = Vector2(64, 64)
 
 [sub_resource type="Animation" id="Animation_qqplp"]
 length = 0.001
@@ -116,6 +118,7 @@ libraries/ = SubResource("AnimationLibrary_3vgdl")
 [node name="DialogueInteractions" parent="IntroCutscene" unique_id=684919507 instance=ExtResource("8_lnv88")]
 visible = false
 position = Vector2(-241, -44)
+next_quest_index = 50
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=864605469]
@@ -130,9 +133,72 @@ text = "Right this way!"
 npc_info = ExtResource("10_bqo12")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
+[node name="GuardCutscene" parent="." unique_id=1640502878 instance=ExtResource("7_csvty")]
+position = Vector2(5047, 261)
+spawns_player = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuardCutscene" unique_id=1035920414]
+shape = SubResource("RectangleShape2D_6ssk3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GuardCutscene" unique_id=1566659765]
+libraries/ = SubResource("AnimationLibrary_3vgdl")
+
+[node name="DialogueInteractions" parent="GuardCutscene" unique_id=338606186 instance=ExtResource("8_lnv88")]
+visible = false
+position = Vector2(-241, -44)
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=304461204]
+script = ExtResource("9_fft6h")
+text = "Hey kid, where are you off to?"
+npc_info = ExtResource("11_s3jgl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=649327768]
+script = ExtResource("9_fft6h")
+text = "And who's that with you?"
+npc_info = ExtResource("11_s3jgl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=752390674]
+script = ExtResource("9_fft6h")
+text = "This is Bluebell. She's new here."
+npc_info = ExtResource("10_bqo12")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=518524921]
+script = ExtResource("9_fft6h")
+text = "I'm taking her to the Sleeping Guardian."
+npc_info = ExtResource("10_bqo12")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=142684808]
+script = ExtResource("9_fft6h")
+text = "Hello!"
+npc_info = ExtResource("11_s3jgl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=1467898488]
+script = ExtResource("9_fft6h")
+text = "*silence*"
+npc_info = ExtResource("3_cwkq5")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=2057493637]
+script = ExtResource("9_fft6h")
+text = "She doesn't say much."
+npc_info = ExtResource("10_bqo12")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="GuardCutscene/DialogueInteractions" unique_id=1299344105]
+script = ExtResource("9_fft6h")
+text = "Gotcha. Well, take care and don't trip."
+npc_info = ExtResource("11_s3jgl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("11_e0qml")]
 position = Vector2(5359, 245)
 size = 6
-target_level = "uid://5eha6bcqcjif"
+target_level = "uid://clqg4r84lmjir"
 
 [editable path="Village1Tiles"]
