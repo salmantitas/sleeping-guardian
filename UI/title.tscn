@@ -109,23 +109,25 @@ z_index = -1
 position = Vector2(240, 135)
 texture = SubResource("GradientTexture2D_xrivr")
 
-[node name="Sprite2D" type="Sprite2D" parent="Control/Background" unique_id=1056084504]
-modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
-position = Vector2(0, 134)
+[node name="Sprite2D3" type="Sprite2D" parent="Control/Background" unique_id=521572196]
+visible = false
+modulate = Color(0.18, 0.214, 0.3, 1)
+position = Vector2(248, 135)
 texture = ExtResource("3_wsk5t")
 vframes = 2
 frame = 1
 
 [node name="Sprite2D2" type="Sprite2D" parent="Control/Background" unique_id=295731244]
-modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
-position = Vector2(-152, 134)
+visible = false
+modulate = Color(0.12479999, 0.15551996, 0.24, 1)
+position = Vector2(232, 135)
 texture = ExtResource("3_wsk5t")
 vframes = 2
 frame = 1
 
-[node name="Sprite2D3" type="Sprite2D" parent="Control/Background" unique_id=521572196]
+[node name="Sprite2D" type="Sprite2D" parent="Control/Background" unique_id=1056084504]
 modulate = Color(0.09019608, 0.1254902, 0.21960784, 1)
-position = Vector2(476, 134)
+position = Vector2(240, 135)
 texture = ExtResource("3_wsk5t")
 vframes = 2
 frame = 1
