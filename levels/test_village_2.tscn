@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://n06x7raqpl7n"]
+
+[ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_a3fii"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_wgbff"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_6ssk3"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_3vgdl"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_6bnp6"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_73gns"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_4acn6"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="8_r21qu"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="9_pe0dv"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="10_a3fii"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="10_ffmop"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="17_q6wnv"]
+
+[sub_resource type="Gradient" id="Gradient_7obmh"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_7obmh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ssk3"]
+size = Vector2(64, 64)
+
+[sub_resource type="Animation" id="Animation_qqplp"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_73ro7"]
+resource_name = "aaah"
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_8ag83"]
+resource_name = "entry"
+length = 0.4
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_82y8k"]
+resource_name = "intro"
+length = 1.1
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_s55d7"]
+resource_name = "jump_in"
+length = 0.8
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vgdl"]
+_data = {
+&"RESET": SubResource("Animation_qqplp"),
+&"aaah": SubResource("Animation_73ro7"),
+&"entry": SubResource("Animation_8ag83"),
+&"intro": SubResource("Animation_82y8k"),
+&"jump_in": SubResource("Animation_s55d7")
+}
+
+[node name="TestVillage2" type="Node2D" unique_id=1029720771]
+
+[node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_a3fii")]
+
+[node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+position = Vector2(761, 0)
+
+[node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
+position = Vector2(3065, 16)
+width = 1752
+
+[node name="PlayerSpawner" parent="Village1Tiles" index="5" unique_id=532627325]
+position = Vector2(3139, 243)
+starting_zoom = 2.0
+camera_offset = Vector2(0, -48)
+
+[node name="CameraTriggerImmediate3" parent="Village1Tiles" index="10" unique_id=340839863]
+camera_offset = Vector2(0, 0)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1325496233]
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("2_wgbff")]
+position = Vector2(4727, 292)
+npc_resource = ExtResource("3_6ssk3")
+
+[node name="Villager" parent="NPCs" unique_id=931616109 instance=ExtResource("4_3vgdl")]
+position = Vector2(4747, 292)
+npc_resource = ExtResource("5_6bnp6")
+
+[node name="Mother" parent="NPCs" unique_id=696329145 instance=ExtResource("4_3vgdl")]
+position = Vector2(4790, 292)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=108689873]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 2926.0
+offset_top = 256.0
+offset_right = 3279.0
+offset_bottom = 320.0
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1713391970]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 3279.0
+offset_top = 288.0
+offset_right = 3587.0
+offset_bottom = 352.0
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="EndLevelCutscene" parent="." unique_id=1663972647 instance=ExtResource("6_73gns")]
+position = Vector2(4585, 280)
+spawns_player = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndLevelCutscene" unique_id=1163869626]
+position = Vector2(88, -20)
+shape = SubResource("RectangleShape2D_6ssk3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="EndLevelCutscene" unique_id=64664881]
+libraries/ = SubResource("AnimationLibrary_3vgdl")
+
+[node name="DialogueInteractions" parent="EndLevelCutscene" unique_id=684919507 instance=ExtResource("7_4acn6")]
+visible = false
+position = Vector2(-241, -44)
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="EndLevelCutscene/DialogueInteractions" unique_id=864605469]
+script = ExtResource("8_r21qu")
+text = "[Player]! Perfect timing."
+npc_info = ExtResource("9_pe0dv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="EndLevelCutscene/DialogueInteractions" unique_id=511699629]
+script = ExtResource("8_r21qu")
+text = "Why don't you go show Bluebell around?"
+npc_info = ExtResource("9_pe0dv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="EndLevelCutscene/DialogueInteractions" unique_id=790866152]
+script = ExtResource("8_r21qu")
+text = "She wanted to see the Sleeping Guardian."
+npc_info = ExtResource("9_pe0dv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="EndLevelCutscene/DialogueInteractions" unique_id=213849971]
+script = ExtResource("8_r21qu")
+text = "Sure."
+npc_info = ExtResource("10_a3fii")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="EndLevelCutscene/DialogueInteractions" unique_id=1297234537]
+script = ExtResource("10_ffmop")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="EndLevelCutscene/DialogueInteractions/DialogueCutscene" unique_id=1396812037]
+script = ExtResource("17_q6wnv")
+target_level = "uid://ccivpa1hny5f0"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[editable path="Village1Tiles"]

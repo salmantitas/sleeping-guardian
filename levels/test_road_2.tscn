@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://cfn8j1gtcnoki"]
+[gd_scene format=4 uid="uid://cfn8j1gtcnoki"]
 
-[ext_resource type="PackedScene" uid="uid://bml3q3h2le0lt" path="res://levels/background/road_2_tiles.tscn" id="1_24rfq"]
+[ext_resource type="PackedScene" uid="uid://t55k7qeq0dsa" path="res://levels/background/road_1_tiles.tscn" id="1_702py"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_2xe84"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_ibuav"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_4v7ot"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="5_mr4p6"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_mr4p6"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_ccvvj"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_702py"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_vwnhc"]
@@ -23,20 +23,31 @@ size = Vector2(32, 32)
 
 [node name="TestRoad2" type="Node2D" unique_id=1029720771]
 
-[node name="Road2Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_24rfq")]
+[node name="Road1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_702py")]
+
+[node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+position = Vector2(953, -59)
+tile_map_data = PackedByteArray("AAAAAAYAAwACAAMAAAAAAAcAAwACAAMAAAAAAAgAAwACAAMAAAAAAAkAAwACAAMAAAAAAAoAAwACAAMAAAAAAAsAAwACAAMAAAAAAAwAAwACAAMAAAAAAA0AAwACAAMAAAAAAA4AAwACAAMAAAAAAA8AAwACAAMAAAAAABAAAwACAAMAAAAAABEAAwACAAMAAAAAABIAAwACAAMAAAAmAAcAAwACAAMAAAAmAAgAAwACAAMAAAAmAAkAAwACAAMAAAAmAAoAAwACAAMAAAAmAAsAAwACAAMAAAAmAAwAAwACAAMAAAAmAA0AAwACAAMAAAAmAA4AAwACAAMAAAAmAA8AAwACAAMAAAAmABAAAwACAAMAAAAmABEAAwACAAMAAAAmABIAAwACAAMAAAAmABMAAwACAAMAAAA=")
+
+[node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
+position = Vector2(952, 0)
+
+[node name="PlayerSpawner" parent="Road1Tiles" index="5" unique_id=532627325]
+position = Vector2(1003, 244)
+camera_offset = Vector2(0, -48)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("2_2xe84")]
-position = Vector2(1018, 191)
+position = Vector2(992, 244)
 npc_resource = ExtResource("3_ibuav")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("4_4v7ot")]
-position = Vector2(1000, 191)
+position = Vector2(974, 244)
 npc_resource = ExtResource("5_mr4p6")
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_ccvvj")]
-position = Vector2(1041, 183)
+position = Vector2(1006, 228)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_xrivr")
@@ -88,7 +99,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 script = ExtResource("13_ibuav")
 
 [node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("13_2xe84")]
-position = Vector2(1275, 198)
+position = Vector2(1275, 244)
 face_left_on_start = true
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("7_702py")]
@@ -129,3 +140,5 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("15_4v7ot")
 target_level = "uid://bbvqeaiygol5c"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[editable path="Road1Tiles"]

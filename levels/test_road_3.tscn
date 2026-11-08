@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bbvqeaiygol5c"]
 
-[ext_resource type="PackedScene" uid="uid://j4887co8c6va" path="res://levels/background/road_3_tiles.tscn" id="1_4murs"]
+[ext_resource type="PackedScene" uid="uid://t55k7qeq0dsa" path="res://levels/background/road_1_tiles.tscn" id="1_lcfjm"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_lcfjm"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_hqdbb"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_nf7ci"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="5_psnf1"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_psnf1"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_x4lyo"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_rxbpt"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_58ls5"]
@@ -21,7 +21,18 @@ size = Vector2(32, 32)
 
 [node name="TestRoad3" type="Node2D" unique_id=1029720771]
 
-[node name="Road3Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_4murs")]
+[node name="Road1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_lcfjm")]
+
+[node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+position = Vector2(1368, 0)
+
+[node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
+position = Vector2(1368, 0)
+
+[node name="PlayerSpawner" parent="Road1Tiles" index="5" unique_id=532627325]
+position = Vector2(1393, 260)
+starting_zoom = 1.5
+camera_offset = Vector2(0, -64)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
@@ -86,22 +97,22 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 script = ExtResource("13_xjerb")
 
 [node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_vw18r")]
-position = Vector2(1513, 198)
+position = Vector2(1513, 244)
 face_left_on_start = true
 
 [node name="EnemyBandit2" parent="QuestEnemies" unique_id=141257149 instance=ExtResource("14_vw18r")]
-position = Vector2(1673, 198)
+position = Vector2(1673, 244)
 face_left_on_start = true
 
 [node name="EnemyBandit3" parent="QuestEnemies" unique_id=946176593 instance=ExtResource("14_vw18r")]
-position = Vector2(1848, 131)
+position = Vector2(1848, 180)
 face_left_on_start = true
 
 [node name="EnemyBandit4" parent="QuestEnemies" unique_id=1951252121 instance=ExtResource("14_vw18r")]
-position = Vector2(1915, 131)
+position = Vector2(1915, 180)
 
 [node name="EnemyBandit5" parent="QuestEnemies" unique_id=146196506 instance=ExtResource("14_vw18r")]
-position = Vector2(2007, 196)
+position = Vector2(2007, 244)
 face_left_on_start = true
 
 [node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("7_rxbpt")]
@@ -114,3 +125,5 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("15_lcfjm")
 target_level = "uid://qpynyfmxbl51"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[editable path="Road1Tiles"]

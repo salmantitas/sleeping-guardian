@@ -52,24 +52,3 @@ func apply_area_settings() -> void:
 		
 		box_left_or_top = global_position.y - length/2
 		box_right_or_bottom = global_position.y + length/2
-
-func _player_entered(_n : Node2D) -> void:
-	player_inside = true
-	
-	if camera_offset == NULL_VECTOR:
-		return
-	
-	original_offset = CameraController.original_offset
-	print("class: gradient: func : _player_entered")
-	CameraController.tween_offset(camera_offset)
-
-func _player_exited(_n : Node2D) -> void:
-	player_inside = false
-	
-	if camera_offset == NULL_VECTOR:
-		return
-	
-	if reset_offset_on_exit:
-		print("class: gradient, func : _player_exited")
-		CameraController.tween_offset(original_offset)
-		original_offset = Vector2.ZERO

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://8p8t3uokfp2m"]
+[gd_scene format=4 uid="uid://8p8t3uokfp2m"]
 
 [ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_ccc8t"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_di7br"]
@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="9_5cip4"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="9_farou"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="11_s83fp"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="12_t1pip"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="12_t1pip"]
 [ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="13_7obmh"]
 [ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="14_nw50u"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="14_puuhp"]
@@ -30,6 +30,12 @@ gradient = SubResource("Gradient_7obmh")
 [node name="TestVillage1" type="Node2D" unique_id=1029720771]
 
 [node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_ccc8t")]
+
+[node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+tile_map_data = PackedByteArray("AABUAAIAAwACAAMAAABUAAMAAwACAAMAAABUAAQAAwACAAMAAABUAAUAAwACAAMAAABUAAYAAwACAAMAAABUAAcAAwACAAMAAABUAAgAAwACAAMAAABUAAkAAwACAAMAAABUAAoAAwACAAMAAABUAAsAAwACAAMAAABUAAwAAwACAAMAAABUAA0AAwACAAMAAABUAA4AAwACAAMAAACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAAEAAwACAAMAAACQAAIAAwACAAMAAACQAAMAAwACAAMAAADMAAYAAwACAAMAAADMAAcAAwACAAMAAADMAAgAAwACAAMAAADMAAkAAwACAAMAAADMAAoAAwACAAMAAADMAAsAAwACAAMAAADMAAwAAwACAAMAAADMAA0AAwACAAMAAADMAA4AAwACAAMAAADMAA8AAwACAAMAAAA=")
+
+[node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
+width = 984
 
 [node name="PlayerSpawner" parent="Village1Tiles" index="5" unique_id=532627325]
 position = Vector2(2384, 228)
@@ -121,7 +127,7 @@ script = ExtResource("15_vvx5c")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=2041778226 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(3206, 198)
+position = Vector2(3140, 198)
 script = ExtResource("18_1r8tt")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Mother")
@@ -131,7 +137,7 @@ await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=23016523 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(3206, 198)
+position = Vector2(3140, 198)
 script = ExtResource("18_1r8tt")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Villager")
@@ -140,7 +146,7 @@ await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionNPCMove3" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1238957700 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(3206, 198)
+position = Vector2(3140, 198)
 script = ExtResource("18_1r8tt")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Bluebell")
@@ -149,8 +155,7 @@ await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="NPCActionTrigger" parent="." unique_id=1980728145 instance=ExtResource("14_nw50u")]
-visible = false
-position = Vector2(3207, 193)
+position = Vector2(3143, 193)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCActionTrigger" unique_id=1395755745]
 shape = SubResource("RectangleShape2D_osuue")
@@ -160,7 +165,7 @@ script = ExtResource("15_h2vod")
 metadata/_custom_type_script = "uid://d1ua61b5nmn2h"
 
 [node name="EndLevel" parent="." unique_id=271643995 instance=ExtResource("8_k32rt")]
-position = Vector2(3207, 208)
+position = Vector2(3143, 208)
 quest_prerequisites = Array[int]([30])
 show_quest_popup = false
 
@@ -171,7 +176,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="EndLevel/DialogueCutscene" unique_id=307009165]
 position = Vector2(215, 260)
 script = ExtResource("18_hugwr")
-target_level = "uid://rwsyx4kgo5hu"
+target_level = "uid://c4c852ps6jkej"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=108689873]

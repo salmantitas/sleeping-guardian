@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_utjku"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_22lpk"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_0tlqk"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_villager_female.tres" id="5_2w4o2"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_2w4o2"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_kv6sj"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_ixw3g"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="8_7irh2"]
@@ -31,18 +31,18 @@ color = Color(0.7, 0.308, 0.308, 1)
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_22lpk")]
-position = Vector2(-54, 260)
+position = Vector2(-54, 290)
 npc_resource = ExtResource("4_0tlqk")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_utjku")]
-position = Vector2(-8, 260)
+position = Vector2(-8, 290)
 npc_resource = ExtResource("5_2w4o2")
 
 [node name="Mother" parent="NPCs" unique_id=1465378904 instance=ExtResource("2_utjku")]
-position = Vector2(35, 262)
+position = Vector2(35, 292)
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_kv6sj")]
-position = Vector2(21, 246)
+position = Vector2(21, 276)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_gkwh7")

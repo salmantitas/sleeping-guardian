@@ -10,10 +10,6 @@ const NULL_VECTOR : Vector2 = Vector2(-1000,-1000)
 @export var zoom_right : float = 2
 @export var horizontal : bool = true
 
-@export var camera_offset : Vector2 = NULL_VECTOR
-@export var reset_offset_on_exit : bool = true
-
-var original_offset : Vector2 = Vector2(0,0)
 var player_inside : bool = false
 
 var area_2d: Area2D
@@ -96,16 +92,16 @@ func apply_area_settings() -> void:
 
 func _player_entered(_n : Node2D) -> void:
 	player_inside = true
-	original_offset = CameraController.original_offset
-	print("class: gradient: func : _player_entered")
-	CameraController.tween_offset(camera_offset)
+	#original_offset = CameraController.original_offset
+	#print("class: gradient: func : _player_entered")
+	#CameraController.tween_offset(camera_offset)
 
 func _player_exited(_n : Node2D) -> void:
 	player_inside = false
-	if reset_offset_on_exit:
-		print("class: gradient, func : _player_exited")
-		CameraController.tween_offset(original_offset)
-		original_offset = Vector2.ZERO
+	#if reset_offset_on_exit:
+		#print("class: gradient, func : _player_exited")
+		#CameraController.tween_offset(original_offset)
+		#original_offset = Vector2.ZERO
 
 func _on_load_scene_finished() -> void:
 	

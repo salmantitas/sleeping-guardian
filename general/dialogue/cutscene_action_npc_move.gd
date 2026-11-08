@@ -95,7 +95,8 @@ func _draw() -> void:
 		draw_circle( Vector2.ZERO, 10, Color(1, 0,0,0.5), false, 1.0 )
 
 func _on_tween_finished() -> void:
-	reset_object()
+	if object_to_move:
+		reset_object()
 	finished.emit()
 
 func reset_object() -> void:

@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(16, 16)
 
-[node name="CameraTrigger" type="Node2D" unique_id=2018023214]
+[node name="CameraTriggerGradient" type="Node2D" unique_id=2018023214]
 script = ExtResource("1_1qod1")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=632980025]

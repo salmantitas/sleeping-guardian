@@ -1,0 +1,138 @@
+[gd_scene format=4 uid="uid://ccivpa1hny5f0"]
+
+[ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_s3jgl"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_bqo12"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_cwkq5"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_yidb5"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_v3lmp"]
+[ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="6_qljdh"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="7_csvty"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_lnv88"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="9_fft6h"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="10_bqo12"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="11_e0qml"]
+
+[sub_resource type="Gradient" id="Gradient_7obmh"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_7obmh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ssk3"]
+
+[sub_resource type="Animation" id="Animation_qqplp"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_73ro7"]
+resource_name = "aaah"
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_8ag83"]
+resource_name = "entry"
+length = 0.4
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_82y8k"]
+resource_name = "intro"
+length = 1.1
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_s55d7"]
+resource_name = "jump_in"
+length = 0.8
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vgdl"]
+_data = {
+&"RESET": SubResource("Animation_qqplp"),
+&"aaah": SubResource("Animation_73ro7"),
+&"entry": SubResource("Animation_8ag83"),
+&"intro": SubResource("Animation_82y8k"),
+&"jump_in": SubResource("Animation_s55d7")
+}
+
+[node name="TestVillage3" type="Node2D" unique_id=1029720771]
+
+[node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_s3jgl")]
+
+[node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+position = Vector2(2174, 0)
+tile_map_data = PackedByteArray("AABUAAIAAwACAAMAAABUAAMAAwACAAMAAABUAAQAAwACAAMAAABUAAUAAwACAAMAAABUAAYAAwACAAMAAABUAAcAAwACAAMAAABUAAgAAwACAAMAAABUAAkAAwACAAMAAABUAAoAAwACAAMAAABUAAsAAwACAAMAAABUAAwAAwACAAMAAABUAA0AAwACAAMAAABUAA4AAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAACQABEAAwACAAMAAACQABIAAwACAAMAAAA=")
+
+[node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
+position = Vector2(4479, 16)
+width = 888
+
+[node name="PlayerSpawner" parent="Village1Tiles" index="5" unique_id=532627325]
+position = Vector2(4707, 292)
+starting_zoom = 1.5
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1325496233]
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("2_bqo12")]
+position = Vector2(4727, 292)
+npc_resource = ExtResource("3_cwkq5")
+
+[node name="Villager" parent="NPCs" unique_id=931616109 instance=ExtResource("4_yidb5")]
+position = Vector2(4747, 292)
+npc_resource = ExtResource("5_v3lmp")
+
+[node name="Mother" parent="NPCs" unique_id=696329145 instance=ExtResource("4_yidb5")]
+position = Vector2(4790, 294)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=108689873]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 2926.0
+offset_top = 256.0
+offset_right = 3279.0
+offset_bottom = 320.0
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1713391970]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 3279.0
+offset_top = 288.0
+offset_right = 3587.0
+offset_bottom = 352.0
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="CameraTrigger" parent="." unique_id=2018023214 instance=ExtResource("6_qljdh")]
+position = Vector2(3408, 183)
+scale = Vector2(1, 20)
+zoom_left = 2.0
+zoom_right = 1.0
+size = 10
+
+[node name="IntroCutscene" parent="." unique_id=1663972647 instance=ExtResource("7_csvty")]
+position = Vector2(4705, 282)
+spawns_player = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutscene" unique_id=1163869626]
+shape = SubResource("RectangleShape2D_6ssk3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutscene" unique_id=64664881]
+libraries/ = SubResource("AnimationLibrary_3vgdl")
+
+[node name="DialogueInteractions" parent="IntroCutscene" unique_id=684919507 instance=ExtResource("8_lnv88")]
+visible = false
+position = Vector2(-241, -44)
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=864605469]
+script = ExtResource("9_fft6h")
+text = "The Sleeping Guardian is in the woods."
+npc_info = ExtResource("10_bqo12")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=192443466]
+script = ExtResource("9_fft6h")
+text = "Right this way!"
+npc_info = ExtResource("10_bqo12")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("11_e0qml")]
+position = Vector2(5359, 245)
+size = 6
+target_level = "uid://5eha6bcqcjif"
+
+[editable path="Village1Tiles"]

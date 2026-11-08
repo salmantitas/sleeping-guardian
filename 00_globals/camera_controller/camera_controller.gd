@@ -141,6 +141,9 @@ func _on_camera_limit_update(camera : Camera2D) -> void:
 	tween_zoom(new_scale)
 
 func request_camera(quest_item : QuestItem, focus_time : float = 1, pan_time : float = 1) -> void:
+	while not camera:
+		await get_tree().process_frame
+	
 	camera_pan_started.emit()
 	#GameData.player.freeze_controls()
 	var new_camera : Camera2D = camera.duplicate()

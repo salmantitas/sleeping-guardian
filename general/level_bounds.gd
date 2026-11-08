@@ -2,7 +2,7 @@
 class_name LevelBounds
 extends Node2D
 
-@export_range(120, 2304, 32, "suffic:px") var width : int = 480 : set = _on_width_changed
+@export_range(120, 3368, 32, "suffic:px") var width : int = 480 : set = _on_width_changed
 @export_range(120, 2304, 32, "suffic:px") var height : int = 270 : set = _on_height_changed
 
 func _ready() -> void:

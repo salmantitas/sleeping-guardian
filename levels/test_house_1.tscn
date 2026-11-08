@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://c4c852ps6jkej"]
+
+[ext_resource type="PackedScene" uid="uid://cxa8vovl20a47" path="res://levels/background/room_tiles.tscn" id="1_on14s"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_is6l5"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="3_8luj5"]
+[ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/music/village_theme.wav" id="4_gl5kp"]
+[ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_dui88"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="7_vyc86"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="9_4u5np"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="10_vw10b"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="11_ktplf"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="13_vyxtx"]
+[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_ch1.png" id="14_pyj4a"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="15_li26h"]
+[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="16_7n3dm"]
+[ext_resource type="Script" uid="uid://33nhpjehmw6a" path="res://general/dialogue/cutscene_action_player_visibility.gd" id="17_3ib03"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="18_p0r48"]
+[ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="19_jfh1s"]
+
+[sub_resource type="Gradient" id="Gradient_hjds4"]
+offsets = PackedFloat32Array(0, 0.22891566, 0.5060241, 0.70481926)
+colors = PackedColorArray(1, 1, 0.36078432, 0.72156864, 1, 1, 0.3, 0.84313726, 0.9882353, 0.8235294, 0.14901961, 0.5921569, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v1y1v"]
+gradient = SubResource("Gradient_hjds4")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vbm33"]
+gradient = SubResource("Gradient_hjds4")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[sub_resource type="Animation" id="Animation_qqplp"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_73ro7"]
+resource_name = "aaah"
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_8ag83"]
+resource_name = "entry"
+length = 0.4
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_82y8k"]
+resource_name = "intro"
+length = 1.1
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_s55d7"]
+resource_name = "jump_in"
+length = 0.8
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qqplp"]
+_data = {
+&"RESET": SubResource("Animation_qqplp"),
+&"aaah": SubResource("Animation_73ro7"),
+&"entry": SubResource("Animation_8ag83"),
+&"intro": SubResource("Animation_82y8k"),
+&"jump_in": SubResource("Animation_s55d7")
+}
+
+[node name="House" type="Node2D" unique_id=1029720771]
+
+[node name="HouseLayout" parent="." unique_id=1451878235 instance=ExtResource("1_on14s")]
+
+[node name="Door" parent="HouseLayout" index="4" unique_id=663190247]
+quest_prerequisite = 40
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_is6l5")]
+position = Vector2(24, 308)
+target_level = "uid://n06x7raqpl7n"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1048534341]
+script = ExtResource("3_8luj5")
+track = ExtResource("4_gl5kp")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=859665532]
+z_index = 256
+position = Vector2(32, 118)
+script = ExtResource("5_dui88")
+width = 280
+height = 248
+metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
+
+[node name="Lighting" type="Node2D" parent="." unique_id=1707654219]
+position = Vector2(-83, 11)
+
+[node name="PointLight2D" type="PointLight2D" parent="Lighting" unique_id=21269964]
+position = Vector2(195, 198)
+energy = 0.4
+texture = SubResource("GradientTexture2D_v1y1v")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lighting" unique_id=329445124]
+position = Vector2(211, 298)
+energy = 0.6
+texture = SubResource("GradientTexture2D_vbm33")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Lighting" unique_id=485345742]
+color = Color(0.5339886, 0.5192488, 0.6164453, 1)
+
+[node name="IntroCutscene" parent="." unique_id=1663972647 instance=ExtResource("13_vyxtx")]
+position = Vector2(94, 235)
+spawns_player = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutscene" unique_id=1582545012]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutscene" unique_id=1853392308]
+libraries/ = SubResource("AnimationLibrary_qqplp")
+
+[node name="Camera2D" type="Camera2D" parent="IntroCutscene" unique_id=1648450168]
+position = Vector2(33, -8)
+offset = Vector2(0, -16)
+zoom = Vector2(3.5, 3.5)
+position_smoothing_enabled = true
+
+[node name="RedSprite" type="Sprite2D" parent="IntroCutscene" unique_id=1460341794]
+visible = false
+z_index = 1
+position = Vector2(2, -3)
+texture = ExtResource("14_pyj4a")
+hframes = 8
+vframes = 8
+
+[node name="DialogueInteractions" parent="IntroCutscene" unique_id=962300509 instance=ExtResource("9_4u5np")]
+visible = false
+position = Vector2(-241, -44)
+next_quest_index = 40
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1502300885]
+script = ExtResource("10_vw10b")
+text = "I must have fallen asleep right after coming back."
+npc_info = ExtResource("11_ktplf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1982529910]
+script = ExtResource("10_vw10b")
+text = "Mom left a note."
+npc_info = ExtResource("11_ktplf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1591852171]
+script = ExtResource("10_vw10b")
+text = "\"I'm taking Mina and Bluebell around the village."
+npc_info = ExtResource("11_ktplf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=422820545]
+script = ExtResource("10_vw10b")
+text = "Come find us around the well when you're up.\" - Mom"
+npc_info = ExtResource("7_vyc86")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1533084739]
+script = ExtResource("15_li26h")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="Animation" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene4" unique_id=402071614 node_paths=PackedStringArray("animation_player")]
+position = Vector2(94, 235)
+script = ExtResource("16_7n3dm")
+animation_player = NodePath("../../../AnimationPlayer")
+animation_name = "jump_in"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
+[node name="DialogueCutscene5" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=205986162]
+script = ExtResource("15_li26h")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayerVisibility" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene5" unique_id=1839624075]
+script = ExtResource("17_3ib03")
+metadata/_custom_type_script = "uid://33nhpjehmw6a"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene5" unique_id=935793654]
+script = ExtResource("18_p0r48")
+zoom_duration = 1.0
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("19_jfh1s")]
+position = Vector2(96, 244)
+quest = 40
+show_quest_popup = false
+
+[editable path="HouseLayout"]

@@ -20,14 +20,6 @@
 [ext_resource type="Script" uid="uid://33nhpjehmw6a" path="res://general/dialogue/cutscene_action_player_visibility.gd" id="19_3x1vv"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="21_c5r8j"]
 
-
-
-[sub_resource type="Gradient" id="Gradient_6idp7"]
-colors = PackedColorArray(0.4509804, 0.74509805, 0.827451, 1, 0.4509804, 0.74509805, 0.827451, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
-gradient = SubResource("Gradient_6idp7")
-
 [sub_resource type="Gradient" id="Gradient_hjds4"]
 offsets = PackedFloat32Array(0, 0.22891566, 0.5060241, 0.70481926)
 colors = PackedColorArray(1, 1, 0.36078432, 0.72156864, 1, 1, 0.3, 0.84313726, 0.9882353, 0.8235294, 0.14901961, 0.5921569, 0, 0, 0, 1)
@@ -419,12 +411,7 @@ _data = {
 
 [node name="House" type="Node2D" unique_id=1029720771]
 
-[node name="Sky" type="Sprite2D" parent="." unique_id=248927414]
-z_index = -2
-position = Vector2(96, 208)
-texture = SubResource("GradientTexture2D_xrivr")
-
-[node name="RoomLayout" parent="." unique_id=1451878235 instance=ExtResource("1_pn8kd")]
+[node name="HouseLayout" parent="." unique_id=1451878235 instance=ExtResource("1_pn8kd")]
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("6_t1luq")]
 position = Vector2(24, 308)

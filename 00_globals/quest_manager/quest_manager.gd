@@ -30,8 +30,9 @@ func setup_quests() -> void:
 	var quest_camp_1_villager_2 : int = 13	
 	var quest_road_2_started : int = 20
 	var quest_village_1 : int = 30
-	var quest_forest_blocked : int = 30
-	var quest_got_across : int = 40
+	var quest_village_2 : int = 40
+	#var quest_forest_blocked : int = 30
+	#var quest_got_across : int = 40
 	var quest_explore_forest : int = 50
 	var quest_ground_collapsed : int = 60
 	var quest_first_enemy : int = 70
@@ -46,11 +47,9 @@ func setup_quests() -> void:
 		quest_camp_1_sleep: "Go to sleep or talk to the travelers",
 		quest_camp_1_villager_1: "Go to sleep",
 		quest_camp_1_villager_2: "",
-		#quest_camp_spoken_to_villager: "",
 		quest_road_2_started: "Lead the travelers to safety",
 		quest_village_1: "Return home",
-		quest_forest_blocked: "Find a way into the forest",
-		quest_got_across: "Go to the forest",
+		quest_village_2: "Find Mother by the well",
 		quest_explore_forest : "Explore the forest",
 		quest_ground_collapsed: "Find a way back",
 		quest_first_enemy: "Defeat the enemy",
