@@ -31,18 +31,18 @@ color = Color(0.7, 0.308, 0.308, 1)
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_22lpk")]
-position = Vector2(-54, 290)
+position = Vector2(-54, 308)
 npc_resource = ExtResource("4_0tlqk")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_utjku")]
-position = Vector2(-8, 290)
+position = Vector2(-8, 308)
 npc_resource = ExtResource("5_2w4o2")
 
 [node name="Mother" parent="NPCs" unique_id=1465378904 instance=ExtResource("2_utjku")]
-position = Vector2(35, 292)
+position = Vector2(35, 308)
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_kv6sj")]
-position = Vector2(21, 276)
+position = Vector2(21, 292)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_gkwh7")
@@ -149,7 +149,7 @@ npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="CutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("6_kv6sj")]
-position = Vector2(757, 178)
+position = Vector2(757, 215)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1771441900]
 position = Vector2(42, -1.5)
