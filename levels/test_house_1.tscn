@@ -110,19 +110,12 @@ color = Color(0.5339886, 0.5192488, 0.6164453, 1)
 
 [node name="IntroCutscene" parent="." unique_id=1663972647 instance=ExtResource("13_vyxtx")]
 position = Vector2(94, 235)
-spawns_player = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutscene" unique_id=1582545012]
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutscene" unique_id=1853392308]
 libraries/ = SubResource("AnimationLibrary_qqplp")
-
-[node name="Camera2D" type="Camera2D" parent="IntroCutscene" unique_id=1648450168]
-position = Vector2(33, -8)
-offset = Vector2(0, -16)
-zoom = Vector2(3.5, 3.5)
-position_smoothing_enabled = true
 
 [node name="RedSprite" type="Sprite2D" parent="IntroCutscene" unique_id=1460341794]
 visible = false
@@ -188,6 +181,7 @@ metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("19_jfh1s")]
 position = Vector2(96, 244)
+starting_zoom = 2.0
 quest = 40
 show_quest_popup = false
 
