@@ -14,6 +14,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
 
+[sub_resource type="Gradient" id="Gradient_7obmh"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1uqe8"]
+gradient = SubResource("Gradient_7obmh")
+
 [node name="Village1Tiles" type="Node2D" unique_id=1593090514]
 metadata/_edit_horizontal_guides_ = [144.0]
 
@@ -85,7 +91,7 @@ tile_map_data = PackedByteArray("AAD9/woAAAAeABUAAAD9/wsAAAAeABYAAAD9/wwAAAAeABc
 tile_set = ExtResource("2_7x0ns")
 
 [node name="InvisibleWall" type="TileMapLayer" parent="VillageLayer" unique_id=1212859726]
-tile_map_data = PackedByteArray("AABUAAIAAwACAAMAAABUAAMAAwACAAMAAABUAAQAAwACAAMAAABUAAUAAwACAAMAAABUAAYAAwACAAMAAABUAAcAAwACAAMAAABUAAgAAwACAAMAAABUAAkAAwACAAMAAABUAAoAAwACAAMAAABUAAsAAwACAAMAAABUAAwAAwACAAMAAABUAA0AAwACAAMAAABUAA4AAwACAAMAAACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAAA=")
+tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAADMAAYAAwACAAMAAADMAAcAAwACAAMAAADMAAgAAwACAAMAAADMAAkAAwACAAMAAADMAAoAAwACAAMAAADMAAsAAwACAAMAAADMAAwAAwACAAMAAADMAA0AAwACAAMAAADMAA4AAwACAAMAAADMAA8AAwACAAMAAADMABAAAwACAAMAAADMABEAAwACAAMAAADMABIAAwACAAMAAAA=")
 tile_set = ExtResource("2_7x0ns")
 
 [node name="GrassLayerBack" type="TileMapLayer" parent="VillageLayer" unique_id=211786688]
@@ -220,3 +226,20 @@ scale = Vector2(1, 20)
 zoom_left = 2.0
 zoom_right = 1.5
 size = 10
+
+[node name="Darkener" type="TextureRect" parent="." unique_id=504933954]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 2926.0
+offset_top = 287.0
+offset_right = 3399.0
+offset_bottom = 352.0
+texture = SubResource("GradientTexture2D_1uqe8")
+
+[node name="Darkener2" type="TextureRect" parent="." unique_id=1403840164]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_left = 3399.0
+offset_top = 304.0
+offset_right = 3569.0
+offset_bottom = 352.0
+texture = SubResource("GradientTexture2D_1uqe8")
+expand_mode = 1
