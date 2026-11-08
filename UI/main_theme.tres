@@ -19,6 +19,50 @@ expand_margin_bottom = 1.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tukj"]
 bg_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
 
+[sub_resource type="Gradient" id="Gradient_g1fjd"]
+offsets = PackedFloat32Array(0, 0.22110553)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g1fjd"]
+gradient = SubResource("Gradient_g1fjd")
+width = 15
+
+[sub_resource type="Gradient" id="Gradient_6tukj"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3xb56"]
+gradient = SubResource("Gradient_6tukj")
+width = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xb56"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 15
+border_color = Color(0, 0, 0, 1)
+expand_margin_top = 5.0
+expand_margin_right = 8.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joxlk"]
+border_width_left = 15
+border_color = Color(0, 0, 0, 1)
+expand_margin_top = 5.0
+expand_margin_right = 8.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_424ss"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 15
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 88.0
+expand_margin_top = 10.0
+expand_margin_right = 4.0
+expand_margin_bottom = 9.0
+
 [resource]
 default_font = ExtResource("1_g1fjd")
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
@@ -30,4 +74,9 @@ Button/styles/focus = SubResource("StyleBoxFlat_g1fjd")
 Button/styles/hover = SubResource("StyleBoxFlat_g1fjd")
 Button/styles/normal = SubResource("StyleBoxFlat_5w2xo")
 Button/styles/pressed = SubResource("StyleBoxFlat_6tukj")
+HSlider/icons/grabber = SubResource("GradientTexture1D_g1fjd")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture1D_3xb56")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_3xb56")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_joxlk")
+HSlider/styles/slider = SubResource("StyleBoxFlat_424ss")
 VBoxContainer/constants/separation = 12
