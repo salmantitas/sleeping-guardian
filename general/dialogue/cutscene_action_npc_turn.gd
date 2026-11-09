@@ -3,20 +3,32 @@ class_name CutsceneActionNPCTurn extends CutsceneAction
 
 @export_enum("left", "right") var finished_direction : String = "left"
 @export var npc : NPC
+@export var duration : float = 0
+
+var timer : float = -1
 
 func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
 		npc.direction = get_facing_direction()
-		npc.update_direction(get_facing_direction())
+		npc.update_direction(npc.global_position + get_facing_direction())
 		npc.update_animation()
-		
+		if duration != 0:
+			timer = 0
+			while timer < duration:
+				await get_tree().process_frame
+			
+			#_on_tween_finished()
+		#else:
 		_on_tween_finished()
-		
-	await get_tree().process_frame
-	finished.emit()
+	
+	else:
+		await get_tree().process_frame
+		finished.emit()
 
-
+func _physics_process(delta: float) -> void:
+	if timer != -1:
+		timer += delta
 
 func _on_tween_finished() -> void:
 	npc.process_mode = Node.PROCESS_MODE_INHERIT

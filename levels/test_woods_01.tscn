@@ -22,6 +22,8 @@
 [ext_resource type="Script" uid="uid://b4hu8frmltqj8" path="res://general/dialogue/cutscene_action_npc_teleport.gd" id="20_dhcuu"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/music/village_theme.wav" id="20_yrl22"]
 [ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="21_tkpup"]
+[ext_resource type="AudioStream" uid="uid://q44ffv3wb0xq" path="res://assets/music/guardian_slumber.wav" id="21_ur3ae"]
+[ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="22_umcv1"]
 [ext_resource type="Script" uid="uid://cvtnbxxofcbkg" path="res://general/npc_action/npc_action_jump.gd" id="22_yqeuc"]
 [ext_resource type="Script" uid="uid://cpptrdidok2dy" path="res://general/npc_action/npc_action_stop.gd" id="23_g6plx"]
 
@@ -485,6 +487,12 @@ npc = NodePath("../../../../Bluebell")
 finished_direction = "left"
 metadata/_custom_type_script = "uid://b4hu8frmltqj8"
 
+[node name="CutsceneActionMusic" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene" unique_id=1269682451]
+script = ExtResource("10_tdkxf")
+track = ExtResource("21_ur3ae")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
 [node name="DialogueText" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=74816058]
 script = ExtResource("7_qqgjb")
 text = "That's him."
@@ -527,7 +535,7 @@ playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1849517671 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(6934, 554)
+position = Vector2(6968, 554)
 script = ExtResource("9_t64ya")
 timing_method = 1
 object_to_move = NodePath("../../../../Bluebell")
@@ -542,11 +550,17 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene3" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1572108648]
 script = ExtResource("8_r4iht")
-playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
+[node name="CutsceneActionNPCTurn" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene3" unique_id=219546248 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_umcv1")
+finished_direction = "right"
+npc = NodePath("../../../../Bluebell")
+duration = 1.0
+metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
+
 [node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1910642718 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(6914, 554)
+position = Vector2(6934, 554)
 script = ExtResource("9_t64ya")
 timing_method = 1
 object_to_move = NodePath("../../../../Bluebell")
@@ -557,7 +571,17 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 script = ExtResource("8_r4iht")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionSceneTransition" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1438501881]
+[node name="CutsceneActionAnimation" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene4" unique_id=432521550 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("13_8el7p")
+animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
+animation_name = "tree_waking"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
+[node name="DialogueCutscene5" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1004678311]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene5" unique_id=1478997355]
 script = ExtResource("18_pohws")
 target_level = "uid://bglwyirthxubp"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
