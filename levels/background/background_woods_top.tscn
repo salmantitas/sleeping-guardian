@@ -1,82 +1,12 @@
 [gd_scene format=3 uid="uid://cqwjp3ftu0uyi"]
 
-[ext_resource type="Texture2D" uid="uid://cutg42sjxnsru" path="res://levels/background/background_village.png" id="1_e7omn"]
 [ext_resource type="Texture2D" uid="uid://dubhs1ew13c3j" path="res://levels/background/background_woods_top.png" id="1_fx3qa"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_fx3qa"]
-[ext_resource type="Texture2D" uid="uid://cmsrirssqy6kq" path="res://levels/background/clouds_1.png" id="3_dbywk"]
+[ext_resource type="PackedScene" uid="uid://ba5o2fd5di7s" path="res://levels/background/background_road.tscn" id="5_hubfv"]
 
 [node name="BackgroundWoodsTop" type="Node2D" unique_id=2005966681]
 
-[node name="ParallaxLayer01" type="Parallax2D" parent="." unique_id=79839546]
-scroll_scale = Vector2(0.01, 1)
-repeat_size = Vector2(480, 270)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer01" unique_id=44208812]
-texture = ExtResource("1_fx3qa")
-vframes = 6
-
-[node name="ParallaxFog" parent="ParallaxLayer01" unique_id=119102692 instance=ExtResource("2_fx3qa")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer02" type="Parallax2D" parent="." unique_id=1921673288]
-scroll_scale = Vector2(0.02, 1)
-repeat_size = Vector2(480, 0)
-autoscroll = Vector2(0.2, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=1564909254]
-texture = ExtResource("3_dbywk")
-vframes = 3
-
-[node name="Sprite2D2" type="Sprite2D" parent="ParallaxLayer02" unique_id=2007825376]
-position = Vector2(196, 10)
-texture = ExtResource("3_dbywk")
-vframes = 3
-frame = 1
-
-[node name="Sprite2D3" type="Sprite2D" parent="ParallaxLayer02" unique_id=1381098243]
-position = Vector2(280, 37)
-texture = ExtResource("3_dbywk")
-vframes = 3
-frame = 2
-
-[node name="ParallaxFog" parent="ParallaxLayer02" unique_id=329644787 instance=ExtResource("2_fx3qa")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer03" type="Parallax2D" parent="." unique_id=290156261]
-scroll_scale = Vector2(0.03, 1)
-repeat_size = Vector2(480, 0)
-autoscroll = Vector2(0.3, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer03" unique_id=913925534]
-texture = ExtResource("1_e7omn")
-vframes = 10
-frame = 1
-
-[node name="ParallaxFog" parent="ParallaxLayer03" unique_id=59968925 instance=ExtResource("2_fx3qa")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
-
-[node name="ParallaxLayer04" type="Parallax2D" parent="." unique_id=2076331213]
-scroll_scale = Vector2(0.04, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04" unique_id=492518157]
-position = Vector2(-48, 0)
-texture = ExtResource("1_fx3qa")
-vframes = 6
-frame = 1
-
-[node name="ParallaxFog" parent="ParallaxLayer04" unique_id=1437413295 instance=ExtResource("2_fx3qa")]
-repeat_times = 3
-follow_viewport = false
-ignore_camera_scroll = true
+[node name="BackgroundRoad" parent="." unique_id=1303672481 instance=ExtResource("5_hubfv")]
 
 [node name="ParallaxLayer60" type="Parallax2D" parent="." unique_id=425968332]
 scroll_scale = Vector2(0.6, 1)

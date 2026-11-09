@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clqg4r84lmjir"]
 
-[ext_resource type="PackedScene" uid="uid://cd4ycqeuu6kwi" path="res://levels/background/woods_01_tiles.tscn" id="1_y78fs"]
+[ext_resource type="PackedScene" uid="uid://cltsf3olndbc3" path="res://levels/background/test_woods_tiles.tscn" id="1_y78fs"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_dhcuu"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_ur3ae"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_umcv1"]
@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://cdlufvt6uf2w8" path="res://assets/audio/boss_1_attack.wav" id="17_bgoy2"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="18_pohws"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="19_d51a0"]
+[ext_resource type="Script" uid="uid://b4hu8frmltqj8" path="res://general/dialogue/cutscene_action_npc_teleport.gd" id="20_dhcuu"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/music/village_theme.wav" id="20_yrl22"]
 [ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="21_tkpup"]
 [ext_resource type="Script" uid="uid://cvtnbxxofcbkg" path="res://general/npc_action/npc_action_jump.gd" id="22_yqeuc"]
@@ -32,158 +33,14 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
+tracks/0/path = NodePath("../Bluebell:process_mode")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1454, 68)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../ForestTiles/CollapseLayer1:enabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../ForestTiles/CollapseLayer2:enabled")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../ForestTiles/CollapseLayer3:enabled")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("../Bluebell:process_mode")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [8]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:flip_h")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot:position")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontTop:position")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-14, 2)]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontBottom:position")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-24, 33)]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackTop:position")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(20, 14)]
-}
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackBottom:position")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(29, 41)]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot:scale")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_c7hqp"]
@@ -192,22 +49,10 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/CollapseLayer1:enabled")
+tracks/0/path = NodePath("../Bluebell:process_mode")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Bluebell:process_mode")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -217,256 +62,28 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_freui"]
 resource_name = "collapse2"
 length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/CollapseLayer2:enabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="Animation" id="Animation_lfyjl"]
 resource_name = "collapse3"
 length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/CollapseLayer3:enabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="Animation" id="Animation_x4pth"]
 resource_name = "tree1"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.13333334, 0.40000004, 0.8000001, 0.86666673),
-"transitions": PackedFloat32Array(0.5, 1, 0.5, 0.5),
-"update": 0,
-"values": [Vector2(1454, 68), Vector2(1295, -96), Vector2(1217, 164), Vector2(1217, 164)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666666, 0.13333334, 0.8000001, 0.8666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [17, 24, 25, 24, 18]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:flip_h")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.40000004),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.1, 0.13333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(-1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_00jyy"]
 resource_name = "tree2"
 length = 0.23
 step = 0.0333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(0.5),
-"update": 0,
-"values": [Vector2(1217, 164)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [24]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontTop:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.23),
-"transitions": PackedFloat32Array(1, 1, 1, 0.14865066),
-"update": 0,
-"values": [Vector2(-22, 2), Vector2(-30, -6), Vector2(-30, -6), Vector2(-30, -6)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontBottom:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.23),
-"transitions": PackedFloat32Array(1, 1, 1, 0.14865066),
-"update": 0,
-"values": [Vector2(-32, 41), Vector2(-40, 25), Vector2(-40, 25), Vector2(-40, 50)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackTop:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.23),
-"transitions": PackedFloat32Array(1, 1, 1, 0.14865066),
-"update": 0,
-"values": [Vector2(28, 7), Vector2(36, -1), Vector2(36, -1), Vector2(36, -1)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackBottom:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.23),
-"transitions": PackedFloat32Array(1, 1, 1, 0.14865066),
-"update": 0,
-"values": [Vector2(36, 41), Vector2(44, 25), Vector2(44, 25), Vector2(44, 50)]
-}
 
 [sub_resource type="Animation" id="Animation_ipegr"]
 resource_name = "tree_angry"
 length = 0.2
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [16, 17, 18]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, -16)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontTop:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(-14, 2), Vector2(-22, -2), Vector2(-22, 2)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmFrontBottom:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(-24, 33), Vector2(-32, 33), Vector2(-32, 41)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackTop:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(20, 7), Vector2(28, 3), Vector2(28, 7)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree/ArmPivot/ArmBackBottom:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(28, 34), Vector2(36, 34), Vector2(36, 41)]
-}
 
 [sub_resource type="Animation" id="Animation_xd2ms"]
 resource_name = "tree_waking"
 length = 0.4
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../ForestTiles/ForestLayer/ObstacleTree:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [8, 9, 10, 11]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6ai7y"]
 _data = {
@@ -487,26 +104,12 @@ size = Vector2(43, 20)
 
 [node name="TestWoods01" type="Node2D" unique_id=1029720771]
 
-[node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_y78fs")]
+[node name="WoodsTiles" parent="." unique_id=1593090514 instance=ExtResource("1_y78fs")]
 
-[node name="ObstacleTree" parent="ForestTiles/ForestLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="4" unique_id=1499829914]
-position = Vector2(1454, 68)
-frame = 8
-
-[node name="ArmFrontTop" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="0" unique_id=453518759]
-position = Vector2(-14, 2)
-
-[node name="ArmFrontBottom" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="1" unique_id=706590525]
-position = Vector2(-24, 33)
-
-[node name="ArmBackTop" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="2" unique_id=363459106]
-position = Vector2(20, 14)
-
-[node name="ArmBackBottom" parent="ForestTiles/ForestLayer/ObstacleTree/ArmPivot" parent_id_path=PackedInt32Array(1593090514, 572416857) index="3" unique_id=1087992672]
-position = Vector2(29, 41)
-
-[node name="PlayerSpawner" parent="ForestTiles" index="9" unique_id=532627325]
-quest = -1
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_ur3ae")]
+position = Vector2(5899, 292)
+facing_left = false
+npc_resource = ExtResource("4_umcv1")
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_dhcuu")]
 position = Vector2(223, -10)
@@ -514,12 +117,8 @@ size = 3
 location = 3
 target_level = "uid://dk74agc3if2kh"
 
-[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_ur3ae")]
-position = Vector2(181, 260)
-npc_resource = ExtResource("4_umcv1")
-
 [node name="IntroCutsceneTrigger" parent="." unique_id=636427751 instance=ExtResource("5_p16pi")]
-position = Vector2(92, 243)
+position = Vector2(5924, 276)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=1851807129]
 shape = SubResource("RectangleShape2D_mnx3b")
@@ -595,7 +194,19 @@ metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1077958007]
 script = ExtResource("7_qqgjb")
-text = "Umm... I did what I had to."
+text = "I..."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText14" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1856508163]
+script = ExtResource("7_qqgjb")
+text = "Let's keep moving."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText15" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1855554501]
+script = ExtResource("7_qqgjb")
+text = "The Sleeping Guardian is pretty close."
 npc_info = ExtResource("11_0k14o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -605,31 +216,13 @@ text = "Okay."
 npc_info = ExtResource("4_umcv1")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1968450148]
-script = ExtResource("7_qqgjb")
-text = "... Did you maybe have any other questions?"
-npc_info = ExtResource("11_0k14o")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=111118557]
-script = ExtResource("7_qqgjb")
-text = "No. Show me this Sleeping Guardian."
-npc_info = ExtResource("4_umcv1")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText13" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1683160498]
-script = ExtResource("7_qqgjb")
-text = "Right."
-npc_info = ExtResource("11_0k14o")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
 [node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1237902906]
 script = ExtResource("8_r4iht")
 playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=2061454705 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(241, 250)
+position = Vector2(241, 248)
 script = ExtResource("9_t64ya")
 timing_method = 2
 object_to_move = NodePath("../../../../Bluebell")
@@ -640,6 +233,23 @@ script = ExtResource("10_tdkxf")
 track = ExtResource("20_yrl22")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
+[node name="CutsceneTrigger" parent="." unique_id=238594171 instance=ExtResource("5_p16pi")]
+position = Vector2(6970, 378)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1501404162]
+position = Vector2(16.5, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="DialogueInteractions" parent="CutsceneTrigger" unique_id=224062665 instance=ExtResource("6_6pb12")]
+position = Vector2(-21, -209)
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1068824788]
+script = ExtResource("7_qqgjb")
+text = "It's down this way."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="GroundCollapseTrigger" parent="." unique_id=1135737397 instance=ExtResource("5_p16pi")]
 position = Vector2(1381, 155)
@@ -851,6 +461,107 @@ script = ExtResource("18_pohws")
 target_level = "uid://bglwyirthxubp"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
+[node name="GuardianTrigger" parent="." unique_id=1663972647 instance=ExtResource("5_p16pi")]
+position = Vector2(6951, 554)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuardianTrigger" unique_id=155395738]
+position = Vector2(16.5, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="DialogueInteractions" parent="GuardianTrigger" unique_id=684919507 instance=ExtResource("6_6pb12")]
+position = Vector2(3, 129)
+next_quest_index = 60
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=2128062583]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCTeleport" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene" unique_id=882955346 node_paths=PackedStringArray("npc")]
+position = Vector2(7009, 565)
+script = ExtResource("20_dhcuu")
+npc = NodePath("../../../../Bluebell")
+finished_direction = "left"
+metadata/_custom_type_script = "uid://b4hu8frmltqj8"
+
+[node name="DialogueText" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=74816058]
+script = ExtResource("7_qqgjb")
+text = "That's him."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=394054438]
+script = ExtResource("7_qqgjb")
+text = "The Sleeping Guardian."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=76693781]
+script = ExtResource("7_qqgjb")
+text = "No one knows where it came from."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1117392056]
+script = ExtResource("7_qqgjb")
+text = "But it's been there forever."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=604631038]
+script = ExtResource("7_qqgjb")
+text = "They say he used to guard the village."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=2094572066]
+script = ExtResource("7_qqgjb")
+text = "I think you can guess the rest."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene2" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1790889042]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1849517671 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(6934, 554)
+script = ExtResource("9_t64ya")
+timing_method = 1
+object_to_move = NodePath("../../../../Bluebell")
+move_duration = 0.1
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueText7" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=388798549]
+script = ExtResource("7_qqgjb")
+text = "Wait, don't go any nearer."
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene3" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1572108648]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1910642718 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(6914, 554)
+script = ExtResource("9_t64ya")
+timing_method = 1
+object_to_move = NodePath("../../../../Bluebell")
+move_duration = 0.1
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueCutscene4" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=582764795]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1438501881]
+script = ExtResource("18_pohws")
+target_level = "uid://bglwyirthxubp"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("19_d51a0")
 track = ExtResource("20_yrl22")
@@ -982,4 +693,4 @@ script = ExtResource("23_g6plx")
 face_left = false
 metadata/_custom_type_script = "uid://cpptrdidok2dy"
 
-[editable path="ForestTiles"]
+[editable path="WoodsTiles"]
