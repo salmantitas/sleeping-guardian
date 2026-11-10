@@ -22,6 +22,9 @@ size = Vector2(32, 32)
 
 [node name="Road3Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_ervht")]
 
+[node name="CanvasModulate" parent="Road3Tiles" index="4" unique_id=2047807925]
+visible = true
+
 [node name="PlayerSpawner" parent="Road3Tiles" index="5" unique_id=532627325]
 position = Vector2(2275, 210)
 

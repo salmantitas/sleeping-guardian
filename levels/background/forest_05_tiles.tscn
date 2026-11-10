@@ -21,10 +21,11 @@
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="18_4nqsc"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="19_vvgk1"]
 
-
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck7js"]
-size = Vector2(104.25, 20)
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve1ag"]
+size = Vector2(64, 32)
 
 [node name="ForestTiles" type="Node2D" unique_id=1593090514]
 
@@ -169,17 +170,17 @@ metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("12_vurn3")]
 position = Vector2(1402, 228)
-starting_camera_zoom = 1.5
-camera_offset = Vector2(0, -64)
+starting_zoom = 1.5
+camera_offset = Vector2(0, -48)
 quest = 90
 collision_map = NodePath("../ForestLayer")
 
 [node name="RightAreaTrigger" parent="." unique_id=1663972647 instance=ExtResource("13_oa2nm")]
-position = Vector2(1484, 218)
+position = Vector2(1452, 218)
 repeatable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightAreaTrigger" unique_id=462086892]
-position = Vector2(9.25, 19)
+position = Vector2(12.25, 19)
 shape = SubResource("RectangleShape2D_ck7js")
 
 [node name="DialogueInteractions" parent="RightAreaTrigger" unique_id=684919507 instance=ExtResource("14_1oyhl")]
@@ -204,12 +205,13 @@ animation_speed_factor = 200.0
 metadata/_custom_type_script = "uid://mb6joqmkdgrg"
 
 [node name="LeftAreaTrigger" parent="." unique_id=1323015437 instance=ExtResource("13_oa2nm")]
-position = Vector2(1, 186)
+position = Vector2(33, 186)
 repeatable = true
+wait_frames = 90
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftAreaTrigger" unique_id=1570293275]
-position = Vector2(9.25, 19)
-shape = SubResource("RectangleShape2D_ck7js")
+position = Vector2(-1, 25)
+shape = SubResource("RectangleShape2D_ve1ag")
 
 [node name="DialogueInteractions" parent="LeftAreaTrigger" unique_id=866525978 instance=ExtResource("14_1oyhl")]
 position = Vector2(-104, -77)
@@ -246,28 +248,29 @@ target_level = "uid://cgnwrbh8cxm1j"
 [node name="CameraTriggerImmediate3" parent="CameraTriggers" unique_id=2018023214 instance=ExtResource("13_ve1ag")]
 position = Vector2(1127, 68)
 scale = Vector2(9, 10)
-zoom_enter = 1.5
-camera_offset = Vector2(0, -80)
+camera_offset = Vector2(0, -64)
 reset_offset_on_exit = false
+zoom_enter = 1.5
 
 [node name="CameraTriggerImmediate5" parent="CameraTriggers" unique_id=1829374769 instance=ExtResource("13_ve1ag")]
 position = Vector2(999, -12)
 scale = Vector2(6, 10)
-zoom_enter = 1.5
 camera_offset = Vector2(0, -64)
 reset_offset_on_exit = false
+zoom_enter = 1.5
 
 [node name="CameraTriggerImmediate4" parent="CameraTriggers" unique_id=1879683066 instance=ExtResource("13_ve1ag")]
-position = Vector2(1231, 115)
+position = Vector2(1231, 163)
 scale = Vector2(4, 4)
-zoom_enter = 1.5
-camera_offset = Vector2(0, -64)
+camera_offset = Vector2(0, -48)
 reset_offset_on_exit = false
+zoom_enter = 1.5
 
 [node name="CameraTriggerImmediate" parent="CameraTriggers" unique_id=1617351895 instance=ExtResource("13_ve1ag")]
 position = Vector2(911, 36)
 scale = Vector2(4, 4)
 camera_offset = Vector2(0, 48)
+zoom_enter = 1.0
 
 [node name="CameraTriggerImmediate2" parent="CameraTriggers" unique_id=1291893832 instance=ExtResource("13_ve1ag")]
 position = Vector2(384.00003, -28)

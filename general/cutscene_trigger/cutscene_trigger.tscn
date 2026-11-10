@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ujxujxqvyl81" path="res://general/cutscene_trigger/cutscene_trigger.gd" id="1_pmjx2"]
 
 [node name="CutsceneTrigger" type="Area2D" unique_id=1663972647]
-z_index = 1
+z_index = 2
 collision_layer = 0
 collision_mask = 32768
 script = ExtResource("1_pmjx2")

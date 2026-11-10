@@ -11,9 +11,12 @@ var next_quest_index : int = -1
 
 @export var repeatable : bool = false
 @export var spawns_player : bool = false
+@export var wait_frames : int = 0 
 
 func _ready() -> void:
+	monitoring = false
 	body_entered.connect(_on_body_entered)
+	SignalBus.player_spawned.connect(_on_player_spawned)
 	
 	for c in get_children():
 		if c is DialogueInteractions:
@@ -21,6 +24,13 @@ func _ready() -> void:
 			if c.quest_prerequisites[0] > -1:
 				quest_prerequisites = c.quest_prerequisites
 			break
+
+func _on_player_spawned() -> void:
+	for i in wait_frames:
+		await get_tree().process_frame
+	
+	#body_entered.connect(_on_body_entered)
+	monitoring = true
 
 func _on_body_entered(_b : Node2D) -> void:
 	if quest_prerequisites[0] > -1:

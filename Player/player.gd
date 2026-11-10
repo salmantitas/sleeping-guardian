@@ -48,7 +48,7 @@ signal death
 @export var wall_h_speed_velocity : float = 150
 #endregion
 
-var controls_frozen : bool = false
+var controls_frozen : bool = true
 
 var previous_direction : Vector2
 
@@ -98,6 +98,7 @@ func _ready() -> void:
 	
 	DialogueSystem.started.connect(_on_dialogue_started)
 	DialogueSystem.finished.connect(_on_dialogue_finished)
+	SignalBus.player_spawned.connect(_on_player_spawned)
 	
 	#SignalBus.input_hint_changed.connect(_input_hint_changed)
 	damage_area.damage_taken.connect( _on_damage_taken )
@@ -291,6 +292,9 @@ func _get_move_speed() -> float:
 		#return walk_deceleration
 	#else: 
 		#return run_deceleration 
+
+func _on_player_spawned() -> void:
+	controls_frozen = false
 
 func _on_dialogue_started() -> void:
 	controls_frozen = true

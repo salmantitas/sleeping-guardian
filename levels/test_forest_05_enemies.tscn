@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_36oev"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="9_6k3x8"]
 
-
 [node name="TestForest05Enemies" type="Node2D" unique_id=1029720771]
 
 [node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_36oev")]
@@ -59,3 +58,5 @@ position = Vector2(183, 35)
 
 [node name="EnemyBasic5" parent="Enemies" unique_id=1719816344 instance=ExtResource("9_6k3x8")]
 position = Vector2(526, 30)
+
+[editable path="ForestTiles"]

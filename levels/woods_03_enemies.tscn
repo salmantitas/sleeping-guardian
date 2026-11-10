@@ -9,8 +9,6 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="16_3kpqi"]
 [ext_resource type="PackedScene" uid="uid://bn3oudtptasw2" path="res://levels/background/woods_03_tiles.tscn" id="19_vlngf"]
 
-
-
 [node name="TestForest03Enemies" type="Node2D" unique_id=1029720771]
 
 [node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("19_vlngf")]
@@ -69,3 +67,5 @@ position = Vector2(144, 212)
 
 [node name="EnemyWoodsRanged6" parent="Enemies" unique_id=913190952 instance=ExtResource("8_isk0x")]
 position = Vector2(527, 132)
+
+[editable path="ForestTiles"]

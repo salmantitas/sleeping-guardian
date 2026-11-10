@@ -262,7 +262,7 @@ size = Vector2(9, 26)
 size = Vector2(14, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
-size = Vector2(128, 32)
+size = Vector2(64, 32)
 
 [node name="EnemyWoodsFast" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
@@ -275,7 +275,7 @@ metadata/_custom_type_script = "uid://n8re0ppw3s51"
 modulate = Color(0, 1, 0, 1)
 texture = ExtResource("3_ritw0")
 hframes = 8
-vframes = 8
+vframes = 10
 
 [node name="AlertSprite" type="Sprite2D" parent="." unique_id=363510061]
 modulate = Color(1, 1, 1, 0)
@@ -367,8 +367,8 @@ unique_name_in_owner = true
 script = ExtResource("16_xvi7k")
 attack_range = 16.0
 move_speed = 90.0
-cooldown = 2.0
 attack_area = NodePath("../../AttackArea")
+cooldown = 2.0
 metadata/_custom_type_script = "uid://d3tksasyj6fjo"
 
 [node name="Recovery" type="Node" parent="EnemyStateMachine" unique_id=1106493142]
@@ -381,9 +381,9 @@ script = ExtResource("17_j02je")
 duration = 0.4
 
 [node name="PlayerSensor" type="Area2D" parent="." unique_id=127595795]
-visible = false
 script = ExtResource("18_otyng")
 metadata/_custom_type_script = "uid://beq7bxbv5bbf3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSensor" unique_id=670648975]
+position = Vector2(32, 0)
 shape = SubResource("RectangleShape2D_b1lj4")

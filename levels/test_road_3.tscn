@@ -29,6 +29,9 @@ position = Vector2(1368, 0)
 [node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
 position = Vector2(1368, 0)
 
+[node name="CanvasModulate" parent="Road1Tiles" index="4" unique_id=2047807925]
+visible = true
+
 [node name="PlayerSpawner" parent="Road1Tiles" index="5" unique_id=532627325]
 position = Vector2(1393, 260)
 starting_zoom = 1.5

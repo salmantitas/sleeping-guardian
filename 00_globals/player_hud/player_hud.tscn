@@ -220,6 +220,16 @@ colors = PackedColorArray(0, 0, 0, 0.5882353, 0, 0, 0, 0.5882353)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_c6863"]
 gradient = SubResource("Gradient_coepu")
 
+[sub_resource type="Gradient" id="Gradient_0oeod"]
+offsets = PackedFloat32Array(0.023255814, 0.99418604, 1)
+colors = PackedColorArray(1, 0, 0, 0, 1, 0, 0, 0.13095239, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_0oeod")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
 [sub_resource type="Animation" id="Animation_k5c7p"]
 length = 0.001
 tracks/0/type = "value"
@@ -485,24 +495,43 @@ text = "MAIN MENU
 
 [node name="TutorialHud" type="Control" parent="." unique_id=1747166623]
 layout_mode = 3
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.425
+anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -161.0
+offset_top = -29.875
+offset_right = 161.0
+offset_bottom = 29.875
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
 theme = ExtResource("3_0sygu")
 script = ExtResource("4_0oeod")
 
+[node name="TextureRect" type="TextureRect" parent="TutorialHud" unique_id=1329256168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xrivr")
+
 [node name="RichTextLabel" type="RichTextLabel" parent="TutorialHud" unique_id=123491756]
-layout_mode = 0
-offset_left = -141.0
-offset_right = 181.0
-offset_bottom = 80.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -40.0
+offset_right = 161.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 text = "Press ARROW KEYS for movement"
 horizontal_alignment = 1

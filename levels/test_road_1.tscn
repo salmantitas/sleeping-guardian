@@ -14,6 +14,8 @@
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="12_i38lt"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="14_1tiwo"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="14_5uebh"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="15_7ymmu"]
+[ext_resource type="AudioStream" uid="uid://c08urs27gpvcd" path="res://assets/music/camp_theme.wav" id="16_y0868"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkwh7"]
 size = Vector2(32, 32)
@@ -108,7 +110,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=785309231]
 script = ExtResource("8_7irh2")
-text = "Can it."
+text = "Alright, alright, I get it."
 npc_info = ExtResource("12_i38lt")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -179,5 +181,10 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("14_5uebh")
 target_level = "uid://d0qtehwqgwrw0"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=2097414424]
+script = ExtResource("15_7ymmu")
+track = ExtResource("16_y0868")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [editable path="RoadTiles"]

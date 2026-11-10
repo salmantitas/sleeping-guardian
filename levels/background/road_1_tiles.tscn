@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="3_xio5w"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_h61c8"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="6_w2f0h"]
-[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_v3h8o"]
 [ext_resource type="PackedScene" uid="uid://db3altcftk1ir" path="res://general/tutorial/tutorial_box.tscn" id="8_2shqc"]
-[ext_resource type="AudioStream" uid="uid://c08urs27gpvcd" path="res://assets/music/camp_theme.wav" id="8_lsei5"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="10_y7i3i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
@@ -144,11 +142,6 @@ color = Color(0.2, 0.20999995, 0.4, 1)
 position = Vector2(16, 308)
 starting_zoom = 2.0
 show_quest_popup = false
-
-[node name="MusicAutoTrigger" type="Node" parent="." unique_id=549079843]
-script = ExtResource("7_v3h8o")
-track = ExtResource("8_lsei5")
-metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [node name="Tutorials" type="Node2D" parent="." unique_id=1047833492]
 position = Vector2(0, 47)
