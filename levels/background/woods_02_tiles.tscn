@@ -13,8 +13,6 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="15_cuygo"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="16_o8u2m"]
 
-
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rnal5"]
 blend_mode = 2
 
@@ -293,7 +291,7 @@ metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("11_ck7js")]
 position = Vector2(619, 157)
-starting_camera_zoom = 1.5
+starting_zoom = 1.5
 quest = 50
 show_quest_popup = false
 collision_map = NodePath("../ForestLayer")

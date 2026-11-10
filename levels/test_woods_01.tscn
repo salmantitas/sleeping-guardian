@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="5_p16pi"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="6_6pb12"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="7_qqgjb"]
+[ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="8_0k14o"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_r4iht"]
+[ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="9_b0rlc"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="9_t64ya"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="10_tdkxf"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="11_0k14o"]
@@ -26,6 +28,12 @@
 [ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="22_umcv1"]
 [ext_resource type="Script" uid="uid://cvtnbxxofcbkg" path="res://general/npc_action/npc_action_jump.gd" id="22_yqeuc"]
 [ext_resource type="Script" uid="uid://cpptrdidok2dy" path="res://general/npc_action/npc_action_stop.gd" id="23_g6plx"]
+[ext_resource type="Script" uid="uid://b70rig0i1nwp7" path="res://general/dialogue/cutscene_action_enemy_animation.gd" id="23_p16pi"]
+[ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="24_6pb12"]
+[ext_resource type="Resource" uid="uid://r1ujdd48xbsn" path="res://npc/00_npcs_resources/npc_tree.tres" id="24_tdkxf"]
+[ext_resource type="Script" uid="uid://5fh5esv5hn4l" path="res://general/dialogue/cutscene_action_enemy_attack.gd" id="25_qqgjb"]
+[ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="26_r4iht"]
+[ext_resource type="Script" uid="uid://g7ox07pjf7fs" path="res://general/dialogue/cutscene_action_player_jump.gd" id="27_t64ya"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mnx3b"]
 size = Vector2(32, 32)
@@ -100,7 +108,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(43, 20)
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qqgjb"]
+size = Vector2(64, 179)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 
@@ -130,6 +141,28 @@ libraries/ = SubResource("AnimationLibrary_6ai7y")
 
 [node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=1414791485 instance=ExtResource("6_6pb12")]
 position = Vector2(-10, -205)
+
+[node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1775463382]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1215619898 node_paths=PackedStringArray("object")]
+script = ExtResource("8_0k14o")
+object = NodePath("../../../../WoodsTiles/Wildlife/Rabbit")
+new_process_mode = 3
+metadata/_custom_type_script = "uid://c7rinujrx0w27"
+
+[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=393854962]
+position = Vector2(5976, 327)
+script = ExtResource("9_b0rlc")
+move_duration = 1.0
+metadata/_custom_type_script = "uid://dtuyn6dt38or4"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=849816137]
+position = Vector2(24, 11)
+script = ExtResource("15_ubaa2")
+metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=813103170]
 script = ExtResource("7_qqgjb")
@@ -185,11 +218,11 @@ text = "Did you like killing?"
 npc_info = ExtResource("4_umcv1")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=795553189]
+[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=795553189]
 script = ExtResource("8_r4iht")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1863587164]
+[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1863587164]
 script = ExtResource("10_tdkxf")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
@@ -218,29 +251,40 @@ text = "Okay."
 npc_info = ExtResource("4_umcv1")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1237902906]
+[node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1237902906]
 script = ExtResource("8_r4iht")
 playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=2061454705 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(241, 248)
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=2061454705 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(7011, 367)
 script = ExtResource("9_t64ya")
 timing_method = 2
 object_to_move = NodePath("../../../../Bluebell")
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=923263105]
+[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=923263105]
 script = ExtResource("10_tdkxf")
 track = ExtResource("20_yrl22")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
+[node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=41102868 node_paths=PackedStringArray("object")]
+script = ExtResource("8_0k14o")
+object = NodePath("../../../../WoodsTiles/Wildlife/Rabbit")
+metadata/_custom_type_script = "uid://c7rinujrx0w27"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=987725315]
+position = Vector2(24, 11)
+script = ExtResource("15_ubaa2")
+target_zoom = 1.5
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
 [node name="CutsceneTrigger" parent="." unique_id=238594171 instance=ExtResource("5_p16pi")]
 position = Vector2(6970, 378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1501404162]
-position = Vector2(16.5, 0)
+position = Vector2(6.5, -21)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="DialogueInteractions" parent="CutsceneTrigger" unique_id=224062665 instance=ExtResource("6_6pb12")]
@@ -252,6 +296,50 @@ script = ExtResource("7_qqgjb")
 text = "It's down this way."
 npc_info = ExtResource("11_0k14o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="CutsceneTrigger3" parent="." unique_id=1663972647 instance=ExtResource("5_p16pi")]
+position = Vector2(6970, 378)
+repeatable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger3" unique_id=1441294146]
+position = Vector2(6.5, -21)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="DialogueInteractions" parent="CutsceneTrigger3" unique_id=684919507 instance=ExtResource("6_6pb12")]
+position = Vector2(-21, -209)
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger3/DialogueInteractions" unique_id=1693446625]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="CutsceneTrigger3/DialogueInteractions/DialogueCutscene" unique_id=479546779]
+script = ExtResource("10_tdkxf")
+track = ExtResource("20_yrl22")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
+[node name="CutsceneTrigger2" parent="." unique_id=944166062 instance=ExtResource("5_p16pi")]
+position = Vector2(7018, 442)
+repeatable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger2" unique_id=157464634]
+position = Vector2(6.5, 36.5)
+shape = SubResource("RectangleShape2D_qqgjb")
+
+[node name="DialogueInteractions" parent="CutsceneTrigger2" unique_id=838931416 instance=ExtResource("6_6pb12")]
+position = Vector2(-21, -209)
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger2/DialogueInteractions" unique_id=243876368]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="CutsceneTrigger2/DialogueInteractions/DialogueCutscene" unique_id=72505266]
+script = ExtResource("10_tdkxf")
+track = ExtResource("21_ur3ae")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="GroundCollapseTrigger" parent="." unique_id=1135737397 instance=ExtResource("5_p16pi")]
 position = Vector2(1381, 155)
@@ -463,14 +551,14 @@ script = ExtResource("18_pohws")
 target_level = "uid://bglwyirthxubp"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
-[node name="GuardianTrigger" parent="." unique_id=1663972647 instance=ExtResource("5_p16pi")]
+[node name="GuardianTrigger" parent="." unique_id=916968883 instance=ExtResource("5_p16pi")]
 position = Vector2(6951, 554)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GuardianTrigger" unique_id=155395738]
-position = Vector2(16.5, 0)
+position = Vector2(16.5, -21)
 shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="DialogueInteractions" parent="GuardianTrigger" unique_id=684919507 instance=ExtResource("6_6pb12")]
+[node name="DialogueInteractions" parent="GuardianTrigger" unique_id=834304415 instance=ExtResource("6_6pb12")]
 position = Vector2(3, 129)
 next_quest_index = 60
 show_quest_popup = false
@@ -544,7 +632,7 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="DialogueText7" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=388798549]
 script = ExtResource("7_qqgjb")
-text = "Wait, don't go any nearer."
+text = "Wait, don't go any closer."
 npc_info = ExtResource("11_0k14o")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -571,19 +659,143 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 script = ExtResource("8_r4iht")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionAnimation" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene4" unique_id=432521550 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("13_8el7p")
-animation_player = NodePath("../../../../IntroCutsceneTrigger/AnimationPlayer")
-animation_name = "tree_waking"
-metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+[node name="CutsceneActionEnemyAnimation" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene4" unique_id=979287454 node_paths=PackedStringArray("enemy")]
+script = ExtResource("23_p16pi")
+enemy = NodePath("../../../../WoodsTiles/EnemyWoodsBossCutscene")
+anim_name = "awaken"
+metadata/_custom_type_script = "uid://b70rig0i1nwp7"
+
+[node name="DialogueText8" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=519185509]
+script = ExtResource("7_qqgjb")
+text = "Bluebell!"
+npc_info = ExtResource("11_0k14o")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1788920429]
+script = ExtResource("7_qqgjb")
+text = "... cleanse ..."
+npc_info = ExtResource("24_tdkxf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene5" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1004678311]
 script = ExtResource("8_r4iht")
+playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionSceneTransition" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene5" unique_id=1478997355]
+[node name="CutsceneActionEnemyAnimation" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene5" unique_id=229730313 node_paths=PackedStringArray("enemy")]
+script = ExtResource("23_p16pi")
+enemy = NodePath("../../../../WoodsTiles/EnemyWoodsBossCutscene")
+anim_name = "anger"
+metadata/_custom_type_script = "uid://b70rig0i1nwp7"
+
+[node name="CutsceneActionPlayerMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene5" unique_id=1414956623]
+position = Vector2(6940, 554)
+script = ExtResource("24_6pb12")
+timing_method = 1
+metadata/_custom_type_script = "uid://mb6joqmkdgrg"
+
+[node name="DialogueCutscene6" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=924772578]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionEnemyAttack" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene6" unique_id=954039423 node_paths=PackedStringArray("enemy")]
+script = ExtResource("25_qqgjb")
+enemy = NodePath("../../../../WoodsTiles/EnemyWoodsBossCutscene")
+anim_name = "attack"
+await_finished = false
+metadata/_custom_type_script = "uid://5fh5esv5hn4l"
+
+[node name="CutsceneActionPlayerMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene6" unique_id=267435607]
+position = Vector2(7021, 555)
+script = ExtResource("24_6pb12")
+timing_method = 1
+metadata/_custom_type_script = "uid://mb6joqmkdgrg"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene6" unique_id=1217281195 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(7021, 554)
+script = ExtResource("9_t64ya")
+timing_method = 1
+object_to_move = NodePath("../../../../Bluebell")
+move_duration = 0.1
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueCutscene7" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=118622681]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene7" unique_id=1788139612 node_paths=PackedStringArray("npc")]
+position = Vector2(7032, 544)
+script = ExtResource("26_r4iht")
+npc = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+
+[node name="CutsceneActionPlayerJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene7" unique_id=672019438]
+position = Vector2(7032, 544)
+script = ExtResource("27_t64ya")
+metadata/_custom_type_script = "uid://g7ox07pjf7fs"
+
+[node name="DialogueCutscene8" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=1194512457]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene8" unique_id=724131044 node_paths=PackedStringArray("npc")]
+position = Vector2(7056, 512)
+script = ExtResource("26_r4iht")
+npc = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+
+[node name="CutsceneActionPlayerJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene8" unique_id=18984355]
+position = Vector2(7044, 512)
+script = ExtResource("27_t64ya")
+jump_velocity = 400.0
+metadata/_custom_type_script = "uid://g7ox07pjf7fs"
+
+[node name="DialogueCutscene9" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=131504762]
+script = ExtResource("8_r4iht")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayerJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene9" unique_id=739256329]
+position = Vector2(7080, 559)
+script = ExtResource("27_t64ya")
+metadata/_custom_type_script = "uid://g7ox07pjf7fs"
+
+[node name="CutsceneActionNPCJump" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene9" unique_id=566479479 node_paths=PackedStringArray("npc")]
+position = Vector2(7093, 559)
+script = ExtResource("26_r4iht")
+npc = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
+
+[node name="DialogueCutscene10" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=2042965676]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene10" unique_id=608650689 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(7390, 554)
+script = ExtResource("9_t64ya")
+timing_method = 1
+object_to_move = NodePath("../../../../Bluebell")
+await_finished = false
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="CutsceneActionPlayerMove" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene10" unique_id=555230423]
+position = Vector2(7371, 553)
+script = ExtResource("24_6pb12")
+finished_direction = "right"
+timing_method = 1
+await_finished = false
+metadata/_custom_type_script = "uid://mb6joqmkdgrg"
+
+[node name="DialogueCutscene11" type="Node" parent="GuardianTrigger/DialogueInteractions" unique_id=260544656]
+script = ExtResource("8_r4iht")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="GuardianTrigger/DialogueInteractions/DialogueCutscene11" unique_id=528946915]
 script = ExtResource("18_pohws")
-target_level = "uid://bglwyirthxubp"
+target_level = "uid://ch2wlrsrbhpq2"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]

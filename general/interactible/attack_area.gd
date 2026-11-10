@@ -9,10 +9,7 @@ var size : Vector2 = Vector2.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for c in get_children():
-		if c is CollisionShape2D:
-			var shape : RectangleShape2D = c.shape as RectangleShape2D
-			size = shape.size
+	_calculate_size()
 	
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_body_entered)
@@ -43,3 +40,9 @@ func flip(direction_x : float) -> void:
 		scale.x = 1
 	elif direction_x < 0:
 		scale.x = -1
+
+func _calculate_size() -> void:
+	for c in get_children():
+		if c is CollisionShape2D:
+			var shape : RectangleShape2D = c.shape as RectangleShape2D
+			size = shape.size

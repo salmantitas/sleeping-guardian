@@ -20,6 +20,8 @@ var distance_to_target : float = 0
 func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
+		
+		target_location = GameData.player.global_position + distance_to_player
 		distance_to_target = calculate_distance_to_target()
 		get_move_direction()
 		
@@ -35,7 +37,7 @@ func play() -> void:
 		npc.update_animation()
 		npc.animation_player.speed_scale = move_speed / animation_speed_factor
 		
-		target_location = GameData.player.global_position + distance_to_player
+		
 		
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)

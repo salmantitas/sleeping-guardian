@@ -17,7 +17,7 @@
 [ext_resource type="Script" uid="uid://b57c0cdevvshu" path="res://general/dialogue/cutscene_action_hud.gd" id="16_u4tla"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="17_eth5g"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="17_klaxj"]
-[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/forest_combat_theme.wav" id="17_u4tla"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="17_u4tla"]
 [ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="17_u8h07"]
 [ext_resource type="Script" uid="uid://dlt112pawhr4k" path="res://general/dialogue/cutscene_action_npc_move_to_player.gd" id="18_prdv5"]
 [ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="19_nvpjp"]

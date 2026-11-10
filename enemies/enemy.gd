@@ -120,3 +120,6 @@ func _get_configuration_warnings() -> PackedStringArray:
 func override_sensor() -> void:
 	sensor_overriden.emit()
 	blackboard.target = GameData.player
+
+func camera_shake(strength : float) -> void:
+	VisualEffects.camera_shake(strength)

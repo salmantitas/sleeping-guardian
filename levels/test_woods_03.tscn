@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://ce4wfa3kx2rah"]
+
+[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_02_tiles.tscn" id="1_jnlnl"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_pkhur"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_y8q2e"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_4cx5j"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="6_j8oaa"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="7_ms6ru"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="13_0yurt"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="14_cu813"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="14_xj75u"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="18_clh1b"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="20_ejvda"]
+[ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="21_hqc7x"]
+[ext_resource type="Script" uid="uid://dlt112pawhr4k" path="res://general/dialogue/cutscene_action_npc_move_to_player.gd" id="22_bb5i0"]
+[ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="23_dyt5w"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="24_gwf4i"]
+
+[node name="TestWoods02" type="Node2D" unique_id=1029720771]
+
+[node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_jnlnl")]
+
+[node name="PlayerSpawner" parent="ForestTiles" index="7" unique_id=532627325]
+position = Vector2(89, 273)
+camera_offset = Vector2(0, -16)
+
+[node name="RightAreaTrigger" parent="ForestTiles" index="8" unique_id=1663972647]
+position = Vector2(-1, 265)
+
+[node name="CutsceneActionPlayer" parent="ForestTiles/RightAreaTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1204328551) index="0" unique_id=1568661195]
+position = Vector2(77, 274)
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_pkhur")]
+position = Vector2(223, -10)
+size = 3
+location = 3
+target_level = "uid://dk74agc3if2kh"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_y8q2e")]
+z_index = 1
+position = Vector2(69, 272)
+npc_resource = ExtResource("4_4cx5j")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("20_ejvda")
+track = ExtResource("18_clh1b")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="QuestEnemies" type="Node2D" parent="." unique_id=1369583281]
+script = ExtResource("21_hqc7x")
+next_quest_index = 80
+show_quest_popup = false
+wait_frames = 90
+
+[node name="DialogueInteractions" parent="QuestEnemies" unique_id=684919507 instance=ExtResource("6_j8oaa")]
+position = Vector2(511, -293)
+
+[node name="DialogueCutscene" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1706901849]
+script = ExtResource("7_ms6ru")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMoveToPlayer" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=990085961 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_bb5i0")
+npc = NodePath("../../../../Bluebell")
+move_duration = 0.1
+move_speed = 300.0
+distance_to_player = Vector2(-192, 0)
+metadata/_custom_type_script = "uid://dlt112pawhr4k"
+
+[node name="CutsceneActionNPCMoveToPlayer2" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=1023006630 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_bb5i0")
+timing_method = 1
+npc = NodePath("../../../../Bluebell")
+move_duration = 1.0
+move_speed = 100.0
+distance_to_player = Vector2(-16, 0)
+metadata/_custom_type_script = "uid://dlt112pawhr4k"
+
+[node name="CutsceneActionPlayerTurn" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=822105155]
+script = ExtResource("23_dyt5w")
+finished_direction = "right"
+metadata/_custom_type_script = "uid://buu8e16oscj00"
+
+[node name="DialogueText" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=449001364]
+script = ExtResource("13_0yurt")
+text = "Are you okay?"
+npc_info = ExtResource("4_4cx5j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=151008618]
+script = ExtResource("13_0yurt")
+text = "Yeah. Compared to Mom, this creature was nothing."
+npc_info = ExtResource("14_xj75u")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1584366768]
+script = ExtResource("13_0yurt")
+text = "Okay..."
+npc_info = ExtResource("4_4cx5j")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=593824615]
+script = ExtResource("13_0yurt")
+text = "..."
+npc_info = ExtResource("14_xj75u")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=603658789]
+script = ExtResource("13_0yurt")
+text = "Let's go. We'll go around the forest to avoid that... thing."
+npc_info = ExtResource("14_xj75u")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene2" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=599542540]
+script = ExtResource("7_ms6ru")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=557463503]
+script = ExtResource("24_gwf4i")
+target_level = "uid://cqag48sd73346"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[node name="DialogueCutscene3" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=296587710]
+script = ExtResource("7_ms6ru")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene3" unique_id=367162418]
+script = ExtResource("24_gwf4i")
+target_level = "uid://cqag48sd73346"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[node name="EnemyWoodsBasic" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_cu813")]
+position = Vector2(362, 260)
+face_left_on_start = true
+
+[editable path="ForestTiles"]

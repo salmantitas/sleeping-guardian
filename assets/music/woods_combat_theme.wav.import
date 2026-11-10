@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ddqvtfiwb6s07"
-path="res://.godot/imported/forest_combat_theme.wav-4a62fbeaebfc8ef7772bc16acafd5135.sample"
+path="res://.godot/imported/woods_combat_theme.wav-88132e722abd4f785ba07e52891a14c5.sample"
 
 [deps]
 
-source_file="res://assets/music/forest_combat_theme.wav"
-dest_files=["res://.godot/imported/forest_combat_theme.wav-4a62fbeaebfc8ef7772bc16acafd5135.sample"]
+source_file="res://assets/music/woods_combat_theme.wav"
+dest_files=["res://.godot/imported/woods_combat_theme.wav-88132e722abd4f785ba07e52891a14c5.sample"]
 
 [params]
 

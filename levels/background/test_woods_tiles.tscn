@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="7_3yw1q"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="8_j3nun"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="9_rb2ot"]
+[ext_resource type="PackedScene" uid="uid://janiirrdjfuc" path="res://bosses/enemy_woods_boss/enemy_woods_boss_cutscene.tscn" id="9_t2ben"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="10_wbshv"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="11_emlbr"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="12_xot0x"]
@@ -125,6 +126,7 @@ tile_map_data = PackedByteArray("AAASABAAAgAAAAAAAAATABAAAgAAAAAAAAAUABAAAgAAAAA
 tile_set = ExtResource("2_jwi37")
 
 [node name="ObstacleTree" type="Sprite2D" parent="ForestLayer" unique_id=1499829914]
+visible = false
 show_behind_parent = true
 z_index = 1
 position = Vector2(6885, 500)
@@ -169,6 +171,9 @@ visible = false
 position = Vector2(-3, 4)
 tile_set = ExtResource("2_jwi37")
 
+[node name="EnemyWoodsBossCutscene" parent="." unique_id=466991387 instance=ExtResource("9_t2ben")]
+position = Vector2(6885, 563)
+
 [node name="Foreground" type="Node2D" parent="." unique_id=997878066]
 z_index = 2
 
@@ -200,10 +205,11 @@ height = 888
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("10_wbshv")]
-position = Vector2(7018, 546)
+position = Vector2(5917, 292)
 starting_zoom = 1.5
 camera_offset = Vector2(0, -48)
 quest = 50
+show_quest_popup = false
 collision_map = NodePath("../ForestLayer")
 
 [node name="LeftAreaTrigger" parent="." unique_id=1663972647 instance=ExtResource("11_emlbr")]

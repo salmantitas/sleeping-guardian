@@ -32,9 +32,7 @@ func setup_quests() -> void:
 	var quest_village_1 : int = 30
 	var quest_village_2 : int = 40
 	var quest_village_3 : int = 50
-	#var quest_forest_blocked : int = 30
-	#var quest_got_across : int = 40
-	var quest_explore_forest : int = 50
+	var quest_woods : int = 60
 	var quest_ground_collapsed : int = 60
 	var quest_first_enemy : int = 70
 	var quest_first_enemy_killed : int = 80
@@ -52,7 +50,7 @@ func setup_quests() -> void:
 		quest_village_1: "Return home",
 		quest_village_2: "Find Mother by the well",
 		quest_village_3: "Lead Bluebell into the forest", 
-		quest_explore_forest : "Explore the forest",
+		quest_woods : "Explore the forest",
 		quest_ground_collapsed: "Find a way back",
 		quest_first_enemy: "Defeat the enemy",
 		quest_first_enemy_killed: "Defeat the enemy",

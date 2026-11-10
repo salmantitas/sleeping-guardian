@@ -21,8 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="19_63mqx"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="20_decc7"]
 
-
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck7js"]
 size = Vector2(104.25, 20)
 
@@ -193,7 +191,7 @@ metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 node_paths=PackedStringArray("collision_map") instance=ExtResource("12_roxow")]
 position = Vector2(1429, 269)
-starting_camera_zoom = 1.5
+starting_zoom = 1.5
 camera_offset = Vector2(0, -32)
 quest = 90
 collision_map = NodePath("../ForestLayer")
@@ -235,11 +233,13 @@ camera_offset = Vector2(0, 32)
 position = Vector2(862, 20)
 scale = Vector2(2, 2)
 camera_offset = Vector2(0, 16)
+zoom_enter = 1.0
 
 [node name="CameraTriggerImmediate3" parent="." unique_id=2131153981 instance=ExtResource("19_63mqx")]
 position = Vector2(592, 68)
 scale = Vector2(2, 2)
 camera_offset = Vector2(0, 32)
+zoom_enter = 1.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=629270465]
 color = Color(0.68, 0.69133335, 0.85, 1)

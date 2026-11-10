@@ -69,6 +69,8 @@ func _on_tween_finished() -> void:
 	player.direction = get_facing_direction()
 	player.set_direction()
 	player.animation_player.play("idle")
+	for i in range(1, 10):
+		await get_tree().process_frame
 	finished.emit()
 
 func get_facing_direction() -> Vector2:

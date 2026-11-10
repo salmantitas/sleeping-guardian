@@ -3,7 +3,6 @@ class_name CutsceneActionPlayerJump extends CutsceneAction
 
 @export var jump_velocity : float = 250
 
-@export var npc : NPC
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
@@ -13,41 +12,42 @@ class_name CutsceneActionPlayerJump extends CutsceneAction
 @export var wait_frames : int = 20
 @export var mask_reactivation_distance : float = 10
 
+var player : Player
 var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
 var distance_to_target : float = 0
 
 func _ready() -> void:
+	while not player:
+		await get_tree().process_frame
+		player = GameData.player
 	target_location = global_position
 
 func _physics_process(_delta: float) -> void:
-	if npc.velocity.y <= 0:
+	if not player:
+		return
+		
+	if player.velocity.y <= 0:
 		return
 	
 	#var a = npc.get_collision_mask_value(2)
-	if npc.get_collision_mask_value(2) == true:
+	if player.get_collision_mask_value(2) == true:
 		return
 	elif calculate_distance_to_target() <= mask_reactivation_distance:
-		npc.set_collision_mask_value(2, true)
+		player.set_collision_mask_value(2, true)
 
 func play() -> void:
-	process_mode = Node.PROCESS_MODE_INHERIT
-	if npc:
-		npc.process_mode = Node.PROCESS_MODE_ALWAYS
-		#distance_to_target = calculate_distance_to_target()
+	if player:
+		player.process_mode = Node.PROCESS_MODE_ALWAYS
 		get_move_direction()
 		
-		#if timing_method == Method.SPEED:
-			#move_duration = distance_to_target / move_speed
-		#else:
-			#move_speed = distance_to_target / move_duration
+		player.direction = move_direction
+		player.update_direction()
 		
-		npc.do_behavior = false
-		npc.state = "jump"
-		npc.direction = move_direction
-		npc.update_direction(target_location)
-		npc.update_animation()
-		npc.set_collision_mask_value(2, false)
+		# todo: Jump animations
+		player.animation_player.play("jump")
+		player.animation_player.pause()
+		player.set_collision_mask_value(2, false)
 		#npc.animation_player.speed_scale = move_speed / animation_speed_factor
 		
 		do_jump()
@@ -55,7 +55,7 @@ func play() -> void:
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)
 		tween.set_trans(transition_type)
-		tween.tween_property(npc, "global_position:x", target_location.x, move_duration)
+		tween.tween_property(player, "global_position:x", target_location.x, move_duration)
 		
 		
 		tween.tween_callback(_on_tween_finished)
@@ -64,34 +64,34 @@ func play() -> void:
 		finished.emit()
 
 func get_move_direction() -> void:
-	if npc:
-		move_direction = npc.global_position.direction_to( target_location )
+	if player:
+		move_direction = player.global_position.direction_to( target_location )
 
 func calculate_distance_to_target() -> float:
-	return abs(npc.global_position.y - target_location.y)
+	return Utility.distance_to_target_y(player.global_position, target_location)
 
 func do_jump() -> void:
-	npc.velocity.y = -jump_velocity
+	player.velocity.y = -jump_velocity
 
 func _draw() -> void:
 	if Engine.is_editor_hint():
-		draw_circle( Vector2.ZERO, 3, Color.RED)
-		draw_circle( Vector2.ZERO, 10, Color(1, 0,0,0.5), false, 1.0 )
+		draw_circle( Vector2.ZERO, 3, Color.BLUE)
+		draw_circle( Vector2.ZERO, 10, Color(0, 0,1,0.5), false, 1.0 )
 
 func _on_tween_finished() -> void:
-	npc.velocity.y = npc.get_gravity().y
+	player.velocity.y = player.get_gravity().y
 	
 	for i in wait_frames:
 		await get_tree().process_frame
 		
-	npc.process_mode = Node.PROCESS_MODE_INHERIT
+	player.process_mode = Node.PROCESS_MODE_INHERIT
 	
-	npc.do_behavior = true
-	npc.state = "idle"
-	npc.animation_player.speed_scale = 1
-	npc.do_behavior_enabled.emit()
-	npc.update_animation()
-	npc.process_mode = Node.PROCESS_MODE_INHERIT
+	#npc.do_behavior = true
+	#npc.state = "idle"
+	#npc.animation_player.speed_scale = 1
+	#npc.do_behavior_enabled.emit()
+	#npc.update_animation()
+	#npc.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	finished.emit()
 	process_mode = Node.PROCESS_MODE_DISABLED
