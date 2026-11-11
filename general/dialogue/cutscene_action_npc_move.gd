@@ -9,8 +9,9 @@ enum Method {DURATION, SPEED, FUNCTION}
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
 @export_range(10, 1000, 1, "px/s") var move_speed : float = 100
-@export var animation_speed_factor : float = 40
 
+@export var animation_speed_factor : float = 40
+@export var scale_animation_with_movement : bool = true
 @export var anim_name : String = "walk"
 @export_enum("none", "left", "right") var finished_direction : String = "none"  
 
@@ -27,6 +28,11 @@ func play() -> void:
 		distance_to_target = calculate_distance_to_target()
 		get_move_direction()
 		
+		var anim_speed_scale : float = 1
+		
+		if scale_animation_with_movement:
+			anim_speed_scale = move_speed / animation_speed_factor
+		
 		if timing_method == Method.FUNCTION:
 			if object_to_move is NPC:
 				var npc : NPC = object_to_move
@@ -37,7 +43,7 @@ func play() -> void:
 					npc.direction = move_direction
 					npc.update_direction(npc.global_position + move_direction)
 					npc.update_animation(anim_name)
-					npc.animation_player.speed_scale = move_speed / animation_speed_factor
+					npc.animation_player.speed_scale = anim_speed_scale
 					npc.velocity.x = move_speed * move_direction.x
 				
 			#object_to_move.process_mode = Node.PROCESS_MODE_INHERIT
@@ -65,7 +71,7 @@ func play() -> void:
 			npc.direction = move_direction
 			npc.update_direction(target_location)
 			npc.update_animation(anim_name)
-			npc.animation_player.speed_scale = move_speed / animation_speed_factor
+			npc.animation_player.speed_scale = anim_speed_scale
 		
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)
@@ -97,10 +103,10 @@ func _draw() -> void:
 func _on_tween_finished() -> void:
 	if object_to_move:
 		reset_object()
+	
 	finished.emit()
 
 func reset_object() -> void:
-	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT
 	if object_to_move is NPC:
 		var npc : NPC = object_to_move
 		npc.do_behavior = true
@@ -113,8 +119,11 @@ func reset_object() -> void:
 			npc.update_direction(npc.global_position + get_facing_direction())
 		
 		npc.update_animation(anim_name)
-		npc.process_mode = Node.PROCESS_MODE_INHERIT
-
+		for i in 2:
+			await get_tree().process_frame
+	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	
 func _on_tween_finished_2() -> void:
 	object_to_move.process_mode = Node.PROCESS_MODE_INHERIT	
 	finished.emit()

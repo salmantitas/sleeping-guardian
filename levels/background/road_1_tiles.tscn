@@ -4,8 +4,12 @@
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="2_6nb3k"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="2_m7enj"]
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="3_xio5w"]
+[ext_resource type="PackedScene" uid="uid://ch3ner0g7sdyp" path="res://levels/platforms/rock_small.tscn" id="4_m7enj"]
+[ext_resource type="PackedScene" uid="uid://c4o8s3153tirj" path="res://general/cutscene_trigger/level_end_trigger.tscn" id="4_ugs34"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_h61c8"]
+[ext_resource type="PackedScene" uid="uid://bh7gde478cly6" path="res://levels/platforms/log_small.tscn" id="6_fcqg0"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="6_w2f0h"]
+[ext_resource type="PackedScene" uid="uid://602nqqcvftr6" path="res://levels/platforms/rock_large.tscn" id="7_6kfk4"]
 [ext_resource type="PackedScene" uid="uid://db3altcftk1ir" path="res://general/tutorial/tutorial_box.tscn" id="8_2shqc"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="10_y7i3i"]
 
@@ -15,7 +19,7 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7i3i"]
 size = Vector2(32, 32)
 
-[node name="Road1Tiles" type="Node2D" unique_id=1593090514]
+[node name="RoadTiles" type="Node2D" unique_id=1593090514]
 metadata/_edit_horizontal_guides_ = [-190.0]
 
 [node name="Background" type="Node2D" parent="." unique_id=1256838705]
@@ -77,6 +81,21 @@ tile_set = ExtResource("2_6nb3k")
 tile_map_data = PackedByteArray("AAAAAAYAAwACAAMAAAAAAAcAAwACAAMAAAAAAAgAAwACAAMAAAAAAAkAAwACAAMAAAAAAAoAAwACAAMAAAAAAAsAAwACAAMAAAAAAAwAAwACAAMAAAAAAA0AAwACAAMAAAAAAA4AAwACAAMAAAAAAA8AAwACAAMAAAAAABAAAwACAAMAAAAAABEAAwACAAMAAAAAABIAAwACAAMAAAA=")
 tile_set = ExtResource("2_6nb3k")
 
+[node name="LevelEdges" type="Node2D" parent="RoadLayer" unique_id=365657718]
+
+[node name="LeftTrigger" parent="RoadLayer/LevelEdges" unique_id=1663972647 instance=ExtResource("4_ugs34")]
+position = Vector2(0, 312)
+
+[node name="CutsceneActionPlayer" parent="RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(43, 299)
+finished_direction = "right"
+
+[node name="RightTrigger" parent="RoadLayer/LevelEdges" unique_id=1641525605 instance=ExtResource("4_ugs34")]
+position = Vector2(2137, 257)
+
+[node name="CutsceneActionPlayer" parent="RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(2084, 250)
+
 [node name="GrassLayerBack" type="TileMapLayer" parent="RoadLayer" unique_id=211786688]
 visible = false
 tile_map_data = PackedByteArray("AAARAA8AAAAbABMAAAATAA8AAAAbABMAAAAVAA8AAAAbABMAAAAgAA8AAAAbABMAAAAqAA8AAAAbABMAAAAtAA8AAAAbABMAAAAwAA8AAAAbABMAAAAyAA8AAAAbABMAAAA0AA8AAAAbABMAAAA3AA8AAAAbABMAAAA6AA8AAAAbABMAAABAAA8AAAAcABMAAABCAA8AAAAbABMAAABEAA8AAAAbABMAAABFAA8AAAAcABMAAABLAA8AAAAcABMAAABMAA8AAAAbABMAAABNAA8AAAAbABMAAABOAA8AAAAbABMAAABPAA8AAAAbABMAAABQAA8AAAAcABMAAABRAA8AAAAcABMAAABSAA8AAAAbABMAAABTAA8AAAAbABMAAABUAA8AAAAcABMAAABVAA8AAAAbABMAAABWAA8AAAAbABMAAABXAA8AAAAcABMAAABYAA8AAAAbABMAAABZAA8AAAAcABMAAABaAA8AAAAcABMAAABbAA8AAAAbABMAAABcAA8AAAAbABMAAABdAA8AAAAbABMAAABeAA8AAAAbABMAAABfAA8AAAAbABMAAABgAA8AAAAbABMAAAABAA4AAAAbABMAAAADAA4AAAAbABMAAAAGAA4AAAAbABMAAAAHAA4AAAAbABMAAAAJAA4AAAAbABMAAAAMAA4AAAAbABMAAAAOAA4AAAAbABMAAAA=")
@@ -91,6 +110,15 @@ tile_map_data = PackedByteArray("AAATAA8AAAAbABMAAAAWAA8AAAAbABMAAAAZAA8AAAAbABM
 tile_set = ExtResource("2_6nb3k")
 
 [node name="Props" type="Node2D" parent="RoadLayer" unique_id=700158542]
+
+[node name="RockSmall" parent="RoadLayer/Props" unique_id=1317098996 instance=ExtResource("4_m7enj")]
+position = Vector2(570, 236)
+
+[node name="LogSmall" parent="RoadLayer/Props" unique_id=318424694 instance=ExtResource("6_fcqg0")]
+position = Vector2(674, 236)
+
+[node name="RockLarge" parent="RoadLayer/Props" unique_id=1704942604 instance=ExtResource("7_6kfk4")]
+position = Vector2(922, 227)
 
 [node name="RoadLayer2" type="TileMapLayer" parent="RoadLayer" unique_id=1612145443]
 visible = false
@@ -130,16 +158,15 @@ collision_enabled = false
 [node name="LevelBounds" type="Node2D" parent="." unique_id=1970883879]
 z_index = 256
 script = ExtResource("5_h61c8")
-width = 952
+width = 2136
 height = 344
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2047807925]
-visible = false
 color = Color(0.2, 0.20999995, 0.4, 1)
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("6_w2f0h")]
-position = Vector2(16, 308)
+position = Vector2(48, 308)
 starting_zoom = 2.0
 show_quest_popup = false
 
@@ -191,13 +218,13 @@ size = 10
 [node name="CameraTriggerImmediate" parent="." unique_id=1827581959 instance=ExtResource("10_y7i3i")]
 position = Vector2(544, 228)
 scale = Vector2(1, 2)
-camera_offset = Vector2(0, -48)
+camera_offset = Vector2(0, -32)
 reset_offset_on_exit = false
 
 [node name="CameraTriggerImmediate3" parent="." unique_id=1366987 instance=ExtResource("10_y7i3i")]
 position = Vector2(576, 228)
 scale = Vector2(1, 2)
-camera_offset = Vector2(0, -64)
+camera_offset = Vector2(0, -48)
 reset_offset_on_exit = false
 
 [node name="CameraTriggerImmediate2" parent="." unique_id=1598336447 instance=ExtResource("10_y7i3i")]
@@ -213,3 +240,6 @@ scale = Vector2(1, 10)
 zoom_left = 2.0
 zoom_right = 1.5
 size = 10
+
+[editable path="RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="RoadLayer/LevelEdges/RightTrigger"]

@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="12_ervht"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="12_hcfto"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_ylm3c"]
+[ext_resource type="Script" uid="uid://csb0nesvfqjyy" path="res://general/dialogue/cutscene_action_canvas_modulate.gd" id="13_r0j4s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -22,11 +23,16 @@ size = Vector2(32, 32)
 
 [node name="Road3Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_ervht")]
 
+[node name="InvisibleWall" parent="Road3Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+tile_map_data = PackedByteArray()
+
 [node name="CanvasModulate" parent="Road3Tiles" index="4" unique_id=2047807925]
 visible = true
 
 [node name="PlayerSpawner" parent="Road3Tiles" index="5" unique_id=532627325]
-position = Vector2(2275, 210)
+position = Vector2(2072, 210)
+starting_zoom = 2.0
+camera_offset = Vector2(0, -32)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
@@ -39,10 +45,11 @@ position = Vector2(1000, 191)
 npc_resource = ExtResource("5_s8qo7")
 
 [node name="Mother" parent="NPCs" unique_id=444382970 instance=ExtResource("4_sj8hr")]
-position = Vector2(1992, 210)
+position = Vector2(1925, 210)
+facing_left = false
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_agkmk")]
-position = Vector2(2272, 196)
+position = Vector2(2073, 196)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_xrivr")
@@ -62,7 +69,7 @@ playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1862445630 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(2241, 199)
+position = Vector2(2043, 199)
 script = ExtResource("10_2qnph")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Mother")
@@ -73,6 +80,13 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 [node name="CutsceneActionPlayerTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1042246486]
 script = ExtResource("12_ervht")
 metadata/_custom_type_script = "uid://buu8e16oscj00"
+
+[node name="CutsceneActionCanvasModulate" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=2001692773 node_paths=PackedStringArray("canvas_modulate")]
+script = ExtResource("13_r0j4s")
+canvas_modulate = NodePath("../../../../Road3Tiles/CanvasModulate")
+duration = 60.0
+target_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+metadata/_custom_type_script = "uid://csb0nesvfqjyy"
 
 [node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1979141907]
 script = ExtResource("11_wlopd")

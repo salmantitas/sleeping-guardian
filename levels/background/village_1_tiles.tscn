@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://db3altcftk1ir" path="res://general/tutorial/tutorial_box.tscn" id="8_f5xbx"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="9_7x0ns"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="10_1uqe8"]
+[ext_resource type="PackedScene" uid="uid://c4o8s3153tirj" path="res://general/cutscene_trigger/level_end_trigger.tscn" id="11_aaysi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -91,7 +92,7 @@ tile_map_data = PackedByteArray("AAD9/woAAAAeABUAAAD9/wsAAAAeABYAAAD9/wwAAAAeABc
 tile_set = ExtResource("2_7x0ns")
 
 [node name="InvisibleWall" type="TileMapLayer" parent="VillageLayer" unique_id=1212859726]
-tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAADMAAYAAwACAAMAAADMAAcAAwACAAMAAADMAAgAAwACAAMAAADMAAkAAwACAAMAAADMAAoAAwACAAMAAADMAAsAAwACAAMAAADMAAwAAwACAAMAAADMAA0AAwACAAMAAADMAA4AAwACAAMAAADMAA8AAwACAAMAAADMABAAAwACAAMAAADMABEAAwACAAMAAADMABIAAwACAAMAAAA=")
+tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAABVAQcAAwACAAMAAABVAQgAAwACAAMAAABVAQkAAwACAAMAAABVAQoAAwACAAMAAABVAQsAAwACAAMAAABVAQwAAwACAAMAAABVAQ0AAwACAAMAAABVAQ4AAwACAAMAAABVAQ8AAwACAAMAAABVARAAAwACAAMAAABVAREAAwACAAMAAABVARIAAwACAAMAAABVARMAAwACAAMAAAA=")
 tile_set = ExtResource("2_7x0ns")
 
 [node name="GrassLayerBack" type="TileMapLayer" parent="VillageLayer" unique_id=211786688]
@@ -166,7 +167,7 @@ collision_enabled = false
 z_index = 256
 position = Vector2(2305, 16)
 script = ExtResource("4_aaysi")
-width = 2552
+width = 3160
 height = 312
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
@@ -243,3 +244,19 @@ offset_right = 3569.0
 offset_bottom = 352.0
 texture = SubResource("GradientTexture2D_1uqe8")
 expand_mode = 1
+
+[node name="LeftTrigger" parent="." unique_id=1663972647 instance=ExtResource("11_aaysi")]
+position = Vector2(2305, 260)
+
+[node name="CutsceneActionPlayer" parent="LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(2347, 254)
+finished_direction = "right"
+
+[node name="RightTrigger" parent="." unique_id=717163522 instance=ExtResource("11_aaysi")]
+position = Vector2(5470, 281)
+
+[node name="CutsceneActionPlayer" parent="RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(717163522, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(5427, 283)
+
+[editable path="LeftTrigger"]
+[editable path="RightTrigger"]

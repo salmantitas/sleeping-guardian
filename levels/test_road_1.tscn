@@ -27,24 +27,31 @@ size = Vector2(156, 65)
 
 [node name="RoadTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2w4o2")]
 
+[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+tile_map_data = PackedByteArray()
+
+[node name="LevelBounds" parent="RoadTiles" index="3" unique_id=1970883879]
+width = 952
+
 [node name="CanvasModulate" parent="RoadTiles" index="4" unique_id=2047807925]
+visible = false
 color = Color(0.7, 0.308, 0.308, 1)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_22lpk")]
-position = Vector2(-54, 308)
+position = Vector2(32, 308)
 npc_resource = ExtResource("4_0tlqk")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_utjku")]
-position = Vector2(-8, 308)
+position = Vector2(16, 308)
 npc_resource = ExtResource("5_2w4o2")
 
 [node name="Mother" parent="NPCs" unique_id=1465378904 instance=ExtResource("2_utjku")]
-position = Vector2(35, 308)
+position = Vector2(64, 308)
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_kv6sj")]
-position = Vector2(21, 292)
+position = Vector2(37, 292)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_gkwh7")
@@ -60,16 +67,16 @@ playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1862445630 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(98, 249)
+position = Vector2(92, 249)
 script = ExtResource("14_1tiwo")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Mother")
-animation_speed_factor = 90.0
+anim_name = "run"
 finished_direction = "left"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1045310659 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(48, 250)
+position = Vector2(40, 250)
 script = ExtResource("14_1tiwo")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Villager")
@@ -77,7 +84,7 @@ animation_speed_factor = 90.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionNPCMove3" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=355230747 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(21, 251)
+position = Vector2(56, 251)
 script = ExtResource("14_1tiwo")
 timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Bluebell")
@@ -85,9 +92,10 @@ animation_speed_factor = 90.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionPlayerMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1977005303]
-position = Vector2(75, 250)
+position = Vector2(72, 250)
 script = ExtResource("9_utjku")
 finished_direction = "right"
+timing_method = 1
 metadata/_custom_type_script = "uid://mb6joqmkdgrg"
 
 [node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=92413268]
@@ -187,4 +195,11 @@ script = ExtResource("15_7ymmu")
 track = ExtResource("16_y0868")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=820945043]
+color = Color(0.7019608, 0.30980393, 0.30980393, 0.78431374)
+blend_mode = 2
+
 [editable path="RoadTiles"]
+[editable path="RoadTiles/Background/BackgroundRoad"]
+[editable path="RoadTiles/RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="RoadTiles/RoadLayer/LevelEdges/RightTrigger"]

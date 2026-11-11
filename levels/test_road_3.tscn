@@ -26,14 +26,18 @@ size = Vector2(32, 32)
 [node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
 position = Vector2(1368, 0)
 
-[node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
-position = Vector2(1368, 0)
+[node name="LeftTrigger" parent="Road1Tiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
+position = Vector2(1439, 251)
 
-[node name="CanvasModulate" parent="Road1Tiles" index="4" unique_id=2047807925]
-visible = true
+[node name="CutsceneActionPlayer" parent="Road1Tiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(1491, 252)
+
+[node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
+position = Vector2(1440, 0)
+width = 696
 
 [node name="PlayerSpawner" parent="Road1Tiles" index="5" unique_id=532627325]
-position = Vector2(1393, 260)
+position = Vector2(1491, 260)
 starting_zoom = 1.5
 camera_offset = Vector2(0, -64)
 
@@ -100,8 +104,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 script = ExtResource("13_xjerb")
 
 [node name="EnemyBandit" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_vw18r")]
-position = Vector2(1513, 244)
-face_left_on_start = true
+position = Vector2(1577, 244)
 
 [node name="EnemyBandit2" parent="QuestEnemies" unique_id=141257149 instance=ExtResource("14_vw18r")]
 position = Vector2(1673, 244)
@@ -130,3 +133,5 @@ target_level = "uid://qpynyfmxbl51"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Road1Tiles"]
+[editable path="Road1Tiles/RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="Road1Tiles/RoadLayer/LevelEdges/RightTrigger"]

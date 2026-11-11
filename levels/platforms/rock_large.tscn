@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://602nqqcvftr6"]
+
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_tgnnk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
+atlas = ExtResource("1_tgnnk")
+region = Rect2(688, 128, 48, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(31, 32)
+
+[node name="RockLarge" type="Sprite2D" unique_id=1317098996]
+texture = SubResource("AtlasTexture_13qdw")
+region_rect = Rect2(0, 0, 37, 13)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2050871986]
+position = Vector2(-9, -1)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1167176395]
+position = Vector2(7.5, 1)
+shape = SubResource("RectangleShape2D_xrivr")

@@ -27,13 +27,30 @@ size = Vector2(32, 32)
 
 [node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
 position = Vector2(953, -59)
-tile_map_data = PackedByteArray("AAAAAAYAAwACAAMAAAAAAAcAAwACAAMAAAAAAAgAAwACAAMAAAAAAAkAAwACAAMAAAAAAAoAAwACAAMAAAAAAAsAAwACAAMAAAAAAAwAAwACAAMAAAAAAA0AAwACAAMAAAAAAA4AAwACAAMAAAAAAA8AAwACAAMAAAAAABAAAwACAAMAAAAAABEAAwACAAMAAAAAABIAAwACAAMAAAAmAAcAAwACAAMAAAAmAAgAAwACAAMAAAAmAAkAAwACAAMAAAAmAAoAAwACAAMAAAAmAAsAAwACAAMAAAAmAAwAAwACAAMAAAAmAA0AAwACAAMAAAAmAA4AAwACAAMAAAAmAA8AAwACAAMAAAAmABAAAwACAAMAAAAmABEAAwACAAMAAAAmABIAAwACAAMAAAAmABMAAwACAAMAAAA=")
+tile_map_data = PackedByteArray("AAAmAAcAAwACAAMAAAAmAAgAAwACAAMAAAAmAAkAAwACAAMAAAAmAAoAAwACAAMAAAAmAAsAAwACAAMAAAAmAAwAAwACAAMAAAAmAA0AAwACAAMAAAAmAA4AAwACAAMAAAAmAA8AAwACAAMAAAAmABAAAwACAAMAAAAmABEAAwACAAMAAAAmABIAAwACAAMAAAAmABMAAwACAAMAAAA=")
+
+[node name="LeftTrigger" parent="Road1Tiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
+position = Vector2(952, 222)
+
+[node name="DialogueText" parent="Road1Tiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 1663972647, 684919507) index="3" unique_id=1261611626]
+text = "I can't abandon the travelers."
+
+[node name="CutsceneActionPlayer" parent="Road1Tiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(1002, 230)
+
+[node name="RightTrigger" parent="Road1Tiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="1" unique_id=1641525605]
+position = Vector2(1424, 237)
+
+[node name="DialogueText" parent="Road1Tiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 1641525605, 684919507) index="3" unique_id=1261611626]
+text = "I can't abandon the travelers."
+
+[node name="CutsceneActionPlayer" parent="Road1Tiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(1379, 244)
 
 [node name="LevelBounds" parent="Road1Tiles" index="3" unique_id=1970883879]
 position = Vector2(952, 0)
-
-[node name="CanvasModulate" parent="Road1Tiles" index="4" unique_id=2047807925]
-visible = true
+width = 472
+height = 376
 
 [node name="PlayerSpawner" parent="Road1Tiles" index="5" unique_id=532627325]
 position = Vector2(1003, 244)
@@ -145,3 +162,5 @@ target_level = "uid://bbvqeaiygol5c"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Road1Tiles"]
+[editable path="Road1Tiles/RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="Road1Tiles/RoadLayer/LevelEdges/RightTrigger"]

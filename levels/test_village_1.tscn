@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://8p8t3uokfp2m"]
+[gd_scene format=3 uid="uid://8p8t3uokfp2m"]
 
 [ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_ccc8t"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_di7br"]
@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="9_5cip4"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="9_farou"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="11_s83fp"]
+[ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="12_s1wav"]
 [ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="12_t1pip"]
 [ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="13_7obmh"]
 [ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="14_nw50u"]
@@ -27,7 +28,7 @@ metadata/_edit_vertical_guides_ = [1312.0]
 [node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_ccc8t")]
 
 [node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
-tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAADMAAYAAwACAAMAAADMAAcAAwACAAMAAADMAAgAAwACAAMAAADMAAkAAwACAAMAAADMAAoAAwACAAMAAADMAAsAAwACAAMAAADMAAwAAwACAAMAAADMAA0AAwACAAMAAADMAA4AAwACAAMAAADMAA8AAwACAAMAAACQAAEAAwACAAMAAACQAAIAAwACAAMAAACQAAMAAwACAAMAAACQABEAAwACAAMAAACQABIAAwACAAMAAAA=")
+tile_map_data = PackedByteArray()
 
 [node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
 width = 984
@@ -35,6 +36,13 @@ width = 984
 [node name="PlayerSpawner" parent="Village1Tiles" index="5" unique_id=532627325]
 position = Vector2(2377, 260)
 starting_zoom = 2.0
+camera_offset = Vector2(0, -32)
+
+[node name="RightTrigger" parent="Village1Tiles" index="16" unique_id=717163522]
+position = Vector2(3289, 225)
+
+[node name="CutsceneActionPlayer" parent="Village1Tiles/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 717163522, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(3243, 233)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1325496233]
 
@@ -66,6 +74,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=101541876]
 script = ExtResource("15_vvx5c")
+playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1095898614]
@@ -74,6 +83,13 @@ zoom_duration = 1.0
 target_zoom = 1.0
 await_finished = false
 metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=529912960]
+script = ExtResource("12_s1wav")
+duration = 1.0
+reset_offset = false
+await_finished = false
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
 
 [node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=85547104]
 script = ExtResource("9_farou")
@@ -175,3 +191,5 @@ target_level = "uid://c4c852ps6jkej"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Village1Tiles"]
+[editable path="Village1Tiles/LeftTrigger"]
+[editable path="Village1Tiles/RightTrigger"]

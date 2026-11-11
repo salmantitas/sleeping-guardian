@@ -39,6 +39,7 @@ autoscroll = Vector2(0.2, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=376165365]
+visible = false
 modulate = Color(1, 1, 1, 0.78431374)
 texture = ExtResource("1_53sfv")
 vframes = 13
