@@ -57,7 +57,7 @@ _data = {
 
 [node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_a3fii")]
 
-[node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+[node name="InvisibleWall" parent="Village1Tiles/GroundLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="2" unique_id=1212859726]
 position = Vector2(761, 0)
 tile_map_data = PackedByteArray("AACQAAQAAwACAAMAAACQAAUAAwACAAMAAACQAAYAAwACAAMAAACQAAcAAwACAAMAAACQAAgAAwACAAMAAACQAAkAAwACAAMAAACQAAoAAwACAAMAAACQAAsAAwACAAMAAACQAAwAAwACAAMAAACQAA0AAwACAAMAAACQAA4AAwACAAMAAACQAA8AAwACAAMAAACQABAAAwACAAMAAAD9AAYAAwACAAMAAAD9AAcAAwACAAMAAAD9AAgAAwACAAMAAAD9AAkAAwACAAMAAAD9AAoAAwACAAMAAAD9AAsAAwACAAMAAAD9AAwAAwACAAMAAAD9AA0AAwACAAMAAAD9AA4AAwACAAMAAAD9AA8AAwACAAMAAAD9ABAAAwACAAMAAAD9ABEAAwACAAMAAAD9ABIAAwACAAMAAAA=")
 
@@ -152,3 +152,5 @@ target_level = "uid://ccivpa1hny5f0"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Village1Tiles"]
+[editable path="Village1Tiles/LeftTrigger"]
+[editable path="Village1Tiles/RightTrigger"]

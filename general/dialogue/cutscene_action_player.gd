@@ -21,8 +21,12 @@ var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
 var distance_to_target : float = 0
 
+var tween : Tween
+
 func _ready() -> void:
 	target_location = global_position
+	
+	tree_exiting.connect(_on_tree_exiting)
 
 func play() -> void:
 	var player : Player = GameData.player
@@ -51,19 +55,32 @@ func play() -> void:
 		var anim_speed_scale : float = move_speed / animation_speed_factor
 		player.animation_player.speed_scale = anim_speed_scale
 		
-	var tween : Tween = create_tween()
+	if tween:
+		tween.kill()
+	
+	tween = create_tween()
 	tween.set_ease(easing_method)
 	tween.set_trans(transition_type)
 	tween.tween_property(player, "global_position:x", target_location.x, move_duration)
 	
 	tween.tween_callback(_on_tween_finished)
-
+	#else:
+		#await get_tree().process_frame
+		#finished.emit()
+		#await get_tree().create_timer(move_duration).timeout
+		#reset_player()
+		
 func _draw() -> void:
 	if Engine.is_editor_hint():
 		draw_circle( Vector2.ZERO, 3, Color.GREEN)
 		draw_circle( Vector2.ZERO, 10, Color(0, 1,0,0.5), false, 1.0 )
 
 func _on_tween_finished() -> void:
+	reset_player()
+	
+	finished.emit()
+
+func reset_player() -> void:
 	var player : Player = GameData.player
 	player.animation_player.speed_scale = 1
 	player.direction = get_facing_direction()
@@ -71,7 +88,6 @@ func _on_tween_finished() -> void:
 	player.animation_player.play("idle")
 	for i in range(1, 10):
 		await get_tree().process_frame
-	finished.emit()
 
 func get_facing_direction() -> Vector2:
 	match finished_direction:
@@ -81,3 +97,10 @@ func get_facing_direction() -> Vector2:
 			return Vector2.RIGHT
 		_:
 			return Vector2.LEFT
+
+func _on_tree_exiting() -> void:
+	if tween:
+		tween.kill()
+	
+	reset_player()
+	#var player : Player = GameData.player

@@ -27,8 +27,11 @@ size = Vector2(156, 65)
 
 [node name="RoadTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2w4o2")]
 
-[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="0" unique_id=1212859726]
 tile_map_data = PackedByteArray()
+
+[node name="LeftTrigger" parent="RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
+wait_frames = 260
 
 [node name="LevelBounds" parent="RoadTiles" index="3" unique_id=1970883879]
 width = 952
@@ -37,23 +40,27 @@ width = 952
 visible = false
 color = Color(0.7, 0.308, 0.308, 1)
 
+[node name="PlayerSpawner" parent="RoadTiles" index="5" unique_id=532627325]
+position = Vector2(-24, 308)
+
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_22lpk")]
-position = Vector2(32, 308)
+position = Vector2(-40, 308)
 npc_resource = ExtResource("4_0tlqk")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_utjku")]
-position = Vector2(16, 308)
+position = Vector2(-56, 308)
 npc_resource = ExtResource("5_2w4o2")
 
 [node name="Mother" parent="NPCs" unique_id=1465378904 instance=ExtResource("2_utjku")]
-position = Vector2(64, 308)
+position = Vector2(-8, 308)
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("6_kv6sj")]
 position = Vector2(37, 292)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
+position = Vector2(-72, 0)
 shape = SubResource("RectangleShape2D_gkwh7")
 
 [node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("7_ixw3g")]
@@ -158,7 +165,7 @@ text = "Yes, Mother."
 npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="CutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("6_kv6sj")]
+[node name="CutsceneTrigger" parent="." unique_id=810081545 instance=ExtResource("6_kv6sj")]
 position = Vector2(757, 215)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1771441900]

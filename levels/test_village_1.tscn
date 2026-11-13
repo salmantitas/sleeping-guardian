@@ -27,7 +27,7 @@ metadata/_edit_vertical_guides_ = [1312.0]
 
 [node name="Village1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_ccc8t")]
 
-[node name="InvisibleWall" parent="Village1Tiles/VillageLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+[node name="InvisibleWall" parent="Village1Tiles/GroundLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="2" unique_id=1212859726]
 tile_map_data = PackedByteArray()
 
 [node name="LevelBounds" parent="Village1Tiles" index="3" unique_id=1970883879]
@@ -48,14 +48,17 @@ position = Vector2(3243, 233)
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_di7br")]
 position = Vector2(2339, 260)
+facing_left = false
 npc_resource = ExtResource("4_ltw2n")
 
 [node name="Villager" parent="NPCs" unique_id=931616109 instance=ExtResource("5_lf2gn")]
 position = Vector2(2359, 260)
+facing_left = false
 npc_resource = ExtResource("12_t1pip")
 
 [node name="Mother" parent="NPCs" unique_id=696329145 instance=ExtResource("5_lf2gn")]
 position = Vector2(2402, 262)
+facing_left = false
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("14_puuhp")]
 position = Vector2(2381, 244)

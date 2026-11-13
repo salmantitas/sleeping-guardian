@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dklo5f7de1u4c"]
+
+[ext_resource type="PackedScene" uid="uid://buxhbihg8f7tp" path="res://levels/background/woods_04_tiles.tscn" id="1_flwoh"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_qg2nr"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_0mcvl"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_vmbcv"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_8ywvc"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_gwgul"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="15_ompth"]
+
+[node name="TestWoods03" type="Node2D" unique_id=1029720771]
+
+[node name="Woods04Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_flwoh")]
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_qg2nr")]
+position = Vector2(223, -10)
+size = 3
+location = 3
+target_level = "uid://dk74agc3if2kh"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_0mcvl")]
+z_index = 1
+position = Vector2(69, 272)
+npc_resource = ExtResource("4_vmbcv")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("5_8ywvc")
+track = ExtResource("6_gwgul")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="QuestEnemies" type="Node2D" parent="." unique_id=1369583281]
+
+[node name="EnemyWoodsBasic" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("15_ompth")]
+position = Vector2(362, 260)
+face_left_on_start = true

@@ -42,7 +42,7 @@ func play() -> void:
 		get_move_direction()
 		
 		player.direction = move_direction
-		player.update_direction()
+		player.set_direction()
 		
 		# todo: Jump animations
 		player.animation_player.play("jump")
@@ -85,13 +85,6 @@ func _on_tween_finished() -> void:
 		await get_tree().process_frame
 		
 	player.process_mode = Node.PROCESS_MODE_INHERIT
-	
-	#npc.do_behavior = true
-	#npc.state = "idle"
-	#npc.animation_player.speed_scale = 1
-	#npc.do_behavior_enabled.emit()
-	#npc.update_animation()
-	#npc.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	finished.emit()
 	process_mode = Node.PROCESS_MODE_DISABLED
