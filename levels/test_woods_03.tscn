@@ -128,7 +128,7 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=367162418]
 script = ExtResource("24_gwf4i")
-target_level = "uid://dklo5f7de1u4c"
+target_level = "uid://cqag48sd73346"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="EnemyWoodsBasic" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("14_cu813")]

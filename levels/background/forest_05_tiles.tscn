@@ -273,6 +273,8 @@ camera_offset = Vector2(0, 48)
 zoom_enter = 1.0
 
 [node name="CameraTriggerImmediate2" parent="CameraTriggers" unique_id=1291893832 instance=ExtResource("13_ve1ag")]
-position = Vector2(384.00003, -28)
-scale = Vector2(42, 10)
+position = Vector2(352.00003, -28)
+scale = Vector2(1, 10)
 camera_offset = Vector2(0, -64)
+zoom_enter = 1.0
+size = 36

@@ -13,6 +13,9 @@
 
 [node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_36oev")]
 
+[node name="CameraTriggerImmediate2" parent="ForestTiles/CameraTriggers" parent_id_path=PackedInt32Array(1593090514, 1734772380) index="4" unique_id=1291893832]
+camera_offset = Vector2(0, -48)
+
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_su3cf")]
 visible = false
 z_index = 1

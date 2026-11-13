@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://csb0nesvfqjyy" path="res://general/dialogue/cutscene_action_canvas_modulate.gd" id="8_m7yoo"]
 [ext_resource type="Script" uid="uid://c2xyffvw0dgp3" path="res://enemies/relocation_marker.gd" id="10_b5ter"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(58, 237)
 
@@ -176,6 +175,9 @@ func _on_boss_killed() -> void:
 [node name="ForestTestBoss" type="Node2D" unique_id=271609955]
 
 [node name="Forest06Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_t43bf")]
+
+[node name="PlayerSpawner" parent="Forest06Tiles" index="9" unique_id=532627325]
+starting_zoom = 1.5
 
 [node name="CutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("2_3da7p")]
 position = Vector2(40, 0)

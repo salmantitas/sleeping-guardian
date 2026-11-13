@@ -3,6 +3,8 @@ extends Control
 
 @onready var label: RichTextLabel = $RichTextLabel
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var texture_rect: TextureRect = $TextureRect
+
 
 const HINT_MAP : Dictionary = {
 	"movement" : ["left", "right"],

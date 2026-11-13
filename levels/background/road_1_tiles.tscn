@@ -163,7 +163,7 @@ height = 344
 metadata/_custom_type_script = "uid://dok8kuyh3wf8d"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2047807925]
-color = Color(0.2, 0.20999995, 0.4, 1)
+color = Color(0.3, 0.31333333, 0.5, 1)
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("6_w2f0h")]
 position = Vector2(48, 308)
