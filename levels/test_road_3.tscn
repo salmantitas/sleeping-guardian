@@ -23,7 +23,7 @@ size = Vector2(32, 32)
 
 [node name="Road1Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_lcfjm")]
 
-[node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
+[node name="InvisibleWall" parent="Road1Tiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="0" unique_id=1212859726]
 position = Vector2(1368, 0)
 
 [node name="LeftTrigger" parent="Road1Tiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
