@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="5_4eplu"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="6_px33q"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="7_a2kbj"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="8_mr5jq"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="8_mr5jq"]
 [ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="9_sxagl"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="10_88sqd"]
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="12_3yedt"]

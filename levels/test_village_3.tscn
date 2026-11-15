@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_bqo12"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_cwkq5"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_yidb5"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_v3lmp"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="5_v3lmp"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="6_qljdh"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="7_csvty"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_lnv88"]
@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="10_bqo12"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="11_e0qml"]
 [ext_resource type="Resource" uid="uid://ccfii32r58pcp" path="res://npc/00_npcs_resources/npc_guard.tres" id="11_s3jgl"]
+
 
 [sub_resource type="Gradient" id="Gradient_7obmh"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)

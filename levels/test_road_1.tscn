@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_utjku"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_22lpk"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_0tlqk"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_mina.tres" id="5_2w4o2"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="5_2w4o2"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_kv6sj"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_ixw3g"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="8_7irh2"]
@@ -31,7 +31,8 @@ size = Vector2(156, 65)
 tile_map_data = PackedByteArray()
 
 [node name="LeftTrigger" parent="RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
-wait_frames = 260
+position = Vector2(0, 315)
+wait_frames = 280
 
 [node name="LevelBounds" parent="RoadTiles" index="3" unique_id=1970883879]
 width = 952

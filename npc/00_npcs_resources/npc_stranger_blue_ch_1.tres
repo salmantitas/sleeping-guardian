@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_50ocd")
-npc_name = "Stranger"
+npc_name = "Traveler"
 sprite = ExtResource("3_i6414")
 portrait = ExtResource("1_f7unp")
 metadata/_custom_type_script = "uid://nbhtg0xflymn"
