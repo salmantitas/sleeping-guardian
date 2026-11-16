@@ -54,8 +54,8 @@ func physics_process(_delta: float) -> PlayerState:
 
 func do_attack() -> void:
 	var anim_name : String = "attack"
-	if combo > 0:
-		anim_name = "attack_2"
+	#if combo > 0:
+		#anim_name = "attack_2"
 	attack_sprite.show()
 	player.animation_player.play(anim_name)
 	player.attack_area.activate()
