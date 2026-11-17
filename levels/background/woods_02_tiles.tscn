@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cxh1gk23jlc06" path="res://levels/background/parallax_fog.tscn" id="2_dklte"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="3_ms4lr"]
 [ext_resource type="PackedScene" uid="uid://c4o8s3153tirj" path="res://general/cutscene_trigger/level_end_trigger.tscn" id="7_f0uqd"]
+[ext_resource type="PackedScene" uid="uid://db3altcftk1ir" path="res://general/tutorial/tutorial_box.tscn" id="8_ubfj8"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="10_o8u2m"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="11_ck7js"]
 
@@ -33,6 +34,9 @@ width = 704
 height = 334
 fill_from = Vector2(0, 0.50015223)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ouc34"]
+size = Vector2(64, 64)
 
 [node name="Woods02Tiles" type="Node2D" unique_id=1593090514]
 
@@ -318,6 +322,16 @@ position = Vector2(664, 266)
 
 [node name="CutsceneActionPlayer" parent="RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(830291312, 1275905061) index="0" unique_id=1156425342]
 position = Vector2(624, 267)
+
+[node name="Tutorials" type="Node2D" parent="." unique_id=524694270]
+position = Vector2(0, 47)
+
+[node name="TutorialBoxAttack" parent="Tutorials" unique_id=714786030 instance=ExtResource("8_ubfj8")]
+position = Vector2(64, 199)
+hint = "attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tutorials/TutorialBoxAttack" unique_id=107926872]
+shape = SubResource("RectangleShape2D_ouc34")
 
 [editable path="LeftTrigger"]
 [editable path="RightTrigger"]

@@ -28,8 +28,9 @@ func setup_quests() -> void:
 	var quest_camp_1_sleep : int = 11
 	var quest_camp_1_villager_1 : int = 12
 	var quest_camp_1_villager_2 : int = 13	
-	var quest_road_2_started : int = 20
-	var quest_village_1 : int = 30
+	var quest_camp_2_started : int = 20
+	var quest_woods_2 : int = 30
+	var quest_woods_2_talk : int = 31
 	var quest_village_2 : int = 40
 	var quest_village_3 : int = 50
 	var quest_woods : int = 60
@@ -46,8 +47,9 @@ func setup_quests() -> void:
 		quest_camp_1_sleep: "Go to sleep or talk to the travelers",
 		quest_camp_1_villager_1: "Go to sleep",
 		quest_camp_1_villager_2: "",
-		quest_road_2_started: "Lead the travelers to safety",
-		quest_village_1: "Return home",
+		quest_camp_2_started: "Go after Bluebell",
+		quest_woods_2: "Talk to Bluebell",
+		quest_woods_2_talk: "See the Sleeping Guardian",
 		quest_village_2: "Find Mother by the well",
 		quest_village_3: "Lead Bluebell into the forest", 
 		quest_woods : "Explore the forest",
