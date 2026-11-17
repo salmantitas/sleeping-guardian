@@ -31,7 +31,8 @@ func setup_quests() -> void:
 	var quest_camp_2_started : int = 20
 	var quest_woods_2 : int = 30
 	var quest_woods_2_talk : int = 31
-	var quest_village_2 : int = 40
+	var quest_woods_3 : int = 40
+	var qu#est_village_2 : int = 40
 	var quest_village_3 : int = 50
 	var quest_woods : int = 60
 	var quest_ground_collapsed : int = 60
@@ -50,14 +51,15 @@ func setup_quests() -> void:
 		quest_camp_2_started: "Go after Bluebell",
 		quest_woods_2: "Talk to Bluebell",
 		quest_woods_2_talk: "See the Sleeping Guardian",
-		quest_village_2: "Find Mother by the well",
+		quest_woods_3 : "Defeat the creature",
+		#quest_village_2: "Find Mother by the well",
 		quest_village_3: "Lead Bluebell into the forest", 
 		quest_woods : "Explore the forest",
 		quest_ground_collapsed: "Find a way back",
 		quest_first_enemy: "Defeat the enemy",
 		quest_first_enemy_killed: "Defeat the enemy",
 		quest_the_way_back: "Return to the village",
-		quest_defeat_boss_1: "Defeat the creature"
+		quest_defeat_boss_1: "Defeat the Guardian"
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:
