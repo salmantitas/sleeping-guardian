@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbvqeaiygol5c"]
 
-[ext_resource type="PackedScene" uid="uid://t55k7qeq0dsa" path="res://levels/background/road_1_tiles.tscn" id="1_lcfjm"]
+[ext_resource type="PackedScene" uid="uid://t55k7qeq0dsa" path="res://levels/background/road_1_tiles_old.tscn" id="1_lcfjm"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_lcfjm"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="3_hqdbb"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="4_nf7ci"]

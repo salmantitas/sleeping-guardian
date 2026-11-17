@@ -30,26 +30,26 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../../CampTiles/Road1Tiles/CanvasModulate:color")
+tracks/0/path = NodePath("../../CampTiles/Props/Campfire:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.2, 0.20999995, 0.4, 1)]
+"values": [1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../../CampTiles/Props/Campfire:radius")
+tracks/1/path = NodePath("../../CampTiles/RoadTiles/CanvasModulate:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [Color(0.3, 0.31333333, 0.5, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_kgqh5"]
@@ -57,26 +57,26 @@ resource_name = "end_level"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../../CampTiles/Road1Tiles/CanvasModulate:color")
+tracks/0/path = NodePath("../../CampTiles/Props/Campfire:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.2, 0.20999995, 0.4, 1), Color(0.10980392, 0.11764706, 0.24313726, 1)]
+"values": [1.0, 0.5]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../../CampTiles/Props/Campfire:radius")
+tracks/1/path = NodePath("../../CampTiles/RoadTiles/CanvasModulate:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.0, 0.5]
+"values": [Color(0.3, 0.31333333, 0.5, 1), Color(0.3, 0.31333333, 0.5, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_u2l36"]
@@ -89,8 +89,18 @@ _data = {
 
 [node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_d4y22")]
 
-[node name="CanvasModulate" parent="CampTiles/Road1Tiles" parent_id_path=PackedInt32Array(1593090514, 1045903932) index="4" unique_id=2047807925]
-color = Color(0.2, 0.20999995, 0.4, 1)
+[node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(592, 238)
+
+[node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(979, 237)
+
+[node name="PlayerSpawner" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="5" unique_id=532627325]
+starting_zoom = 1.0
+camera_offset = Vector2(0, -48)
+
+[node name="CameraTriggerImmediate" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="8" unique_id=1827581959]
+position = Vector2(504, 184)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
@@ -548,6 +558,6 @@ metadata/_custom_type_script = "uid://byifdi5023ywa"
 libraries/ = SubResource("AnimationLibrary_u2l36")
 
 [editable path="CampTiles"]
-[editable path="CampTiles/Road1Tiles"]
-[editable path="CampTiles/Road1Tiles/RoadLayer/LevelEdges/LeftTrigger"]
-[editable path="CampTiles/Road1Tiles/RoadLayer/LevelEdges/RightTrigger"]
+[editable path="CampTiles/RoadTiles"]
+[editable path="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="CampTiles/RoadTiles/RoadLayer/LevelEdges/RightTrigger"]
