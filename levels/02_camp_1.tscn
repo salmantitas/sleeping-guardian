@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://d0qtehwqgwrw0"]
 
-[ext_resource type="PackedScene" uid="uid://b1ir3bb4mktl2" path="res://levels/background/camp_tiles.tscn" id="1_h5vur"]
-[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_hl1wg"]
-[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_m8nf7"]
-[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="4_exjoe"]
-[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="5_iokfh"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="6_twr7e"]
-[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="7_1magd"]
-[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="8_k8q7o"]
-[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="9_33f7g"]
-[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="10_2y8is"]
-[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="12_xj6s3"]
-[ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="14_kgqh5"]
-[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="15_k87ld"]
-[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="18_dar5a"]
-[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="19_b7bho"]
-[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="19_kgqh5"]
-[ext_resource type="Resource" uid="uid://jtcf62crqqgy" path="res://npc/00_npcs_resources/npc_stranger_blue_ch_1.tres" id="20_0wf62"]
-[ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="23_ol5hc"]
-[ext_resource type="Script" uid="uid://cpptrdidok2dy" path="res://general/npc_action/npc_action_stop.gd" id="24_c1lwq"]
+[ext_resource type="PackedScene" uid="uid://b1ir3bb4mktl2" path="res://levels/background/camp_tiles.tscn" id="1_d4y22"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_fb18v"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_f88et"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="4_cx6y4"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="5_wmn56"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="6_8isg6"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="7_h8mkr"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="8_xkhrh"]
+[ext_resource type="Resource" uid="uid://jtcf62crqqgy" path="res://npc/00_npcs_resources/npc_stranger_blue_ch_1.tres" id="9_5phpb"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="10_hswos"]
+[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="11_wn4go"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="12_kqtc7"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="13_4cewy"]
+[ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="14_h420j"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="15_xlboo"]
+[ext_resource type="PackedScene" uid="uid://c1b3a7i7ldg2u" path="res://general/npc_action_trigger/npc_action_trigger.tscn" id="16_5sfw0"]
+[ext_resource type="Script" uid="uid://cpptrdidok2dy" path="res://general/npc_action/npc_action_stop.gd" id="17_1fisi"]
+[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="18_hkfge"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="19_efewm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -87,428 +87,431 @@ _data = {
 
 [node name="TestCamp1" type="Node2D" unique_id=1029720771]
 
-[node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_h5vur")]
+[node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_d4y22")]
+
+[node name="CanvasModulate" parent="CampTiles/Road1Tiles" parent_id_path=PackedInt32Array(1593090514, 1045903932) index="4" unique_id=2047807925]
+color = Color(0.2, 0.20999995, 0.4, 1)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
 
-[node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("2_hl1wg")]
+[node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("2_fb18v")]
 position = Vector2(714, 244)
 
-[node name="DialogueInteractions" parent="NPCs/Mother" unique_id=684919507 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions" parent="NPCs/Mother" unique_id=684919507 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([10])
 next_quest_index = 11
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1273442636]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Enjoying the camp, kiddo?"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1156271889]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "It's the best part of being a mercenary"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=9796895]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I thought the best part was fighting, but sure."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=489402678]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Better than the road, I guess."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=304308126]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "No need to be that eager, kiddo. Your time will come."
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1762297781]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "While we're here, why don't you go talk to the travelers?"
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1438550736]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I guess I could."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=921886050]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Just don't stay up too late. You're on watch in four hours."
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText9" type="Node" parent="NPCs/Mother/DialogueInteractions" unique_id=1450992976]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Oh, joy."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1165499422 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions2" parent="NPCs/Mother" unique_id=1165499422 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([12])
 next_quest_index = 13
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=2130211654]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Enjoying the camp, kiddo?"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1202026370]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "It's the best part of being a mercenary"
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1549820639]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I thought the best part was fighting, but sure."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1931394620]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Better than the road, I guess."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=1909228477]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "No need to be that eager, kiddo. Your time will come."
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=35684644]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I'm glad you're talking to the travelers."
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=426688308]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Just don't stay up too late. You're on watch in four hours."
-npc_info = ExtResource("12_xj6s3")
+npc_info = ExtResource("6_8isg6")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText8" type="Node" parent="NPCs/Mother/DialogueInteractions2" unique_id=331408083]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Oh, joy."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions3" parent="NPCs/Mother" unique_id=1568531805 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions3" parent="NPCs/Mother" unique_id=1568531805 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([11, 13])
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Mother/DialogueInteractions3" unique_id=1730893291]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Don't stay up too late."
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("5_iokfh")]
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("7_h8mkr")]
 position = Vector2(824, 244)
-npc_resource = ExtResource("6_twr7e")
+npc_resource = ExtResource("8_xkhrh")
 
-[node name="DialogueInteractions" parent="NPCs/Bluebell" unique_id=1706726582 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions" parent="NPCs/Bluebell" unique_id=1706726582 instance=ExtResource("3_f88et")]
 position = Vector2(-2, 0)
 quest_prerequisites = Array[int]([10, 11])
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1894586605]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Umm... hello..."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1160453026]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "*silence*"
-npc_info = ExtResource("20_0wf62")
+npc_info = ExtResource("9_5phpb")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1622145211]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Long day?"
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1409138146]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "*silence*"
-npc_info = ExtResource("20_0wf62")
+npc_info = ExtResource("9_5phpb")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Bluebell/DialogueInteractions" unique_id=1977212045]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Okay."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions2" parent="NPCs/Bluebell" unique_id=1085724225 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions2" parent="NPCs/Bluebell" unique_id=1085724225 instance=ExtResource("3_f88et")]
 position = Vector2(-2, 0)
 quest_prerequisites = Array[int]([12, 13])
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Bluebell/DialogueInteractions2" unique_id=1204075070]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Umm... hello..."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Bluebell/DialogueInteractions2" unique_id=568481533]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "*silence*"
-npc_info = ExtResource("6_twr7e")
+npc_info = ExtResource("8_xkhrh")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_hl1wg")]
+[node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_fb18v")]
 position = Vector2(870, 244)
-npc_resource = ExtResource("8_k8q7o")
+npc_resource = ExtResource("10_hswos")
 
-[node name="DialogueInteractions" parent="NPCs/Villager" unique_id=1494121219 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions" parent="NPCs/Villager" unique_id=1494121219 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([10])
 next_quest_index = 12
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=2139686009]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Hello. You're the mercenary's son, right?"
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=803202947]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "That's right."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1671916039]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "We didn't get a chance to talk earlier."
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=1105706765]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Thank you for taking on our request."
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=465113236]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "No problem."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=8608608]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "This is my daughter. She's not very talkative."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=223748978]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Go on, introduce yourself."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText8" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=502648293]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Bluebell."
-npc_info = ExtResource("20_0wf62")
+npc_info = ExtResource("9_5phpb")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText9" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=768030893]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "... Nice to meet you. I'm [Player]"
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText10" type="Node" parent="NPCs/Villager/DialogueInteractions" unique_id=894160718]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Bluebell."
-npc_info = ExtResource("6_twr7e")
+npc_info = ExtResource("8_xkhrh")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions2" parent="NPCs/Villager" unique_id=996983327 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions2" parent="NPCs/Villager" unique_id=996983327 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([11])
 next_quest_index = 13
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1161332662]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Hello. You're the mercenary's son, right?"
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1429427780]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "That's right."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1147062369]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "We didn't get a chance to talk earlier."
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=697122469]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Thank you for taking on our request."
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1961190129]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "No problem."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1248111810]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "This is my daughter. She's not very talkative."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=896007193]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Go on, introduce yourself."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText8" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=317679680]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Bluebell."
-npc_info = ExtResource("20_0wf62")
+npc_info = ExtResource("9_5phpb")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText9" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=631210116]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "... Nice to meet you. I'm [Player]"
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText10" type="Node" parent="NPCs/Villager/DialogueInteractions2" unique_id=1889840613]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Bluebell."
-npc_info = ExtResource("6_twr7e")
+npc_info = ExtResource("8_xkhrh")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueInteractions3" parent="NPCs/Villager" unique_id=546460706 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions3" parent="NPCs/Villager" unique_id=546460706 instance=ExtResource("3_f88et")]
 quest_prerequisites = Array[int]([13])
 show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=316863856]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Yes?"
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=609177969]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I had a question, if you don't mind me asking."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1416367708]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Of course!"
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1109794362]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Why did you leave your village?"
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=635457582]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "Well..."
-npc_info = ExtResource("9_33f7g")
+npc_info = ExtResource("11_wn4go")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText13" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1085049647]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I'm sorry if I'm prying. You don't need to tell me."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText14" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=787020900]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "It's fine."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText16" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1956670793]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "We had to leave."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText17" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1788035023]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "People from my village were wary of Bluebell."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=837028508]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I see. I think you'll like our village a lot more."
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText7" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=785982060]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "The people are very nice!"
-npc_info = ExtResource("7_1magd")
+npc_info = ExtResource("5_wmn56")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText15" type="Node" parent="NPCs/Villager/DialogueInteractions3" unique_id=1073141149]
-script = ExtResource("4_exjoe")
+script = ExtResource("4_cx6y4")
 text = "I'm looking forward to it."
-npc_info = ExtResource("8_k8q7o")
+npc_info = ExtResource("10_hswos")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("19_b7bho")]
+[node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("12_kqtc7")]
 position = Vector2(774, 229)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
 shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("3_m8nf7")]
+[node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("3_f88et")]
 position = Vector2(-13, -327)
 next_quest_index = 10
 show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1143931168]
-script = ExtResource("10_2y8is")
+script = ExtResource("13_4cewy")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1589677540 node_paths=PackedStringArray("object")]
-script = ExtResource("14_kgqh5")
+script = ExtResource("14_h420j")
 object = NodePath("../../../../CampTiles")
 new_process_mode = 3
 metadata/_custom_type_script = "uid://c7rinujrx0w27"
 
 [node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=870583142]
-script = ExtResource("15_k87ld")
+script = ExtResource("15_xlboo")
 zoom_duration = 2.0
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="CutsceneActionProcessMode2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1657017690 node_paths=PackedStringArray("object")]
-script = ExtResource("14_kgqh5")
+script = ExtResource("14_h420j")
 object = NodePath("../../../../CampTiles")
 metadata/_custom_type_script = "uid://c7rinujrx0w27"
 
-[node name="NPCActionTrigger" parent="." unique_id=1937291791 node_paths=PackedStringArray("npc") instance=ExtResource("23_ol5hc")]
+[node name="NPCActionTrigger" parent="." unique_id=1937291791 node_paths=PackedStringArray("npc") instance=ExtResource("16_5sfw0")]
 position = Vector2(460, 247)
 npc = NodePath("../NPCs/Mother")
 
@@ -516,29 +519,29 @@ npc = NodePath("../NPCs/Mother")
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="NPCActionStop" type="Node2D" parent="NPCActionTrigger" unique_id=122169877]
-script = ExtResource("24_c1lwq")
+script = ExtResource("17_1fisi")
 face_left = false
 metadata/_custom_type_script = "uid://cpptrdidok2dy"
 
-[node name="EndLevel" parent="." unique_id=14597112 instance=ExtResource("3_m8nf7")]
+[node name="EndLevel" parent="." unique_id=14597112 instance=ExtResource("3_f88et")]
 position = Vector2(752, 240)
 quest_prerequisites = Array[int]([11, 13])
 show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="EndLevel" unique_id=2088478409]
-script = ExtResource("10_2y8is")
+script = ExtResource("13_4cewy")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionAnimation" type="Node2D" parent="EndLevel/DialogueCutscene" unique_id=424395458 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("19_kgqh5")
+script = ExtResource("18_hkfge")
 animation_player = NodePath("../AnimationPlayer")
 animation_name = "end_level"
 metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="EndLevel/DialogueCutscene" unique_id=1128579054]
 position = Vector2(215, 260)
-script = ExtResource("18_dar5a")
-target_level = "uid://dfj762jwb4wbk"
+script = ExtResource("19_efewm")
+target_level = "uid://bhh13ydnqwdo0"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="EndLevel/DialogueCutscene" unique_id=633952303]

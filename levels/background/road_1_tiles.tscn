@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="10_y7i3i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(32, 32)
+size = Vector2(64, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7i3i"]
 size = Vector2(32, 32)
@@ -174,7 +174,7 @@ show_quest_popup = false
 position = Vector2(0, 47)
 
 [node name="TutorialBoxMove" parent="Tutorials" unique_id=714786030 instance=ExtResource("8_2shqc")]
-position = Vector2(75, 245)
+position = Vector2(99, 245)
 hint = "movement"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tutorials/TutorialBoxMove" unique_id=1443985251]

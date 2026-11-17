@@ -3,7 +3,7 @@ class_name CutsceneActionNPCMove extends CutsceneAction
 
 enum Method {DURATION, SPEED, FUNCTION}
 
-@export var timing_method : Method = Method.DURATION
+@export var timing_method : Method = Method.SPEED
 @export var object_to_move : Node2D
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
