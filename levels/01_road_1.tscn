@@ -28,6 +28,9 @@ size = Vector2(156, 65)
 
 [node name="RoadTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2w4o2")]
 
+[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="0" unique_id=1212859726]
+visible = false
+
 [node name="LeftTrigger" parent="RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
 wait_frames = 300
 
@@ -68,7 +71,6 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 position = Vector2(92, 249)
 script = ExtResource("14_1tiwo")
 object_to_move = NodePath("../../../../NPCs/Mother")
-move_speed = 90.0
 anim_name = "run"
 finished_direction = "left"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
@@ -77,7 +79,6 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 position = Vector2(40, 250)
 script = ExtResource("14_1tiwo")
 object_to_move = NodePath("../../../../NPCs/Villager")
-move_speed = 90.0
 animation_speed_factor = 90.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
@@ -85,7 +86,6 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 position = Vector2(56, 251)
 script = ExtResource("14_1tiwo")
 object_to_move = NodePath("../../../../NPCs/Bluebell")
-move_speed = 90.0
 animation_speed_factor = 90.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 

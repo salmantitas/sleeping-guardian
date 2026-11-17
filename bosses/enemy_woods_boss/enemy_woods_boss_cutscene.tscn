@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [18]
+"values": [0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1258,7 +1258,6 @@ position = Vector2(0, -64)
 texture = ExtResource("3_6ma2o")
 hframes = 8
 vframes = 7
-frame = 18
 
 [node name="ArmPivot" type="Node2D" parent="." unique_id=723865451]
 position = Vector2(0, -74)

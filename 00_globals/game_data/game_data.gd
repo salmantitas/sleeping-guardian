@@ -13,3 +13,9 @@ func _ready() -> void:
 
 func get_next_scene_uid() -> String:
 	return chapters_dictionary.get(current_chapter)
+
+#func get_player() -> Player:
+	#while not player:
+		#await get_tree().process_frame
+	#
+	#return player

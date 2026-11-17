@@ -19,6 +19,7 @@ fill_to = Vector2(0.5, 0)
 
 [node name="ParallaxLayerSky" type="Parallax2D" parent="." unique_id=507549560]
 z_index = -10
+scroll_scale = Vector2(1, 0.1)
 repeat_size = Vector2(480, 270)
 repeat_times = 3
 

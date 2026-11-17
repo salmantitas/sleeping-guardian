@@ -39,7 +39,8 @@ func _on_tween_finished() -> void:
 	npc.do_behavior_enabled.emit()
 	npc.update_animation()
 	npc.process_mode = Node.PROCESS_MODE_INHERIT
-			
+	
+	await get_tree().process_frame
 	finished.emit()
 
 func get_facing_direction() -> Vector2:

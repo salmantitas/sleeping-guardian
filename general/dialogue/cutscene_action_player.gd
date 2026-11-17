@@ -82,6 +82,9 @@ func _on_tween_finished() -> void:
 
 func reset_player() -> void:
 	var player : Player = GameData.player
+	while not player:
+		await get_tree().process_frame
+		player = GameData.player
 	player.animation_player.speed_scale = 1
 	player.direction = get_facing_direction()
 	player.set_direction()

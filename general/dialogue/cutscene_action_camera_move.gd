@@ -27,7 +27,6 @@ func play() -> void:
 	camera = get_viewport().get_camera_2d()
 	
 	if camera:
-		print(camera.process_mode)
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
 		start_location = camera.global_position
 		distance_to_target = start_location.distance_to(target_location)

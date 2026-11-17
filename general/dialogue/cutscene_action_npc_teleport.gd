@@ -15,7 +15,7 @@ func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
 		npc.global_position = target_location
-		npc.update_direction(get_facing_direction())
+		npc.update_direction(target_location + get_facing_direction())
 		npc.process_mode = Node.PROCESS_MODE_INHERIT
 		
 	await get_tree().process_frame

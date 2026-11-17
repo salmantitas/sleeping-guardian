@@ -8,7 +8,7 @@ enum Method {DURATION, SPEED, FUNCTION}
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
-@export_range(10, 1000, 1, "px/s") var move_speed : float = 100
+@export_range(10, 1000, 1, "px/s") var move_speed : float = 90
 
 @export var animation_speed_factor : float = 40
 @export var scale_animation_with_movement : bool = true
