@@ -2,9 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://blcrywyqx1hlp" path="res://levels/background/road_1_tiles.tscn" id="1_3fauw"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="2_twelt"]
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="6_3fauw"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="7_ewwof"]
 [ext_resource type="AudioStream" uid="uid://c08urs27gpvcd" path="res://assets/music/camp_theme.wav" id="8_fhqa8"]
 [ext_resource type="PackedScene" uid="uid://dvssw3qpopvrs" path="res://levels/props/campfire.tscn" id="10_wf1cw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("6_3fauw")
+region = Rect2(32, 352, 48, 32)
 
 [node name="CampTiles" type="Node2D" unique_id=1593090514]
 
@@ -66,10 +71,19 @@ energy = 0.4
 radius = 1.0
 
 [node name="TentLayer" type="TileMapLayer" parent="Props" unique_id=326978987]
-modulate = Color(0.2, 0.2, 0.2, 1)
+visible = false
 tile_map_data = PackedByteArray("AAAzAA0AAAABABYAAAAzAA4AAAABABcAAAA0AA0AAAACABYAAAA0AA4AAAACABcAAAA1AA0AAAADABYAAAA1AA4AAAADABcAAAA2AA0AAAAEABYAAAA2AA4AAAAEABcAAAAsAA0AAAABABYAAAAsAA4AAAABABcAAAAtAA0AAAACABYAAAAtAA4AAAACABcAAAAuAA0AAAADABYAAAAuAA4AAAADABcAAAAvAA0AAAAEABYAAAAvAA4AAAAEABcAAAA=")
 tile_set = ExtResource("2_twelt")
 collision_enabled = false
+
+[node name="Tent" type="Sprite2D" parent="Props" unique_id=746994717]
+position = Vector2(744, 224)
+texture = SubResource("AtlasTexture_xrivr")
+
+[node name="Tent2" type="Sprite2D" parent="Props" unique_id=779708857]
+position = Vector2(834, 224)
+texture = SubResource("AtlasTexture_xrivr")
+flip_h = true
 
 [editable path="RoadTiles"]
 [editable path="RoadTiles/RoadLayer/LevelEdges/LeftTrigger"]
