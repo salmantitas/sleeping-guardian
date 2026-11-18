@@ -13,8 +13,9 @@ var next_quest_index : int = -1
 @export var spawns_player : bool = false
 @export var wait_frames : int = 0 
 
+var wait_frames_processed : bool = false
+
 func _ready() -> void:
-	monitoring = false
 	body_entered.connect(_on_body_entered)
 	SignalBus.player_spawned.connect(_on_player_spawned)
 	
@@ -29,10 +30,12 @@ func _on_player_spawned() -> void:
 	for i in wait_frames:
 		await get_tree().process_frame
 	
-	#body_entered.connect(_on_body_entered)
-	monitoring = true
+	wait_frames_processed = true
 
 func _on_body_entered(_b : Node2D) -> void:
+	if not wait_frames_processed:
+		return
+		
 	if quest_prerequisites[0] > -1:
 		var prereqs_met : bool = false
 		for prereq in quest_prerequisites:
