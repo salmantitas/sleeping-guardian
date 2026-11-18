@@ -16,8 +16,8 @@ var next_quest_index : int = -1
 var wait_frames_processed : bool = false
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
 	SignalBus.player_spawned.connect(_on_player_spawned)
+	body_entered.connect(_on_body_entered)
 	
 	for c in get_children():
 		if c is DialogueInteractions:
@@ -34,7 +34,8 @@ func _on_player_spawned() -> void:
 
 func _on_body_entered(_b : Node2D) -> void:
 	if not wait_frames_processed:
-		return
+		if wait_frames > 0:
+			return
 		
 	if quest_prerequisites[0] > -1:
 		var prereqs_met : bool = false
