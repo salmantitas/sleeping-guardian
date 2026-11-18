@@ -27,8 +27,14 @@
 position = Vector2(89, 276)
 camera_offset = Vector2(0, -16)
 
+[node name="CanvasModulate" parent="Woods02Tiles" index="8" unique_id=1659654378]
+color = Color(0.36, 0.37600002, 0.6, 1)
+
 [node name="LeftTrigger" parent="Woods02Tiles" index="9" unique_id=1663972647]
 position = Vector2(-1, 265)
+
+[node name="Tutorials" parent="Woods02Tiles" index="11" unique_id=524694270]
+position = Vector2(48, 47)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_5kvvo")]
 position = Vector2(223, -10)

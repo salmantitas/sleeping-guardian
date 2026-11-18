@@ -32,7 +32,7 @@ position = Vector2(-9, 273)
 quest = 0
 
 [node name="CanvasModulate" parent="ForestTiles" index="8" unique_id=1659654378]
-color = Color(0.5444174, 0.5552623, 0.7973652, 1)
+color = Color(0.32941177, 0.34509805, 0.54901963, 1)
 
 [node name="CollisionShape2D" parent="ForestTiles/LeftTrigger" parent_id_path=PackedInt32Array(1593090514, 1663972647) index="0" unique_id=1783177223]
 disabled = true

@@ -61,6 +61,7 @@ width = 856
 
 [node name="CanvasModulate" parent="WoodsTiles" index="4" unique_id=2047807925]
 visible = true
+color = Color(0.33, 0.34466666, 0.55, 1)
 
 [node name="PlayerSpawner" parent="WoodsTiles" index="5" unique_id=532627325]
 position = Vector2(2888, 568)
