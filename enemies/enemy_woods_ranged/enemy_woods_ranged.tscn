@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n8re0ppw3s51" path="res://enemies/enemy.gd" id="1_0whji"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="2_o8rq4"]
-[ext_resource type="Texture2D" uid="uid://cosi1j7vw1mx" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.png" id="3_h0hda"]
+[ext_resource type="Texture2D" uid="uid://bqtskx30wwfu" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.png" id="3_h0hda"]
 [ext_resource type="Texture2D" uid="uid://bh4au4cu04r4b" path="res://enemies/icon_alert.png" id="4_5sgqm"]
 [ext_resource type="Script" uid="uid://dsui8o56q7col" path="res://general/interactible/damage_area.gd" id="5_d4ow8"]
 [ext_resource type="AudioStream" uid="uid://dvgpef70rryoq" path="res://assets/audio/hit.wav" id="6_voxu4"]
@@ -42,10 +42,35 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_hxsn1"]
 resource_name = "attack"
-length = 0.5
+length = 0.6
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -53,15 +78,30 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [1]
+"values": [6, 7, 8, 9, 10, 11]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EnemyStateMachine/Attack")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"create_projectile"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_w0ogc"]
 resource_name = "death"
 length = 0.5
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -69,10 +109,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [2]
+"values": [12, 13, 14]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -81,10 +121,34 @@ tracks/1/path = NodePath("Sprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.40000004, 0.5),
+"times": PackedFloat32Array(0.2, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 8)]
 }
 
 [sub_resource type="Animation" id="Animation_knkgg"]
@@ -97,10 +161,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0]
+"values": [0, 1]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -131,7 +195,7 @@ height = 22.0
 size = Vector2(25, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57llf"]
-size = Vector2(19, 26)
+size = Vector2(10, 26)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxuod"]
 radius = 120.0
@@ -145,6 +209,7 @@ metadata/_custom_type_script = "uid://n8re0ppw3s51"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239306092]
 texture = ExtResource("3_h0hda")
+hframes = 6
 vframes = 3
 
 [node name="AlertSprite" type="Sprite2D" parent="." unique_id=363510061]
@@ -174,7 +239,6 @@ position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="HazardArea" type="Area2D" parent="." unique_id=1997333883]
-visible = false
 collision_layer = 262144
 collision_mask = 32768
 script = ExtResource("7_01itr")
@@ -183,6 +247,7 @@ metadata/_custom_type_script = "uid://bkjked7fsyfsb"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=1209466408]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_57llf")
+debug_color = Color(0.5648113, 0.19636223, 0, 0.41960785)
 
 [node name="DecisionEngineRanged" type="Node" parent="." unique_id=2007891091]
 script = ExtResource("8_60h1a")
@@ -219,6 +284,7 @@ script = ExtResource("17_5ph6m")
 duration = 0.3
 
 [node name="PlayerSensor" type="Area2D" parent="." unique_id=127595795]
+visible = false
 script = ExtResource("18_elupx")
 metadata/_custom_type_script = "uid://beq7bxbv5bbf3"
 

@@ -432,6 +432,7 @@ script = ExtResource("8_r1u67")
 unique_name_in_owner = true
 script = ExtResource("7_ci03e")
 fall_gravity_multiplier = 1.3
+enable_coyote_time = false
 
 [node name="WallJump" type="Node" parent="States" unique_id=1944430332]
 unique_name_in_owner = true

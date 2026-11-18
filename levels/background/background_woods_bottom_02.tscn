@@ -30,6 +30,12 @@ repeat_times = 3
 texture = ExtResource("1_t35mn")
 vframes = 2
 
+[node name="Ground" type="Sprite2D" parent="ParallaxLayer01" unique_id=719193418]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 540)
+texture = ExtResource("1_t35mn")
+vframes = 2
+
 [node name="ParallaxFog" parent="ParallaxLayer01" unique_id=119102692 instance=ExtResource("2_o4kcu")]
 repeat_times = 3
 follow_viewport = false

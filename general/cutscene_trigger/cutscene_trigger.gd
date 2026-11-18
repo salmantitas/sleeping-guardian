@@ -13,9 +13,10 @@ var next_quest_index : int = -1
 @export var spawns_player : bool = false
 @export var wait_frames : int = 0 
 
-var wait_frames_processed : bool = false
+var wait_frames_processed : bool
 
 func _ready() -> void:
+	wait_frames_processed = false
 	SignalBus.player_spawned.connect(_on_player_spawned)
 	body_entered.connect(_on_body_entered)
 	

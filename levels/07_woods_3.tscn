@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce4wfa3kx2rah"]
 
-[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_02_tiles.tscn" id="1_vivbx"]
+[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_3_tiles.tscn" id="1_vivbx"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_5kvvo"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_unufj"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_6hmrk"]
@@ -25,9 +25,6 @@
 
 [node name="PlayerSpawner" parent="Woods02Tiles" index="7" unique_id=532627325]
 position = Vector2(89, 276)
-
-[node name="CanvasModulate" parent="Woods02Tiles" index="8" unique_id=1659654378]
-color = Color(0.36, 0.37600002, 0.6, 1)
 
 [node name="LeftTrigger" parent="Woods02Tiles" index="9" unique_id=1663972647]
 position = Vector2(-1, 265)
@@ -131,7 +128,7 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=367162418]
 script = ExtResource("17_ghy4e")
-target_level = "uid://cqag48sd73346"
+target_level = "uid://dflwefa7yeyp6"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="EnemyWoodsBasic" parent="QuestEnemies" unique_id=466991387 instance=ExtResource("18_beds0")]

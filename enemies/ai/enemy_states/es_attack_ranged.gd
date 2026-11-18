@@ -6,6 +6,10 @@ extends ESAttack
 
 func start() -> void:
 	super()
+	#create_projectile()
+	
+
+func create_projectile() -> void:
 	var projectile : Projectile = projectile_to_spawn.instantiate()
 	projectile.global_position = projectile_spawner.global_position
 	projectile.target = GameData.player.global_position

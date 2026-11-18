@@ -329,20 +329,21 @@ script = ExtResource("10_57llf")
 anim_name = "death"
 metadata/_custom_type_script = "uid://db85jh64utiio"
 
-[node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=1105208892]
+[node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=1105208892 node_paths=PackedStringArray("attack_state")]
 unique_name_in_owner = true
 script = ExtResource("14_l14ke")
 chase_speed = 20.0
+attack_state = NodePath("../Attack")
 anim_name = "walk"
 metadata/_custom_type_script = "uid://xe6xngu23d61"
 
 [node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=629424008 node_paths=PackedStringArray("attack_area")]
 unique_name_in_owner = true
 script = ExtResource("15_tmtwk")
-attack_range = 16.0
+attack_range = 0.0
 move_speed = 10.0
-cooldown = 2.0
 attack_area = NodePath("../../AttackArea")
+cooldown = 2.0
 metadata/_custom_type_script = "uid://d3tksasyj6fjo"
 
 [node name="HitComponent" type="Node" parent="." unique_id=2036939608]
