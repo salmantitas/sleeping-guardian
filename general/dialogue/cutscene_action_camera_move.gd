@@ -1,9 +1,6 @@
 @tool
 class_name CutsceneActionCameraMove extends CutsceneAction
 
-enum Method {DURATION, SPEED}
-
-@export var timing_method : Method = Method.DURATION
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
@@ -36,11 +33,6 @@ func play() -> void:
 		follow_node.global_position = start_location
 		
 		camera.reparent(follow_node)
-		
-		if timing_method == Method.SPEED:
-			move_duration = distance_to_target / move_speed
-		else:
-			move_speed = distance_to_target / move_duration
 		
 		var tween : Tween = create_tween()
 		tween.set_ease(easing_method)
