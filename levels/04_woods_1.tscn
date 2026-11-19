@@ -28,7 +28,7 @@ size = Vector2(64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(64, 64)
 
-[node name="TestWoods01" type="Node2D" unique_id=1029720771]
+[node name="Woods01" type="Node2D" unique_id=1029720771]
 
 [node name="WoodsTiles" parent="." unique_id=1593090514 instance=ExtResource("1_f53st")]
 
@@ -128,7 +128,6 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneTrigger2" parent="CutsceneTriggers" unique_id=944166062 instance=ExtResource("5_gc3uc")]
 position = Vector2(1801, 185)
-repeatable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTriggers/CutsceneTrigger2" unique_id=157464634]
 position = Vector2(14, -21)
@@ -244,7 +243,6 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 [node name="CutsceneActionCameraMove" type="Node2D" parent="CutsceneTriggers/CutsceneTrigger4/DialogueInteractions/DialogueCutscene4" unique_id=1526607875]
 position = Vector2(3139, 536)
 script = ExtResource("14_cg1rx")
-timing_method = 1
 move_duration = 1.0
 return_to_player = true
 hold_duration = 0.0

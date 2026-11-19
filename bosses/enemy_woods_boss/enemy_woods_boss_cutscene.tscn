@@ -1335,7 +1335,7 @@ frame = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1137146352]
 libraries/ = SubResource("AnimationLibrary_8cifa")
-autoplay = &"idle"
+autoplay = &"asleep"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1735191115]
 visible = false
