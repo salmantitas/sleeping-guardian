@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2f1g2jc7dvlx"]
 
-[ext_resource type="PackedScene" uid="uid://ob5x2hq3i5sf" path="res://levels/background/woods_4_tiles.tscn" id="1_wgcj7"]
+[ext_resource type="PackedScene" uid="uid://ob5x2hq3i5sf" path="res://levels/background/woods_3_tiles.tscn" id="1_wgcj7"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_3fgxu"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_x6hd8"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_5bfqm"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://bpgtln2srl64o" path="res://general/dialogue/cutscene_action_player_animation.gd" id="19_gvexj"]
 [ext_resource type="Script" uid="uid://cii48oeymkejy" path="res://general/dialogue/cutscene_action_npc_animation.gd" id="20_tb7hf"]
 [ext_resource type="Script" uid="uid://uh2viuu2vvo4" path="res://general/dialogue/cutscene_action_enemy_jump.gd" id="22_30u7n"]
+[ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="23_51n0c"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="23_vyfah"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yhhyh"]
@@ -111,25 +112,25 @@ metadata/_custom_type_script = "uid://buu8e16oscj00"
 
 [node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1189512671]
 script = ExtResource("16_swotd")
-text = "How do you know that?"
+text = "What?"
 npc_info = ExtResource("17_7ptlf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2049639648]
+[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=184959508]
 script = ExtResource("16_swotd")
-text = "I... don't know."
+text = "The Guardian!"
+npc_info = ExtResource("4_5bfqm")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=813062931]
+script = ExtResource("16_swotd")
+text = "How do you know that?"
 npc_info = ExtResource("17_7ptlf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1434249451]
 script = ExtResource("16_swotd")
-text = "Okay."
-npc_info = ExtResource("17_7ptlf")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=223862438]
-script = ExtResource("16_swotd")
-text = "Hide."
+text = "Okay. Hide."
 npc_info = ExtResource("17_7ptlf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -228,6 +229,11 @@ playback_mode = 0
 npc_info = ExtResource("13_ko5me")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=316840240]
+script = ExtResource("23_51n0c")
+target_offset = Vector2(0, -16)
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
 [node name="CutsceneActionCameraZoom2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=1446761894]
 script = ExtResource("16_vyfah")
 zoom_duration = 2.0
@@ -256,40 +262,22 @@ loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
 
-[node name="DialogueText7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1575030317]
+[node name="DialogueText6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1575030317]
 script = ExtResource("16_swotd")
 text = "Lance."
 npc_info = ExtResource("4_5bfqm")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=908294627]
+[node name="DialogueText7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=908294627]
 script = ExtResource("16_swotd")
 text = "Quiet!"
 npc_info = ExtResource("17_7ptlf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1143058291]
+[node name="DialogueText8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1143058291]
 script = ExtResource("16_swotd")
-text = "He's gone."
+text = "It's gone."
 npc_info = ExtResource("4_5bfqm")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText10" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1618294621]
-script = ExtResource("16_swotd")
-text = "How do you know?"
-npc_info = ExtResource("17_7ptlf")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1411526636]
-script = ExtResource("16_swotd")
-text = "I don't know."
-npc_info = ExtResource("4_5bfqm")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=883111538]
-script = ExtResource("16_swotd")
-text = "Fine."
-npc_info = ExtResource("17_7ptlf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueCutscene5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=439493558]
@@ -297,11 +285,6 @@ script = ExtResource("12_vyfah")
 playback_mode = 0
 npc_info = ExtResource("13_ko5me")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
-
-[node name="CutsceneActionCameraZoom2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene5" unique_id=1501368215]
-script = ExtResource("16_vyfah")
-target_zoom = 1.5
-metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="CutsceneActionPlayerAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene5" unique_id=945465281]
 script = ExtResource("19_gvexj")
@@ -314,13 +297,61 @@ npc = NodePath("../../../../Bluebell")
 anim = "unhide"
 metadata/_custom_type_script = "uid://cii48oeymkejy"
 
+[node name="DialogueCutscene10" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=959673644]
+script = ExtResource("12_vyfah")
+npc_info = ExtResource("13_ko5me")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayerTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene10" unique_id=573334581]
+script = ExtResource("19_ewa35")
+metadata/_custom_type_script = "uid://buu8e16oscj00"
+
+[node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1618294621]
+script = ExtResource("16_swotd")
+text = "Bluebell, how do you know that?"
+npc_info = ExtResource("17_7ptlf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1411526636]
+script = ExtResource("16_swotd")
+text = "I don't know."
+npc_info = ExtResource("4_5bfqm")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=883111538]
+script = ExtResource("16_swotd")
+text = "..."
+npc_info = ExtResource("17_7ptlf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText13" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=656416817]
+script = ExtResource("16_swotd")
+text = "Fine. Let's keep moving."
+npc_info = ExtResource("17_7ptlf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
 [node name="DialogueCutscene9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1481127758]
 script = ExtResource("12_vyfah")
 playback_mode = 0
 npc_info = ExtResource("13_ko5me")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=10418522]
+[node name="CutsceneActionCameraZoom2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1501368215]
+script = ExtResource("16_vyfah")
+target_zoom = 1.5
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=787878846]
+script = ExtResource("23_51n0c")
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
+[node name="DialogueCutscene11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=980395646]
+script = ExtResource("12_vyfah")
+playback_mode = 0
+npc_info = ExtResource("13_ko5me")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene11" unique_id=1216069816]
 script = ExtResource("23_vyfah")
 target_level = "uid://ba8hcltip1qid"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
