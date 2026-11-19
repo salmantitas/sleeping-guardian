@@ -22,9 +22,11 @@ var distance_to_target : float = 0
 
 func _ready() -> void:
 	target_location = global_position
+	
 
 func play() -> void:
 	if enemy:
+		enemy.set_collision_mask_value(1, false)
 		if enemy.blackboard:
 			enemy.blackboard.can_decide = false
 		enemy.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -55,6 +57,9 @@ func play() -> void:
 		tween.tween_property(enemy, "global_position:x", target_location.x, move_duration)
 		
 		tween.tween_callback(_on_tween_finished)
+		
+		await get_tree().create_timer(move_duration - 0.05).timeout
+		enemy.set_collision_mask_value(1, true)
 		
 	else:
 		finished.emit()
