@@ -3,9 +3,14 @@ extends ESAttack
 
 @export var projectile_spawner : Node2D
 @export var projectile_to_spawn : PackedScene
+@export var attack_range_circle : CollisionShape2D
 
 func start() -> void:
 	super()
+	
+	if attack_range_circle:
+		var shape : CircleShape2D = attack_range_circle.shape as CircleShape2D
+		attack_range = shape.radius
 	#create_projectile()
 	
 

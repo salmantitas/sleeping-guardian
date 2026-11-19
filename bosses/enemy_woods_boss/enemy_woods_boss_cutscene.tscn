@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://janiirrdjfuc"]
 
-[ext_resource type="Script" uid="uid://n8re0ppw3s51" path="res://enemies/enemy.gd" id="1_cj01t"]
+[ext_resource type="Script" uid="uid://yndt377yprtk" path="res://bosses/enemy_woods_boss/enemy_woods_boss_cutscene.gd" id="1_dgg35"]
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="3_6ma2o"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="4_j6ror"]
 [ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="19_deh30"]
@@ -263,6 +263,108 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-7, 20), Vector2(-7, 20)]
+}
+
+[sub_resource type="Animation" id="Animation_er0r2"]
+resource_name = "asleep"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArmPivot:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -39)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArmPivot/ArmBackPivot:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23, -38)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ArmPivot/ArmFrontPivot:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-27, -40)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontTop:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(11, 18)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontBottom:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 49)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ArmPivot/ArmBackPivot/ArmBackTop:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-7, 20)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ArmPivot/ArmBackPivot/ArmBackBottom:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 47)]
 }
 
 [sub_resource type="Animation" id="Animation_pbgbo"]
@@ -664,7 +766,6 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_1bf10"]
 resource_name = "idle"
-length = 0.8
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -677,7 +778,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [25]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -686,58 +787,58 @@ tracks/1/path = NodePath("ArmPivot:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -39)]
+"values": [Vector2(0, -90), Vector2(0, -70)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ArmPivot/ArmBackPivot:position")
+tracks/2/path = NodePath("ArmPivot/ArmFrontPivot:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(23, -38)]
+"values": [Vector2(-51, -40), Vector2(-59, -40)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("ArmPivot/ArmFrontPivot:position")
+tracks/3/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontTop:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-27, -40)]
+"values": [Vector2(11, 18)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontTop:position")
+tracks/4/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontBottom:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(11, 18)]
+"values": [Vector2(1, 61)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("ArmPivot/ArmFrontPivot/ArmFrontBottom:position")
+tracks/5/path = NodePath("ArmPivot/ArmBackPivot:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1, 49)]
+"values": [Vector2(55, -38), Vector2(63, -38)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -761,7 +862,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(2, 47)]
+"values": [Vector2(2, 59)]
 }
 
 [sub_resource type="Animation" id="Animation_3ka7n"]
@@ -1165,6 +1266,7 @@ tracks/7/keys = {
 _data = {
 &"RESET": SubResource("Animation_sfgn4"),
 &"anger": SubResource("Animation_8yem7"),
+&"asleep": SubResource("Animation_er0r2"),
 &"attack": SubResource("Animation_pbgbo"),
 &"awaken": SubResource("Animation_dgg35"),
 &"death": SubResource("Animation_wey26"),
@@ -1182,11 +1284,15 @@ size = Vector2(60, 6)
 
 [node name="EnemyWoodsBossCutscene" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
-script = ExtResource("1_cj01t")
+script = ExtResource("1_dgg35")
+health = null
+affected_by_gravity = null
+face_left_on_start = null
 metadata/_custom_type_script = "uid://n8re0ppw3s51"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239306092]
 position = Vector2(0, -64)
+scale = Vector2(-1, 1)
 texture = ExtResource("3_6ma2o")
 hframes = 8
 vframes = 7

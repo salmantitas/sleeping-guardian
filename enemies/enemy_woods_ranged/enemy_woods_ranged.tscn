@@ -200,6 +200,9 @@ size = Vector2(10, 26)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxuod"]
 radius = 120.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 140.0
+
 [node name="EnemyWoodsRanged" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_0whji")
@@ -269,11 +272,12 @@ knockback_strength = 0.0
 anim_name = "death"
 metadata/_custom_type_script = "uid://db85jh64utiio"
 
-[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=821691624 node_paths=PackedStringArray("projectile_spawner")]
+[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=821691624 node_paths=PackedStringArray("projectile_spawner", "attack_range_circle")]
 unique_name_in_owner = true
 script = ExtResource("12_xxuod")
 projectile_spawner = NodePath("../../ProjectileSpawner")
 projectile_to_spawn = ExtResource("13_60h1a")
+attack_range_circle = NodePath("../../Area2D/AttackCircle")
 attack_range = 200.0
 move_speed = 0.0
 cooldown = 3.0
@@ -293,3 +297,9 @@ shape = SubResource("CircleShape2D_xxuod")
 
 [node name="ProjectileSpawner" type="Node2D" parent="." unique_id=894930939]
 position = Vector2(0, -5)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1423768508]
+
+[node name="AttackCircle" type="CollisionShape2D" parent="Area2D" unique_id=1251371342]
+shape = SubResource("CircleShape2D_xrivr")
+debug_color = Color(0.9865323, 0.115625344, 3.85046e-07, 0.41960785)

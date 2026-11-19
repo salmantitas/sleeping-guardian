@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7e57p1hmk20j" path="res://npc/npc.gd" id="1_a2l40"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="2_lh73w"]
-[ext_resource type="Texture2D" uid="uid://bwyyolegffmws" path="res://npc/npc.png" id="3_a2l40"]
+[ext_resource type="Texture2D" uid="uid://diu2sfmyjwpcc" path="res://npc/bestie_chapter_1.png" id="3_a2l40"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 3.0
@@ -22,6 +22,33 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lh73w"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_nhy3c"]
 resource_name = "idle"
@@ -38,6 +65,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 7]
+}
+
+[sub_resource type="Animation" id="Animation_f2nv6"]
+resource_name = "unhide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_o6cys"]
@@ -61,7 +103,9 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3i1kj"]
 _data = {
 &"RESET": SubResource("Animation_3i1kj"),
+&"hide": SubResource("Animation_lh73w"),
 &"idle": SubResource("Animation_nhy3c"),
+&"unhide": SubResource("Animation_f2nv6"),
 &"walk": SubResource("Animation_o6cys")
 }
 

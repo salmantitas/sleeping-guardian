@@ -88,6 +88,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_60saf"]
 resource_name = "attack"
@@ -239,6 +251,21 @@ tracks/0/keys = {
 "values": [24]
 }
 
+[sub_resource type="Animation" id="Animation_qt8tq"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_rkbax"]
 resource_name = "idle"
 length = 4.0
@@ -354,6 +381,21 @@ tracks/0/keys = {
 "values": [24]
 }
 
+[sub_resource type="Animation" id="Animation_1m7qc"]
+resource_name = "unhide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_rgyib"]
 resource_name = "walk"
 length = 1.2
@@ -379,12 +421,14 @@ _data = {
 &"attack_2": SubResource("Animation_55uae"),
 &"crouch": SubResource("Animation_hg6s5"),
 &"death": SubResource("Animation_r51bk"),
+&"hide": SubResource("Animation_qt8tq"),
 &"idle": SubResource("Animation_rkbax"),
 &"jump": SubResource("Animation_6mrhh"),
 &"ledge_climb": SubResource("Animation_ci03e"),
 &"ledge_grab": SubResource("Animation_7rx6s"),
 &"run": SubResource("Animation_8t03j"),
 &"stun": SubResource("Animation_4xhqo"),
+&"unhide": SubResource("Animation_1m7qc"),
 &"walk": SubResource("Animation_rgyib")
 }
 

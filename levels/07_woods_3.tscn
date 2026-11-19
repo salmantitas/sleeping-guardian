@@ -14,8 +14,6 @@
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="12_jkh0b"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="13_yfhvd"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="14_igs2q"]
-[ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="15_wcvft"]
-[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="16_urhqr"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="17_ghy4e"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="18_beds0"]
 
@@ -112,19 +110,6 @@ script = ExtResource("9_qxw2t")
 playback_mode = 0
 npc_info = ExtResource("14_igs2q")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
-
-[node name="CutsceneActionPlayerMove" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=1205793976]
-position = Vector2(580, 266)
-script = ExtResource("15_wcvft")
-metadata/_custom_type_script = "uid://mb6joqmkdgrg"
-
-[node name="CutsceneActionNPCMove" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=709248023 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(590, 266)
-script = ExtResource("16_urhqr")
-object_to_move = NodePath("../../../../Bluebell")
-finished_direction = "right"
-await_finished = false
-metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene2" unique_id=367162418]
 script = ExtResource("17_ghy4e")

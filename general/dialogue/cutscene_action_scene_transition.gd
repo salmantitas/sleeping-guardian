@@ -4,7 +4,7 @@ class_name CutsceneActionSceneTransition extends CutsceneAction
 
 
 func play() -> void:
-	DialogueSystem.force_finish()
+	#DialogueSystem.force_finish()
 	
 	SceneManager.transition_scene(target_level, "", Vector2.ZERO, "up")
 	

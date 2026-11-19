@@ -42,8 +42,8 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	await animation_player.animation_finished
 	await get_tree().process_frame
 	
-	#if GameData.player:
-		#GameData.player.global_position = Vector2(-10000, -10000)
+	if GameData.player:
+		GameData.player.global_position = Vector2(-10000, -10000)
 	
 	get_tree().change_scene_to_file(new_scene)
 	current_scene_uid = ResourceUID.path_to_uid(new_scene)

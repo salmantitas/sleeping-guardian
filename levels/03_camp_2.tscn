@@ -17,8 +17,10 @@
 [ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="15_s1jqq"]
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="16_t5fmb"]
 [ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="17_53sw7"]
+[ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="18_ghakf"]
 [ext_resource type="Script" uid="uid://b4hu8frmltqj8" path="res://general/dialogue/cutscene_action_npc_teleport.gd" id="18_mnbf1"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="18_niukb"]
+[ext_resource type="AudioStream" uid="uid://cp7o85ouq2igm" path="res://assets/music/road_combat_theme.wav" id="19_qxsm7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -238,6 +240,12 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("9_vc4h6")
 object = NodePath("../../../../CampTiles/Props/Campfire")
 metadata/_custom_type_script = "uid://c7rinujrx0w27"
+
+[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene_" unique_id=162156395]
+script = ExtResource("18_ghakf")
+track = ExtResource("19_qxsm7")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutsceneTrigger" unique_id=233635998]
 libraries/ = SubResource("AnimationLibrary_mynfl")

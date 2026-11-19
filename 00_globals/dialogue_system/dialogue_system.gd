@@ -168,11 +168,11 @@ func _on_timer_timeout() -> void:
 		show_next_dialogue_button()
 		text_in_progress = false
 	
-func force_finish() -> void:
-	await SceneManager.scene_entered
-	
-	is_active = false
-	dialogue_ui.hide()
-	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
-	get_tree().paused = false
-	finished.emit()
+#func force_finish() -> void:
+	#await SceneManager.scene_entered
+	#
+	#is_active = false
+	#dialogue_ui.hide()
+	#dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
+	#get_tree().paused = false
+	#finished.emit()

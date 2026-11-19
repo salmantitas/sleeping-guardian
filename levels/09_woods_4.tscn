@@ -34,7 +34,7 @@ position = Vector2(833, 479)
 position = Vector2(1328, 149)
 size = 6
 location = 1
-target_level = "uid://cqag48sd73346"
+target_level = "uid://d2f1g2jc7dvlx"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_laii4")]
 z_index = 1
@@ -61,7 +61,7 @@ face_left_on_start = true
 position = Vector2(889, 197)
 
 [node name="EnemyWoodsRanged2" parent="Enemies" unique_id=1083190912 instance=ExtResource("9_q1m4y")]
-position = Vector2(1161, 196)
+position = Vector2(1197, 114)
 
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]
