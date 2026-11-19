@@ -17,7 +17,15 @@ func start() -> void:
 func create_projectile() -> void:
 	var projectile : Projectile = projectile_to_spawn.instantiate()
 	projectile.global_position = projectile_spawner.global_position
-	projectile.target = GameData.player.global_position
+	
+	var target : Vector2
+	
+	if enemy.global_position.distance_to(GameData.player.global_position) > attack_range:
+		target = projectile_spawner.global_position + attack_range * enemy.global_position.direction_to(GameData.player.global_position)
+	else:
+		target = GameData.player.global_position
+	
+	projectile.target = target
 	enemy.add_sibling(projectile)
 
 func can_enter() -> bool:

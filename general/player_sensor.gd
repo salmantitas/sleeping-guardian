@@ -13,6 +13,8 @@ var can_see_player : bool = false
 var enemy : Enemy
 var search_timer : float 
 
+var player_setup_complete : bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
 	set_collision_layer_value(1, false)
@@ -21,6 +23,7 @@ func _ready() -> void:
 	if owner is Enemy:
 		enemy = owner
 		enemy.sensor_overriden.connect(_on_sensor_overriden)
+		SignalBus.player_spawned.connect(_on_player_spawned)
 		body_entered.connect( _on_body_entered )
 		body_exited.connect( _on_body_exited )
 		set_collision_mask_value(16, true)
@@ -40,6 +43,9 @@ func _physics_process( delta: float ) -> void:
 			enemy.blackboard.target = null
 
 func _on_body_entered (node : Node2D) -> void:
+	if not player_setup_complete:
+		return
+	
 	player_entered.emit()
 	#if search_timer == 0 and not can_see_player:
 		#enemy.play_animation("show_icon")
@@ -47,6 +53,9 @@ func _on_body_entered (node : Node2D) -> void:
 	enemy.blackboard.target = node
 	
 func _on_body_exited (_node : Node2D) -> void:
+	if not player_setup_complete:
+		return
+		
 	started_searching.emit()
 	can_see_player = false
 	search_timer = search_duration
@@ -69,3 +78,6 @@ func _on_player_sound (pos : Vector2, volume : float) -> void:
 func _on_sensor_overriden() -> void:
 	enemy.blackboard.target = GameData.player
 	process_mode = Node.PROCESS_MODE_DISABLED
+
+func _on_player_spawned() -> void:
+	player_setup_complete = true
