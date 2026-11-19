@@ -182,10 +182,10 @@ target_zoom = 1.0
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="CutsceneActionEnemyJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1291418844 node_paths=PackedStringArray("enemy")]
-position = Vector2(1694, 182)
+position = Vector2(1643, 182)
 script = ExtResource("22_30u7n")
 enemy = NodePath("../../../../Enemies/EnemyWoodsBossCutscene")
-jump_velocity = 1460.0
+jump_velocity = 1400.0
 move_duration = 10.0
 move_speed = 200.0
 start_anim_name = "relocate"
@@ -217,7 +217,7 @@ script = ExtResource("22_30u7n")
 enemy = NodePath("../../../../Enemies/EnemyWoodsBossCutscene")
 jump_velocity = 400.0
 move_duration = 10.0
-move_speed = 200.0
+move_speed = 150.0
 start_anim_name = "relocate"
 loop = true
 end_anim_name = "idle"
@@ -231,7 +231,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionCameraOffset" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=316840240]
 script = ExtResource("23_51n0c")
-target_offset = Vector2(0, -16)
+target_offset = Vector2(0, -48)
 metadata/_custom_type_script = "uid://blbq7irt5ply2"
 
 [node name="CutsceneActionCameraZoom2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=1446761894]
@@ -254,7 +254,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 position = Vector2(1085, 182)
 script = ExtResource("22_30u7n")
 enemy = NodePath("../../../../Enemies/EnemyWoodsBossCutscene")
-jump_velocity = 1400.0
+jump_velocity = 1000.0
 move_duration = 10.0
 move_speed = 200.0
 start_anim_name = "relocate"
