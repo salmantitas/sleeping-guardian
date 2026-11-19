@@ -13,17 +13,17 @@
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_72bh3")]
 
-[node name="LevelBounds" parent="Woods4Tiles" index="7" unique_id=1970883879]
-position = Vector2(1752, 102)
+[node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
+position = Vector2(1799, 102)
+width = 600
 
-[node name="PlayerSpawner" parent="Woods4Tiles" index="8" unique_id=532627325]
-position = Vector2(2312, 392)
+[node name="PlayerSpawner" parent="Woods4Tiles" index="6" unique_id=532627325]
+position = Vector2(2241, 436)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_ycctd")]
-position = Vector2(2473, 382)
+position = Vector2(1799, 356)
 size = 6
-location = 3
-target_level = "uid://cqag48sd73346"
+target_level = "uid://bvbc1u5p8rlfp"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_gl6he")]
 z_index = 1
@@ -44,7 +44,7 @@ show_quest_popup = false
 wait_frames = 90
 
 [node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("8_sepkw")]
-position = Vector2(2313, 260)
+position = Vector2(2393, 418)
 
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]

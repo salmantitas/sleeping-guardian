@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bvbc1u5p8rlfp"]
+
+[ext_resource type="PackedScene" uid="uid://b2gfuj7l6kgx4" path="res://levels/background/woods_4_tiles.tscn" id="1_qd5m6"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_lqi2f"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_jsicw"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_vy447"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_lct0y"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_108ng"]
+[ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_kb27d"]
+[ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="8_1yw2e"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="8_lqi2f"]
+[ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="9_jsicw"]
+
+[node name="TestWoods04" type="Node2D" unique_id=1029720771]
+
+[node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_qd5m6")]
+
+[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="4" unique_id=470962096]
+metadata/_edit_lock_ = true
+
+[node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
+position = Vector2(1441, 102)
+width = 344
+
+[node name="PlayerSpawner" parent="Woods4Tiles" index="6" unique_id=532627325]
+position = Vector2(1755, 402)
+
+[node name="RightTrigger" parent="Woods4Tiles" index="9" unique_id=830291312]
+position = Vector2(1800, 402)
+
+[node name="CutsceneActionPlayer" parent="Woods4Tiles/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 830291312, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(1730, 428)
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_lqi2f")]
+position = Vector2(1448, 229)
+size = 6
+target_level = "uid://cqag48sd73346"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_jsicw")]
+z_index = 1
+position = Vector2(1403, 435)
+facing_left = false
+npc_resource = ExtResource("4_vy447")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("5_lct0y")
+track = ExtResource("6_108ng")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
+script = ExtResource("7_kb27d")
+next_quest_index = 80
+show_quest_popup = false
+wait_frames = 90
+
+[node name="EnemyWoodsBasic" parent="Enemies" unique_id=466991387 instance=ExtResource("8_lqi2f")]
+position = Vector2(1553, 419)
+
+[node name="EnemyWoodsRanged" parent="Enemies" unique_id=1281808291 instance=ExtResource("9_jsicw")]
+position = Vector2(1599, 356)
+
+[node name="EnemyWoodsRanged2" parent="Enemies" unique_id=1840832905 instance=ExtResource("9_jsicw")]
+position = Vector2(1513, 180)
+
+[node name="EnemyWoodsFast" parent="Enemies" unique_id=1835722429 instance=ExtResource("8_1yw2e")]
+position = Vector2(1641, 177)
+
+[editable path="Woods4Tiles"]
+[editable path="Woods4Tiles/LeftTrigger"]
+[editable path="Woods4Tiles/RightTrigger"]

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dfo4bmgeaa8al" path="res://general/player_spawner/player_spawner.gd" id="1_onog6"]
 [ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_ch1.png" id="2_onog6"]
 
-
 [node name="PlayerSpawner" type="Node2D" unique_id=532627325]
 script = ExtResource("1_onog6")
 player_version = "uid://cji1fe3s1tpcw"
@@ -13,4 +12,4 @@ modulate = Color(0, 0, 1, 1)
 position = Vector2(0, -12)
 texture = ExtResource("2_onog6")
 hframes = 8
-vframes = 8
+vframes = 10
