@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce4wfa3kx2rah"]
 
-[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_3_tiles.tscn" id="1_vivbx"]
+[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_2_tiles.tscn" id="1_vivbx"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_5kvvo"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_unufj"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_6hmrk"]

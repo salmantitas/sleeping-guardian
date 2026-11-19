@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch2wlrsrbhpq2"]
 
-[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_3_tiles.tscn" id="1_tytya"]
+[ext_resource type="PackedScene" uid="uid://bt3u67yn0jhv3" path="res://levels/background/woods_2_tiles.tscn" id="1_tytya"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_we6my"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_ytepu"]
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_ggq7o"]
@@ -25,25 +25,25 @@ size = Vector2(114, 19)
 
 [node name="TestWoods02" type="Node2D" unique_id=1029720771]
 
-[node name="ForestTiles" parent="." unique_id=1593090514 instance=ExtResource("1_tytya")]
+[node name="Woods02" parent="." unique_id=1593090514 instance=ExtResource("1_tytya")]
 
-[node name="PlayerSpawner" parent="ForestTiles" index="7" unique_id=532627325]
+[node name="PlayerSpawner" parent="Woods02" index="7" unique_id=532627325]
 position = Vector2(-9, 273)
 quest = 0
 
-[node name="CanvasModulate" parent="ForestTiles" index="8" unique_id=1659654378]
+[node name="CanvasModulate" parent="Woods02" index="8" unique_id=1659654378]
 color = Color(0.32941177, 0.34509805, 0.54901963, 1)
 
-[node name="CollisionShape2D" parent="ForestTiles/LeftTrigger" parent_id_path=PackedInt32Array(1593090514, 1663972647) index="0" unique_id=1783177223]
+[node name="CollisionShape2D" parent="Woods02/LeftTrigger" parent_id_path=PackedInt32Array(1593090514, 1663972647) index="0" unique_id=1783177223]
 disabled = true
 
-[node name="DialogueInteractions" parent="ForestTiles/LeftTrigger" parent_id_path=PackedInt32Array(1593090514, 1663972647) index="1" unique_id=684919507]
+[node name="DialogueInteractions" parent="Woods02/LeftTrigger" parent_id_path=PackedInt32Array(1593090514, 1663972647) index="1" unique_id=684919507]
 quest_prerequisites = Array[int]([70])
 
-[node name="CollisionShape2D" parent="ForestTiles/RightTrigger" parent_id_path=PackedInt32Array(1593090514, 830291312) index="0" unique_id=1783177223]
+[node name="CollisionShape2D" parent="Woods02/RightTrigger" parent_id_path=PackedInt32Array(1593090514, 830291312) index="0" unique_id=1783177223]
 disabled = true
 
-[node name="TutorialBoxAttack" parent="ForestTiles/Tutorials" parent_id_path=PackedInt32Array(1593090514, 524694270) index="0" unique_id=714786030]
+[node name="TutorialBoxAttack" parent="Woods02/Tutorials" parent_id_path=PackedInt32Array(1593090514, 524694270) index="0" unique_id=714786030]
 position = Vector2(-185, 101)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_we6my")]
@@ -193,6 +193,6 @@ wait_frames = 90
 position = Vector2(391, 260)
 face_left_on_start = true
 
-[editable path="ForestTiles"]
-[editable path="ForestTiles/LeftTrigger"]
-[editable path="ForestTiles/RightTrigger"]
+[editable path="Woods02"]
+[editable path="Woods02/LeftTrigger"]
+[editable path="Woods02/RightTrigger"]
