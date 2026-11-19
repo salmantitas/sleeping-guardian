@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://clvoxqes0cpud"]
+
+[ext_resource type="PackedScene" uid="uid://b2gfuj7l6kgx4" path="res://levels/background/woods_4_tiles.tscn" id="1_72bh3"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_ycctd"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_gl6he"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_t1a3o"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_cc57q"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_ddada"]
+[ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_gptwt"]
+[ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="8_sepkw"]
+
+[node name="TestWoods04" type="Node2D" unique_id=1029720771]
+
+[node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_72bh3")]
+
+[node name="LevelBounds" parent="Woods4Tiles" index="7" unique_id=1970883879]
+position = Vector2(1752, 102)
+
+[node name="PlayerSpawner" parent="Woods4Tiles" index="8" unique_id=532627325]
+position = Vector2(2312, 392)
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_ycctd")]
+position = Vector2(2473, 382)
+size = 6
+location = 3
+target_level = "uid://cqag48sd73346"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_gl6he")]
+z_index = 1
+position = Vector2(1441, 196)
+facing_left = false
+npc_resource = ExtResource("4_t1a3o")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("5_cc57q")
+track = ExtResource("6_ddada")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
+position = Vector2(-468, 0)
+script = ExtResource("7_gptwt")
+next_quest_index = 80
+show_quest_popup = false
+wait_frames = 90
+
+[node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("8_sepkw")]
+position = Vector2(2313, 260)
+
+[editable path="Woods4Tiles"]
+[editable path="Woods4Tiles/LeftTrigger"]
+[editable path="Woods4Tiles/RightTrigger"]

@@ -7,21 +7,26 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_6ph4x"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_ttgsw"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_yuw0w"]
-[ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="8_vpnjn"]
+[ext_resource type="PackedScene" uid="uid://ctf0t2o7v5iy2" path="res://enemies/enemy_woods_ranged/enemy_woods_ranged.tscn" id="8_vpnjn"]
+[ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="9_hn175"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="10_owxo7"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="12_85ays"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="12_sm5wv"]
 
 [node name="TestWoods04" type="Node2D" unique_id=1029720771]
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_3eixw")]
 
-[node name="LevelBounds" parent="Woods4Tiles" index="7" unique_id=1970883879]
+[node name="LevelBounds" parent="Woods4Tiles" index="6" unique_id=1970883879]
 position = Vector2(1408, -50)
-width = 952
+width = 760
 height = 472
 
-[node name="PlayerSpawner" parent="Woods4Tiles" index="8" unique_id=532627325]
+[node name="PlayerSpawner" parent="Woods4Tiles" index="7" unique_id=532627325]
 position = Vector2(1473, 200)
+camera_offset = Vector2(0, -32)
 
-[node name="LeftTrigger" parent="Woods4Tiles" index="10" unique_id=1663972647]
+[node name="LeftTrigger" parent="Woods4Tiles" index="9" unique_id=1663972647]
 position = Vector2(1408, 203)
 
 [node name="DialogueInteractions" parent="Woods4Tiles/LeftTrigger" index="1" unique_id=684919507]
@@ -30,11 +35,11 @@ position = Vector2(23.758705, -187.16165)
 [node name="CutsceneActionPlayer" parent="Woods4Tiles/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1663972647, 1275905061) index="0" unique_id=1156425342]
 position = Vector2(1451.9999, 208.00006)
 
-[node name="RightTrigger" parent="Woods4Tiles" index="11" unique_id=830291312]
-position = Vector2(2063, 201)
+[node name="RightTrigger" parent="Woods4Tiles" index="10" unique_id=830291312]
+position = Vector2(2168, 292)
 
 [node name="CutsceneActionPlayer" parent="Woods4Tiles/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 830291312, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(2017, 191)
+position = Vector2(2124, 287)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_m4on0")]
 position = Vector2(2313, 380)
@@ -53,15 +58,34 @@ script = ExtResource("5_6ph4x")
 track = ExtResource("6_ttgsw")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1369583281]
-position = Vector2(-468, 0)
+[node name="QuestEnemies" type="Node2D" parent="." unique_id=1369583281]
 script = ExtResource("7_yuw0w")
 next_quest_index = 80
 show_quest_popup = false
 wait_frames = 90
 
-[node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("8_vpnjn")]
-position = Vector2(2313, 260)
+[node name="EnemyWoodsRanged" parent="QuestEnemies" unique_id=326008936 instance=ExtResource("8_vpnjn")]
+position = Vector2(1816, 164)
+
+[node name="EnemyWoodsRanged2" parent="QuestEnemies" unique_id=1048279501 instance=ExtResource("8_vpnjn")]
+position = Vector2(2006, 161)
+
+[node name="EnemyWoodsBasic" parent="QuestEnemies" unique_id=931656068 instance=ExtResource("9_hn175")]
+position = Vector2(1758, 257)
+
+[node name="EnemyWoodsBasic2" parent="QuestEnemies" unique_id=1232131110 instance=ExtResource("9_hn175")]
+position = Vector2(1982, 259)
+
+[node name="DialogueInteractions" parent="QuestEnemies" unique_id=695958633 instance=ExtResource("10_owxo7")]
+
+[node name="DialogueCutscene" type="Node" parent="QuestEnemies/DialogueInteractions" unique_id=1569379734]
+script = ExtResource("12_sm5wv")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=195635507]
+script = ExtResource("12_85ays")
+target_level = "uid://cmr6v75cp8sei"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]
