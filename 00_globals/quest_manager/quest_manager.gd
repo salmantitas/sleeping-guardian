@@ -25,9 +25,13 @@ func setup_quests() -> void:
 	var quest_not_started : int = 0
 	var quest_road_1_find_camp : int = 1
 	var quest_camp_1_start : int = 10
-	var quest_camp_1_sleep : int = 11
-	var quest_camp_1_villager_1 : int = 12
-	var quest_camp_1_villager_2 : int = 13	
+	var quest_camp_1_mom : int = 11
+	var quest_camp_1_bluebell : int = 12
+	var quest_camp_1_marigold : int = 13
+	var quest_camp_1_mom_bluebell : int = 14
+	var quest_camp_1_mom_marigold : int = 15
+	var quest_camp_1_bluebell_marigold : int = 16
+	var quest_camp_1_all : int = 17
 	var quest_camp_2_started : int = 20
 	var quest_woods_2 : int = 30
 	var quest_woods_2_talk : int = 31
@@ -45,9 +49,12 @@ func setup_quests() -> void:
 		quest_not_started: "",
 		quest_road_1_find_camp: "Find a spot to camp",
 		quest_camp_1_start: "",
-		quest_camp_1_sleep: "Go to sleep or talk to the travelers",
-		quest_camp_1_villager_1: "Go to sleep",
-		quest_camp_1_villager_2: "",
+		quest_camp_1_mom: "Go to sleep or talk to people",
+		quest_camp_1_bluebell: "Go to sleep or talk to people",
+		quest_camp_1_marigold: "Go to sleep or talk to people",
+		quest_camp_1_mom_bluebell: "Go to sleep or talk to people",
+		quest_camp_1_mom_marigold: "Go to sleep or talk to people",
+		quest_camp_1_all: "Go to sleep or talk to people",
 		quest_camp_2_started: "Go after Bluebell",
 		quest_woods_2: "Talk to Bluebell",
 		quest_woods_2_talk: "See the Sleeping Guardian",

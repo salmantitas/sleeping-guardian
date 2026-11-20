@@ -10,6 +10,7 @@ const HINT_MAP : Dictionary = {
 	"movement" : ["left", "right"],
 	"jump" : ["jump"],
 	"jump higher" : ["jump"],
+	"jump over" : ["jump"],
 	"crouch" : ["down"],
 	"drop down" : ["down"],
 	"attack" : ["attack"],
@@ -40,7 +41,10 @@ func _on_hint_changed( hint : String):
 		if hint == "jump higher":
 			input_type = "Hold "
 		
+		if hint == "jump over":
+			input_type = "Hold "
+		
 		label.text = str(input_type, keys, preposition, " ", hint)
 		
 		if hint == "jump higher":
-			label.text += str("\n\nRelease to hold ledges")
+			label.text += str(" and grab ledges")

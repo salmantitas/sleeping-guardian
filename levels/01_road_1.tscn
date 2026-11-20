@@ -159,13 +159,13 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=328801664]
 script = ExtResource("8_7irh2")
-text = "* shout * Mom, it's safe."
+text = "*shout* Mom, it's safe."
 npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText3" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1051578421]
 script = ExtResource("8_7irh2")
-text = "* shout * Great."
+text = "*shout* Great."
 npc_info = ExtResource("12_i38lt")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
