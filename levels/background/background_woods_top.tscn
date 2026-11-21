@@ -109,26 +109,31 @@ tile_set = ExtResource("4_kl53w")
 collision_enabled = false
 
 [node name="ParallaxFog" parent="ParallaxLayer90" unique_id=904851883 instance=ExtResource("2_fx3qa")]
+visible = false
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog2" parent="ParallaxLayer90" unique_id=119102692 instance=ExtResource("2_fx3qa")]
+visible = false
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog3" parent="ParallaxLayer90" unique_id=191688799 instance=ExtResource("2_fx3qa")]
+visible = false
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog4" parent="ParallaxLayer90" unique_id=1197905738 instance=ExtResource("2_fx3qa")]
+visible = false
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true
 
 [node name="ParallaxFog5" parent="ParallaxLayer90" unique_id=2047502353 instance=ExtResource("2_fx3qa")]
+visible = false
 repeat_times = 3
 follow_viewport = false
 ignore_camera_scroll = true

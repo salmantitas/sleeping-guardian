@@ -404,11 +404,10 @@ finished_direction = "right"
 metadata/_custom_type_script = "uid://mb6joqmkdgrg"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="GuardianCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=1217281195 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(3352, 574)
+position = Vector2(3373, 574)
 script = ExtResource("12_yrceu")
 object_to_move = NodePath("../../../../Bluebell")
 move_duration = 0.1
-move_speed = 100.0
 finished_direction = "right"
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
@@ -443,14 +442,14 @@ metadata/_custom_type_script = "uid://c7rinujrx0w27"
 position = Vector2(3435, 543)
 script = ExtResource("11_2jyod")
 npc = NodePath("../../../../Bluebell")
-wait_frames = 0
+wait_frames = 1
 metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="CutsceneActionPlayerJump" type="Node2D" parent="GuardianCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=672019438]
 position = Vector2(3419, 543)
 script = ExtResource("27_87ovj")
 jump_velocity = 350.0
-wait_frames = 0
+wait_frames = 1
 metadata/_custom_type_script = "uid://g7ox07pjf7fs"
 
 [node name="DialogueCutscene8" type="Node" parent="GuardianCutsceneTrigger/DialogueInteractions" unique_id=1092872681]
@@ -478,7 +477,6 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 position = Vector2(3613, 530)
 script = ExtResource("12_yrceu")
 object_to_move = NodePath("../../../../Bluebell")
-move_speed = 100.0
 await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 

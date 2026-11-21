@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="6_iglvw"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="7_fwl48"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="8_fvwgr"]
+[ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="8_gfdvo"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_cbenx"]
 [ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="10_d8628"]
 [ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="11_xok8d"]
@@ -46,6 +47,18 @@ visible = true
 [node name="PlayerSpawner" parent="WoodsTiles" index="5" unique_id=532627325]
 quest = 20
 
+[node name="EnemyWoodsBossCutscene" parent="WoodsTiles" index="14" unique_id=466991387]
+metadata/_edit_lock_ = true
+
+[node name="DialogueInteractions" parent="WoodsTiles/EnemyWoodsBossCutscene" index="5" unique_id=684919507]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" parent="WoodsTiles/EnemyWoodsBossCutscene/DialogueInteractions" index="0" unique_id=1219860174]
+metadata/_edit_lock_ = true
+
+[node name="Label" parent="WoodsTiles/EnemyWoodsBossCutscene/DialogueInteractions" index="1" unique_id=1414155908]
+metadata/_edit_lock_ = true
+
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("2_cg1rx")]
 position = Vector2(1652, 308)
 facing_left = false
@@ -68,17 +81,26 @@ shape = SubResource("RectangleShape2D_mnx3b")
 [node name="DialogueInteractions" parent="CutsceneTriggers/IntroCutsceneTrigger" unique_id=1414791485 instance=ExtResource("6_iglvw")]
 position = Vector2(-10, -205)
 
+[node name="DialogueCutscene" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=1297993453]
+script = ExtResource("9_cbenx")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=2100490947]
+script = ExtResource("8_gfdvo")
+target_offset = Vector2(0, -32)
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
 [node name="DialogueText" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=813103170]
 script = ExtResource("7_fwl48")
 text = "Bluebell, wait!"
 npc_info = ExtResource("8_fvwgr")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=1297993453]
+[node name="DialogueCutscene2" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=1459014404]
 script = ExtResource("9_cbenx")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCJump" type="Node2D" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1167195283 node_paths=PackedStringArray("npc")]
+[node name="CutsceneActionNPCJump" type="Node2D" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=807794255 node_paths=PackedStringArray("npc")]
 position = Vector2(1721, 256)
 script = ExtResource("11_xok8d")
 jump_velocity = 350.0
@@ -91,13 +113,22 @@ text = "She's heading towards the guardian."
 npc_info = ExtResource("8_fvwgr")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
+[node name="DialogueCutscene3" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=1724377565]
+script = ExtResource("9_cbenx")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1215296323]
+script = ExtResource("8_gfdvo")
+target_offset = Vector2(0, -48)
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
 [node name="CutsceneTrigger" parent="CutsceneTriggers" unique_id=1663972647 instance=ExtResource("5_gc3uc")]
 position = Vector2(1678, 293)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTriggers/CutsceneTrigger" unique_id=730435789]
 shape = SubResource("RectangleShape2D_mnx3b")
 
-[node name="DialogueInteractions" parent="CutsceneTriggers/CutsceneTrigger" unique_id=684919507 instance=ExtResource("6_iglvw")]
+[node name="DialogueInteractions" parent="CutsceneTriggers/CutsceneTrigger" unique_id=1271565999 instance=ExtResource("6_iglvw")]
 position = Vector2(-10, -205)
 
 [node name="DialogueCutscene" type="Node" parent="CutsceneTriggers/CutsceneTrigger/DialogueInteractions" unique_id=1141179077]
@@ -127,7 +158,7 @@ await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneTrigger2" parent="CutsceneTriggers" unique_id=944166062 instance=ExtResource("5_gc3uc")]
-position = Vector2(1801, 185)
+position = Vector2(1721, 251)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTriggers/CutsceneTrigger2" unique_id=157464634]
 position = Vector2(14, -21)
@@ -139,7 +170,13 @@ show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="CutsceneTriggers/CutsceneTrigger2/DialogueInteractions" unique_id=457294752]
 script = ExtResource("7_fwl48")
-text = "How does she jump like that?"
+text = "I don't think I could jump like her."
+npc_info = ExtResource("8_fvwgr")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="CutsceneTriggers/CutsceneTrigger2/DialogueInteractions" unique_id=852028274]
+script = ExtResource("7_fwl48")
+text = "Branches it is."
 npc_info = ExtResource("8_fvwgr")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -243,7 +280,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 [node name="CutsceneActionCameraMove" type="Node2D" parent="CutsceneTriggers/CutsceneTrigger4/DialogueInteractions/DialogueCutscene4" unique_id=1526607875]
 position = Vector2(3139, 536)
 script = ExtResource("14_cg1rx")
-move_duration = 1.0
+move_duration = 0.0
 return_to_player = true
 hold_duration = 0.0
 metadata/_custom_type_script = "uid://dtuyn6dt38or4"
