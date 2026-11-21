@@ -107,7 +107,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1687246194]
 script = ExtResource("11_tukpa")
-text = "* sigh *"
+text = "*sigh*"
 npc_info = ExtResource("12_hxa51")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 

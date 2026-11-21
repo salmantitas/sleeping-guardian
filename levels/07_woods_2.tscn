@@ -39,6 +39,7 @@ target_level = "uid://dk74agc3if2kh"
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_unufj")]
 z_index = 1
 position = Vector2(69, 276)
+facing_left = false
 npc_resource = ExtResource("4_6hmrk")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
