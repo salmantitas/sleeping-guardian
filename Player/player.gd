@@ -151,6 +151,11 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta * gravity_multiplier
 	velocity.y = clampf(velocity.y, -1000, max_fall_velocity)
+	
+	if controls_frozen:
+		velocity.x = 0
+		return
+		
 	move_and_slide()
 	change_state( current_state.physics_process(delta) )
 
@@ -197,6 +202,9 @@ func change_state( new_state : PlayerState) -> void:
 	#$StateLabel.text = current_state.name
 
 func update_direction() -> void:
+	#if current_state.name == "Attack":
+		#return
+	
 	previous_direction = direction
 	
 	var x_axis : float = Input.get_axis("left", "right")

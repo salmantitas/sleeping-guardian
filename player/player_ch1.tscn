@@ -26,6 +26,11 @@
 [ext_resource type="AudioStream" uid="uid://dvgpef70rryoq" path="res://assets/audio/hit.wav" id="21_4xhqo"]
 [ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="23_f02ra"]
 
+[sub_resource type="Curve" id="Curve_qt8tq"]
+_limits = [0.0, 1.0, 0.0, 0.4]
+_data = [Vector2(0.0020202026, 1), 0.0, 0.0, 0, 0, Vector2(0.10303031, 0), 0.0, 0.0, 0, 0, Vector2(0.1959596, 0), 0.0, 0.0, 0, 0, Vector2(0.2949495, 1), 0.0, 0.0, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0]
+point_count = 5
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkeke"]
 atlas = ExtResource("10_5vlj5")
 region = Rect2(211, 176, 9, 16)
@@ -502,6 +507,7 @@ script = ExtResource("9_xkeke")
 unique_name_in_owner = true
 script = ExtResource("15_0n02l")
 speed_factor = 0.5
+move_speed_curve = SubResource("Curve_qt8tq")
 audio = ExtResource("17_aupjx")
 
 [node name="Stun" type="Node" parent="States" unique_id=886931660]

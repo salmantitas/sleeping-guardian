@@ -3,6 +3,7 @@ extends PlayerState
 
 @export var combo_time_window : float = 0.4
 @export var speed_factor : float = 1
+@export var move_speed_curve : Curve
 
 @export var audio : AudioStream
 @export var pitch_shift : float = 0.4
@@ -39,7 +40,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 	if (event.is_action_pressed("jump")):
 		if player.is_on_floor():
 			return jump
-		
+	
 	#if (event.is_action_pressed("action")) and player.can_morph():
 		#return morph
 	return null
@@ -49,6 +50,21 @@ func process(delta: float) -> PlayerState:
 	return next_state
 
 func physics_process(_delta: float) -> PlayerState:
+	
+	#if player.animation_player.current_animation == "attack":
+	var anim_time : float = player.animation_player.current_animation_position
+	#var anim_length : float = player.animation_player.current_animation_length
+	
+	#print(str(anim_time, anim_length))
+	if move_speed_curve:
+		var sample : float = move_speed_curve.sample(anim_time)
+		speed_factor = sample
+	
+		#if anim_time >= 0.1 and anim_time < 0.2:
+			#player.controls_frozen = true
+		#else:
+			#player.controls_frozen = false
+	
 	player.velocity.x = player.direction.x * player._get_move_speed() * speed_factor
 	return null
 
@@ -58,7 +74,7 @@ func do_attack() -> void:
 		#anim_name = "attack_2"
 	attack_sprite.show()
 	player.animation_player.play(anim_name)
-	player.attack_area.activate()
+	player.attack_area.activate(2)
 	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 
 func _on_animation_finished(_name : String) -> void:
