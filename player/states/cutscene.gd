@@ -9,12 +9,14 @@ func init() -> void:
 
 func enter() -> void:
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	player.controls_frozen = true
 	player.animation_player.play("idle")
 	player.gravity_multiplier = fall.fall_gravity_multiplier
 	#player.jump_count = 0
 	#player.dash_count = 0
 	
 func exit() -> void:
+	player.controls_frozen = false
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 
 # Takes an input and determines which state to change to

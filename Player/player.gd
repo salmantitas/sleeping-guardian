@@ -96,8 +96,8 @@ func _ready() -> void:
 	initialize_states()
 	input_label.hide()
 	
-	DialogueSystem.started.connect(_on_dialogue_started)
-	DialogueSystem.finished.connect(_on_dialogue_finished)
+	#DialogueSystem.started.connect(_on_dialogue_started)
+	#DialogueSystem.finished.connect(_on_dialogue_finished)
 	SignalBus.player_spawned.connect(_on_player_spawned)
 	
 	#SignalBus.input_hint_changed.connect(_input_hint_changed)
@@ -151,12 +151,12 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta * gravity_multiplier
 	velocity.y = clampf(velocity.y, -1000, max_fall_velocity)
+		
+	move_and_slide()
 	
 	if controls_frozen:
 		velocity.x = 0
 		return
-		
-	move_and_slide()
 	change_state( current_state.physics_process(delta) )
 
 func initialize_states() -> void:
@@ -302,10 +302,12 @@ func _get_move_speed() -> float:
 		#return run_deceleration 
 
 func _on_player_spawned() -> void:
+	if current_state.name.to_lower() == "cutscene":
+		return
 	controls_frozen = false
 
-func _on_dialogue_started() -> void:
-	controls_frozen = true
-	
-func _on_dialogue_finished() -> void:
-	controls_frozen = false
+#func _on_dialogue_started() -> void:
+	#controls_frozen = true
+	#
+#func _on_dialogue_finished() -> void:
+	#controls_frozen = false
