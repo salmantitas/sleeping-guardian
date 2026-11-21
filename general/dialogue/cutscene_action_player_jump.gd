@@ -17,18 +17,23 @@ var target_location : Vector2 = Vector2.ZERO
 var move_direction : Vector2 = Vector2.ZERO
 var distance_to_target : float = 0
 
+var timer : float = 0
+
 func _ready() -> void:
 	while not player:
 		await get_tree().process_frame
 		player = GameData.player
 	target_location = global_position
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not player:
 		return
 		
 	if player.velocity.y <= 0:
 		return
+	
+	player.animation_player.seek(timer)
+	timer += delta
 	
 	#var a = npc.get_collision_mask_value(2)
 	if player.get_collision_mask_value(2) == true:
@@ -57,7 +62,6 @@ func play() -> void:
 		tween.set_trans(transition_type)
 		tween.tween_property(player, "global_position:x", target_location.x, move_duration)
 		
-		
 		tween.tween_callback(_on_tween_finished)
 		
 	else:
@@ -83,8 +87,9 @@ func _on_tween_finished() -> void:
 	
 	for i in wait_frames:
 		await get_tree().process_frame
-		
-	player.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	#player.animation_player.seek(player.animation_player.current_animation_length)
+	#player.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	finished.emit()
 	process_mode = Node.PROCESS_MODE_DISABLED
