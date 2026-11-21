@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_07pmh"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="8_0p28y"]
 [ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="9_vc4h6"]
+[ext_resource type="Script" uid="uid://bpgtln2srl64o" path="res://general/dialogue/cutscene_action_player_animation.gd" id="10_bn1po"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="10_sng28"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="11_ima1u"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_vnqra"]
@@ -21,6 +22,7 @@
 [ext_resource type="Script" uid="uid://b4hu8frmltqj8" path="res://general/dialogue/cutscene_action_npc_teleport.gd" id="18_mnbf1"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="18_niukb"]
 [ext_resource type="AudioStream" uid="uid://cp7o85ouq2igm" path="res://assets/music/road_combat_theme.wav" id="19_qxsm7"]
+[ext_resource type="Script" uid="uid://cii48oeymkejy" path="res://general/dialogue/cutscene_action_npc_animation.gd" id="20_qxsm7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(32, 32)
@@ -111,9 +113,11 @@ width = 824
 color = Color(0.2, 0.21176471, 0.4, 1)
 
 [node name="PlayerSpawner" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="5" unique_id=532627325]
+z_index = 1
+position = Vector2(755, 240)
 quest = 20
 
-[node name="TutorialBoxPause" parent="CampTiles/RoadTiles/Tutorials" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1047833492) index="3" unique_id=1131734864]
+[node name="TutorialBoxPause" parent="CampTiles/RoadTiles/Tutorials" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1047833492) index="4" unique_id=1131734864]
 position = Vector2(510, 127)
 
 [node name="MusicAutoTrigger" parent="CampTiles" index="2" unique_id=549079843]
@@ -128,7 +132,7 @@ radius = 0.5
 position = Vector2(655, 244)
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_fjgd8")]
-position = Vector2(810, 244)
+position = Vector2(825, 244)
 npc_resource = ExtResource("4_ghakf")
 
 [node name="Traveler" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_mnbf1")]
@@ -147,9 +151,37 @@ position = Vector2(-13, -327)
 
 [node name="DialogueCutscene1" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1695591376]
 script = ExtResource("8_0p28y")
+playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene1" unique_id=330731085 node_paths=PackedStringArray("object")]
+[node name="CutsceneActionPlayerAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene1" unique_id=639262624]
+script = ExtResource("10_bn1po")
+anim = "hide"
+skip_to_end = true
+metadata/_custom_type_script = "uid://bpgtln2srl64o"
+
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene1" unique_id=1388499180 node_paths=PackedStringArray("npc")]
+script = ExtResource("20_qxsm7")
+npc = NodePath("../../../../NPCs/Bluebell")
+anim = "hide"
+skip_to_end = true
+metadata/_custom_type_script = "uid://cii48oeymkejy"
+
+[node name="DialogueCutscene7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=533033069]
+script = ExtResource("8_0p28y")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=2103042131 node_paths=PackedStringArray("npc")]
+script = ExtResource("20_qxsm7")
+npc = NodePath("../../../../NPCs/Bluebell")
+anim = "unhide"
+metadata/_custom_type_script = "uid://cii48oeymkejy"
+
+[node name="DialogueCutscene6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1365260342]
+script = ExtResource("8_0p28y")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=455209234 node_paths=PackedStringArray("object")]
 script = ExtResource("9_vc4h6")
 object = NodePath("../../../../CampTiles/Props/Campfire")
 new_process_mode = 3
@@ -164,6 +196,15 @@ position = Vector2(889, 236)
 script = ExtResource("10_sng28")
 object_to_move = NodePath("../../../../NPCs/Bluebell")
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueCutscene8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=598497950]
+script = ExtResource("8_0p28y")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayerAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=720743947]
+script = ExtResource("10_bn1po")
+anim = "unhide"
+metadata/_custom_type_script = "uid://bpgtln2srl64o"
 
 [node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=92413268]
 script = ExtResource("11_ima1u")

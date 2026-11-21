@@ -28,7 +28,7 @@ size = Vector2(156, 65)
 
 [node name="RoadTiles" parent="." unique_id=1593090514 instance=ExtResource("1_2w4o2")]
 
-[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="0" unique_id=1212859726]
+[node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
 visible = false
 
 [node name="LeftTrigger" parent="RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
@@ -141,40 +141,40 @@ text = "Yes, Mom."
 npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="CutsceneTrigger" parent="." unique_id=810081545 instance=ExtResource("6_kv6sj")]
-position = Vector2(757, 215)
+[node name="EndLevelCutsceneTrigger" parent="." unique_id=810081545 instance=ExtResource("6_kv6sj")]
+position = Vector2(757, 277)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1771441900]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndLevelCutsceneTrigger" unique_id=1771441900]
 position = Vector2(42, -1.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="DialogueInteractions" parent="CutsceneTrigger" unique_id=684919507 instance=ExtResource("7_ixw3g")]
+[node name="DialogueInteractions" parent="EndLevelCutsceneTrigger" unique_id=684919507 instance=ExtResource("7_ixw3g")]
 position = Vector2(-13, -327)
 
-[node name="DialogueText" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=342778201]
+[node name="DialogueText" type="Node" parent="EndLevelCutsceneTrigger/DialogueInteractions" unique_id=342778201]
 script = ExtResource("8_7irh2")
 text = "This is a good spot for camping."
 npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=328801664]
+[node name="DialogueText2" type="Node" parent="EndLevelCutsceneTrigger/DialogueInteractions" unique_id=328801664]
 script = ExtResource("8_7irh2")
 text = "*shout* Mom, it's safe."
 npc_info = ExtResource("10_wsk4g")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1051578421]
+[node name="DialogueText3" type="Node" parent="EndLevelCutsceneTrigger/DialogueInteractions" unique_id=1051578421]
 script = ExtResource("8_7irh2")
 text = "*shout* Great."
 npc_info = ExtResource("12_i38lt")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=14381199]
+[node name="DialogueCutscene" type="Node" parent="EndLevelCutsceneTrigger/DialogueInteractions" unique_id=14381199]
 script = ExtResource("11_yjfpi")
 playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionSceneTransition" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1503079904]
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="EndLevelCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1503079904]
 script = ExtResource("14_5uebh")
 target_level = "uid://d0qtehwqgwrw0"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
