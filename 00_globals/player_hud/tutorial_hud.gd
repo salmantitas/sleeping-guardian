@@ -48,3 +48,7 @@ func _on_hint_changed( hint : String):
 		
 		if hint == "jump higher":
 			label.text += str(" and grab ledges")
+		if hint == "jump over":
+			hint_map_value = HINT_MAP.get("crouch".to_lower(), [""])
+			keys = ControlMapping.get_button_map(hint_map_value[0])
+			label.text += str("\n\nPress ", keys, " to release")

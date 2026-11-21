@@ -38,7 +38,8 @@ func decide() -> EnemyState:
 	if blackboard.target:
 		if attack.can_enter():
 			return attack
-		return chase
+		if chase.can_enter():
+			return chase
 	
 	if wander.can_enter():
 		return wander
