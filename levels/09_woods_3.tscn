@@ -18,11 +18,11 @@
 position = Vector2(664, -50)
 
 [node name="PlayerSpawner" parent="Woods4Tiles" index="7" unique_id=532627325]
-position = Vector2(715, 232)
+position = Vector2(715, 228)
 
 [node name="LeftTrigger" parent="Woods4Tiles" index="9" unique_id=1663972647]
 position = Vector2(664, 235)
-wait_frames = 40
+wait_frames = 10
 
 [node name="CutsceneActionPlayer" parent="Woods4Tiles/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1663972647, 1275905061) index="0" unique_id=1156425342]
 position = Vector2(704, 219)

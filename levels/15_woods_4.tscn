@@ -36,7 +36,7 @@ position = Vector2(1418, 267)
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_y07ss")]
 position = Vector2(976, 197)
 size = 6
-target_level = "uid://cqag48sd73346"
+target_level = "uid://jwrd5ng6eoe8"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_63et2")]
 z_index = 1

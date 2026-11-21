@@ -254,6 +254,15 @@ zoom_enter = 1.0
 reset_zoom_on_exit = false
 size = 17
 
+[node name="CameraTriggerImmediate7" parent="CameraTriggers" unique_id=228644064 instance=ExtResource("13_nocvb")]
+position = Vector2(1024, 212)
+scale = Vector2(1, 4)
+camera_offset = Vector2(0, 0)
+reset_offset_on_exit = false
+zoom_enter = 1.5
+reset_zoom_on_exit = false
+size = 8
+
 [node name="CameraTriggerImmediate3" parent="CameraTriggers" unique_id=174774742 instance=ExtResource("13_nocvb")]
 position = Vector2(1612, 275)
 scale = Vector2(1, 4)

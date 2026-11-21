@@ -14,6 +14,12 @@
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_omsrx")]
 
+[node name="PlayerSpawner" parent="Woods4Tiles" index="7" unique_id=532627325]
+position = Vector2(55, 276)
+
+[node name="LeftTrigger" parent="Woods4Tiles" index="9" unique_id=1663972647]
+position = Vector2(0, 283)
+
 [node name="RightTrigger" parent="Woods4Tiles" index="10" unique_id=830291312]
 position = Vector2(833, 479)
 
