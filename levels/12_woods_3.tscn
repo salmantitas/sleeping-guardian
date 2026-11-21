@@ -362,6 +362,11 @@ loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
 
+[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=1362689633]
+script = ExtResource("15_qqs55")
+shake_strength = 10.0
+metadata/_custom_type_script = "uid://b2lcu1uppew5u"
+
 [node name="DialogueCutscene8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2099914345]
 script = ExtResource("10_0p68e")
 playback_mode = 0

@@ -38,6 +38,9 @@ position = Vector2(1451.9999, 208.00006)
 [node name="RightTrigger" parent="Woods4Tiles" index="10" unique_id=830291312]
 position = Vector2(2168, 292)
 
+[node name="DialogueText" parent="Woods4Tiles/RightTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 830291312, 684919507) index="3" unique_id=1261611626]
+text = "I need to clear a path for Bluebell first."
+
 [node name="CutsceneActionPlayer" parent="Woods4Tiles/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 830291312, 1275905061) index="0" unique_id=1156425342]
 position = Vector2(2124, 287)
 

@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://bpgtln2srl64o" path="res://general/dialogue/cutscene_action_player_animation.gd" id="19_gvexj"]
 [ext_resource type="Script" uid="uid://cii48oeymkejy" path="res://general/dialogue/cutscene_action_npc_animation.gd" id="20_tb7hf"]
 [ext_resource type="Script" uid="uid://uh2viuu2vvo4" path="res://general/dialogue/cutscene_action_enemy_jump.gd" id="22_30u7n"]
+[ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="22_qrgf7"]
 [ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="23_51n0c"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="23_vyfah"]
 
@@ -198,6 +199,11 @@ script = ExtResource("12_vyfah")
 npc_info = ExtResource("13_ko5me")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
+[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=2022294218]
+script = ExtResource("22_qrgf7")
+shake_strength = 10.0
+metadata/_custom_type_script = "uid://b2lcu1uppew5u"
+
 [node name="CutsceneActionEnemyTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=1513951017 node_paths=PackedStringArray("enemy")]
 script = ExtResource("15_30u7n")
 enemy = NodePath("../../../../Enemies/EnemyWoodsBossCutscene")
@@ -222,6 +228,11 @@ start_anim_name = "relocate"
 loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
+
+[node name="CutsceneActionCameraShake2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=251230360]
+script = ExtResource("22_qrgf7")
+shake_strength = 5.0
+metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
 [node name="DialogueCutscene7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1888107777]
 script = ExtResource("12_vyfah")
