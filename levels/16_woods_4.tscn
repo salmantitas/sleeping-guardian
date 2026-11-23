@@ -4,9 +4,7 @@
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="2_qlfgp"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_yhsqq"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_qytib"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_5a7xv"]
 [ext_resource type="PackedScene" uid="uid://janiirrdjfuc" path="res://bosses/enemy_woods_boss/enemy_woods_boss_cutscene.tscn" id="4_r1h4k"]
-[ext_resource type="Texture2D" uid="uid://ba5avld2el5qi" path="res://npc/bluebell_blast.png" id="5_6nwql"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_a5lwi"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_d3htu"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="7_xbgix"]
@@ -23,6 +21,7 @@
 [ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="17_6nwql"]
 [ext_resource type="Script" uid="uid://b70rig0i1nwp7" path="res://general/dialogue/cutscene_action_enemy_animation.gd" id="21_7qjfs"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="21_r1h4k"]
+[ext_resource type="Script" uid="uid://cii48oeymkejy" path="res://general/dialogue/cutscene_action_npc_animation.gd" id="22_gclqy"]
 [ext_resource type="AudioStream" uid="uid://dwdi6asr5834t" path="res://assets/music/bluebell_blast.wav" id="22_qlfgp"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="22_rbk75"]
 [ext_resource type="Script" uid="uid://c7rinujrx0w27" path="res://general/dialogue/cutscene_action_process_mode.gd" id="22_xqetu"]
@@ -53,105 +52,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_6nwql"]
-resource_name = "blast_1"
-length = 0.6
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-
-[sub_resource type="Animation" id="Animation_vxwrr"]
-resource_name = "blast_2"
-length = 0.4
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell/Blast:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [3, 2, 1, 0]
-}
-
-[sub_resource type="Animation" id="Animation_xbgix"]
-resource_name = "bluebell_1"
-length = 1.5
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Woods4Tiles/Background/ParallaxLayer95/Bluebell:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.5, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_qlfgp"]
@@ -190,9 +90,6 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r1h4k"]
 _data = {
 &"RESET": SubResource("Animation_r1h4k"),
-&"blast_1": SubResource("Animation_6nwql"),
-&"blast_2": SubResource("Animation_vxwrr"),
-&"bluebell_1": SubResource("Animation_xbgix"),
 &"bluebell_2": SubResource("Animation_qlfgp"),
 &"ground": SubResource("Animation_gclqy")
 }
@@ -212,25 +109,21 @@ tile_set = ExtResource("2_qlfgp")
 
 [node name="Bluebell" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 1922200622) index="2" unique_id=149670502 instance=ExtResource("3_qytib")]
 z_index = 1
-position = Vector2(413, 90)
+position = Vector2(461, 90)
 facing_left = false
-npc_resource = ExtResource("4_5a7xv")
-
-[node name="Blast" type="Sprite2D" parent="Woods4Tiles/Background/ParallaxLayer95/Bluebell" unique_id=1952454815]
-visible = false
-position = Vector2(175, -19)
-texture = ExtResource("5_6nwql")
-hframes = 4
 
 [node name="EnemyWoodsBossCutscene" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 1922200622) index="3" unique_id=466991387 instance=ExtResource("4_r1h4k")]
 position = Vector2(799, 48)
+
+[node name="ParallaxFog4" parent="Woods4Tiles/Background/ParallaxLayer99" parent_id_path=PackedInt32Array(1593090514, 68665795) index="5" unique_id=650772068]
+scroll_offset = Vector2(-134, 11)
 
 [node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="5" unique_id=470962096]
 metadata/_edit_lock_ = true
 
 [node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
-position = Vector2(496, 102)
-width = 472
+position = Vector2(464, -1)
+width = 504
 
 [node name="PlayerSpawner" parent="Woods4Tiles" index="6" unique_id=532627325]
 position = Vector2(923, 244)
@@ -285,21 +178,21 @@ npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1972480593]
-position = Vector2(556, 219)
+position = Vector2(604, 219)
 script = ExtResource("16_ywwr2")
 metadata/_custom_type_script = "uid://dtuyn6dt38or4"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1484416158 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(529, 219)
+position = Vector2(577, 219)
 script = ExtResource("24_7c488")
 object_to_move = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionEnemyJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1796680189 node_paths=PackedStringArray("enemy")]
-position = Vector2(632, 219)
+position = Vector2(680, 219)
 script = ExtResource("14_tkc7y")
 enemy = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
-jump_velocity = 400.0
+jump_velocity = 300.0
 move_speed = 400.0
 start_anim_name = "relocate"
 loop = true
@@ -329,23 +222,23 @@ playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionEnemyAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=866356719 node_paths=PackedStringArray("enemy")]
-script = ExtResource("21_7qjfs")
-enemy = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
-anim_name = "attack_2"
-metadata/_custom_type_script = "uid://b70rig0i1nwp7"
-
-[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1700910755 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("12_qlfgp")
-animation_player = NodePath("../../../AnimationPlayer")
-animation_name = "bluebell_1"
-metadata/_custom_type_script = "uid://cnpmb1370a8qg"
-
 [node name="CutsceneActionMusic" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=634348669]
 script = ExtResource("21_r1h4k")
 track = ExtResource("22_qlfgp")
 reset_after_cutscene = false
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1134134724 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_gclqy")
+npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+anim = "levitate"
+metadata/_custom_type_script = "uid://cii48oeymkejy"
+
+[node name="CutsceneActionEnemyAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=34278896 node_paths=PackedStringArray("enemy")]
+script = ExtResource("21_7qjfs")
+enemy = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
+anim_name = "attack_2"
+metadata/_custom_type_script = "uid://b70rig0i1nwp7"
 
 [node name="DialogueCutscene8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2147130094]
 script = ExtResource("11_vxwrr")
@@ -353,14 +246,15 @@ playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=1147510604 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("12_qlfgp")
-animation_player = NodePath("../../../AnimationPlayer")
-animation_name = "blast_1"
-metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=2071961194 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_gclqy")
+npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+anim = "blast_1"
+metadata/_custom_type_script = "uid://cii48oeymkejy"
 
 [node name="DialogueCutscene4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1726829343]
 script = ExtResource("11_vxwrr")
+playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
@@ -372,11 +266,12 @@ object_to_move = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/En
 move_duration = 1.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1543570347 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("12_qlfgp")
-animation_player = NodePath("../../../AnimationPlayer")
-animation_name = "blast_2"
-metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=727483657 node_paths=PackedStringArray("npc")]
+position = Vector2(-808, 364)
+script = ExtResource("22_gclqy")
+npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+anim = "blast_2"
+metadata/_custom_type_script = "uid://cii48oeymkejy"
 
 [node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=355852384]
 script = ExtResource("9_qlfgp")
@@ -396,17 +291,17 @@ object = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
 new_process_mode = 3
 metadata/_custom_type_script = "uid://c7rinujrx0w27"
 
-[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene5" unique_id=627573105 node_paths=PackedStringArray("animation_player")]
-script = ExtResource("12_qlfgp")
-animation_player = NodePath("../../../AnimationPlayer")
-animation_name = "bluebell_2"
-metadata/_custom_type_script = "uid://cnpmb1370a8qg"
-
 [node name="CutsceneActionAnimation2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene5" unique_id=594702374 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("12_qlfgp")
 animation_player = NodePath("../../../AnimationPlayer")
 animation_name = "ground"
 metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
+[node name="CutsceneActionNPCAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene5" unique_id=1454668056 node_paths=PackedStringArray("npc")]
+script = ExtResource("22_gclqy")
+npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+anim = "undarken"
+metadata/_custom_type_script = "uid://cii48oeymkejy"
 
 [node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1436689188]
 script = ExtResource("9_qlfgp")
@@ -419,6 +314,12 @@ script = ExtResource("11_vxwrr")
 playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionProcessMode" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=1614038070 node_paths=PackedStringArray("object")]
+script = ExtResource("22_xqetu")
+object = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+new_process_mode = 3
+metadata/_custom_type_script = "uid://c7rinujrx0w27"
 
 [node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=492398624]
 position = Vector2(921, 239)
