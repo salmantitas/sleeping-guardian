@@ -18,6 +18,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(64, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwo5w"]
+size = Vector2(4, 32)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7i3i"]
 size = Vector2(32, 32)
 
@@ -245,7 +248,8 @@ position = Vector2(555, 183)
 hint = "jump over"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tutorials/TutorialBoxJump3" unique_id=24396911]
-shape = SubResource("RectangleShape2D_xrivr")
+position = Vector2(-28, 0)
+shape = SubResource("RectangleShape2D_rwo5w")
 
 [node name="TutorialBoxPause" parent="Tutorials" unique_id=1131734864 instance=ExtResource("8_2shqc")]
 position = Vector2(637, 180)

@@ -288,7 +288,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene6" unique_id=820549863]
 script = ExtResource("16_qlgwx")
-target_level = "uid://blsbfmpfvbu7x"
+target_level = "uid://bnd4t52a77arw"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]

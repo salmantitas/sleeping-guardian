@@ -233,7 +233,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="EndCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1519757650]
 script = ExtResource("17_5aiif")
-target_level = "uid://cqag48sd73346"
+target_level = "uid://wvqkgu2kxje0"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("18_rlahi")]
