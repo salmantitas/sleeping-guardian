@@ -32,14 +32,16 @@ func decide() -> EnemyState:
 	if blackboard.edge_detected:
 		enemy.change_direction(-blackboard.dir)
 	
-	if enemy.state_machine.prev_state == attack:
-		return recovery
+	#if enemy.state_machine.prev_state == attack:
+		#return recovery
 	
 	if blackboard.target:
 		if attack.can_enter():
 			return attack
 		if chase.can_enter():
 			return chase
+		else:
+			return idle
 	
 	if wander.can_enter():
 		return wander

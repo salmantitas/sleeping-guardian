@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bpgtln2srl64o" path="res://general/dialogue/cutscene_action_player_animation.gd" id="10_bn1po"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="10_sng28"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="11_ima1u"]
+[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="12_07pmh"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="12_vnqra"]
 [ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="13_puyn5"]
 [ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="14_cywe4"]
@@ -53,6 +54,33 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(0.2, 0.21176471, 0.4, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../NPCs/Bluebell:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0p28y"]
+resource_name = "bluebell_1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPCs/Bluebell:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.5, 0.5, 0.5, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_3yedt"]
 resource_name = "end_level"
@@ -86,6 +114,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mynfl"]
 _data = {
 &"RESET": SubResource("Animation_mynfl"),
+&"bluebell_1": SubResource("Animation_0p28y"),
 &"end_level": SubResource("Animation_3yedt")
 }
 
@@ -176,6 +205,12 @@ script = ExtResource("20_qxsm7")
 npc = NodePath("../../../../NPCs/Bluebell")
 anim = "unhide"
 metadata/_custom_type_script = "uid://cii48oeymkejy"
+
+[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=2119293952 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("12_07pmh")
+animation_player = NodePath("../../../AnimationPlayer")
+animation_name = "bluebell_1"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
 [node name="DialogueCutscene6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1365260342]
 script = ExtResource("8_0p28y")

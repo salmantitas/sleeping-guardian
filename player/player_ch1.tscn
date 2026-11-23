@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://dv7qgp2ky62s5" path="res://player/states/ledge_climb.gd" id="13_0n02l"]
 [ext_resource type="Script" uid="uid://c3gh8t7ryup1e" path="res://player/states/stun.gd" id="14_4xhqo"]
 [ext_resource type="Script" uid="uid://chewrh75qbryy" path="res://player/states/attack.gd" id="15_0n02l"]
-[ext_resource type="Script" uid="uid://bklrhqpsla4gw" path="res://player/sword_pivot.gd" id="15_bgcq2"]
 [ext_resource type="Script" uid="uid://bjieqjkni20t7" path="res://player/states/death.gd" id="15_r51bk"]
 [ext_resource type="Texture2D" uid="uid://dn3m2qing2g65" path="res://player/player_attack_effect.png" id="16_60saf"]
 [ext_resource type="Script" uid="uid://bkjemfho00d7v" path="res://general/interactible/attack_area.gd" id="17_55uae"]
@@ -109,7 +108,7 @@ tracks/4/keys = {
 [sub_resource type="Animation" id="Animation_60saf"]
 resource_name = "attack"
 length = 0.4
-step = 0.01
+step = 0.004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -117,7 +116,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.005, 0.01, 0.1, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.004, 0.008, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [48, 49, 50, 51, 52, 53]
@@ -152,7 +151,7 @@ tracks/3/path = NodePath("AttackSprite:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.01, 0.1, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.008, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 2, 3, 4, 5]
@@ -444,7 +443,7 @@ size = Vector2(16, 32)
 size = Vector2(10, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fsmlr"]
-size = Vector2(10, 1)
+size = Vector2(12, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(15, 16)
@@ -521,7 +520,6 @@ script = ExtResource("15_r51bk")
 metadata/_custom_type_script = "uid://bjieqjkni20t7"
 
 [node name="SwordPivot" type="Node2D" parent="." unique_id=1468921815]
-script = ExtResource("15_bgcq2")
 
 [node name="SwordSprite" type="Sprite2D" parent="SwordPivot" unique_id=190483559]
 position = Vector2(-0.99999976, -10)
@@ -629,7 +627,7 @@ position = Vector2(-1, -20)
 target_position = Vector2(-4, 0)
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1872901722]
-visible = false
+position = Vector2(0, -3)
 collision_layer = 98304
 collision_mask = 524288
 script = ExtResource("17_55uae")
@@ -638,6 +636,7 @@ metadata/_custom_type_script = "uid://bkjemfho00d7v"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=604374111]
 position = Vector2(7.5, -8)
 shape = SubResource("RectangleShape2D_13qdw")
+debug_color = Color(0.99386555, 0, 0.23811516, 0.41960785)
 
 [node name="Hitstop" type="Node" parent="AttackArea" unique_id=484589352]
 script = ExtResource("19_fsmlr")

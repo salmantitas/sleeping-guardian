@@ -27,7 +27,7 @@ size = Vector2(64, 64)
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_uoj4y")]
 
-[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="4" unique_id=470962096]
+[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="5" unique_id=470962096]
 metadata/_edit_lock_ = true
 
 [node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
@@ -80,7 +80,10 @@ position = Vector2(506, 291)
 position = Vector2(775, 415)
 
 [node name="EnemyWoodsFast2" parent="Enemies" unique_id=381335783 instance=ExtResource("8_jjk73")]
-position = Vector2(615, 293)
+position = Vector2(599, 293)
+
+[node name="Wander" parent="Enemies/EnemyWoodsFast2/EnemyStateMachine" parent_id_path=PackedInt32Array(381335783, 444544214) index="0" unique_id=2044433291]
+wander_range = 48
 
 [node name="IntroCutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("9_c0gqk")]
 position = Vector2(928, 233)
@@ -232,7 +235,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionSceneTransition" type="Node2D" parent="EndCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1519757650]
 script = ExtResource("25_md7tj")
-target_level = "uid://cqag48sd73346"
+target_level = "uid://ctjfro8ldbrew"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_nm3kv")]
@@ -250,3 +253,4 @@ hframes = 4
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]
 [editable path="Woods4Tiles/RightTrigger"]
+[editable path="Enemies/EnemyWoodsFast2"]

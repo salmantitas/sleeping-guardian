@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://wf0vdrb5ygis"]
+
+[ext_resource type="Texture2D" uid="uid://dve5djpa4mo38" path="res://levels/background/tileset.png" id="1_xqqle"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
+atlas = ExtResource("1_xqqle")
+region = Rect2(407, 448, 37, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 1)
+
+[node name="BranchLLeftUp" type="NinePatchRect" unique_id=850467756]
+custom_minimum_size = Vector2(53, 10)
+offset_left = -25.0
+offset_top = -4.0
+offset_right = 28.0
+offset_bottom = 8.0
+texture = SubResource("AtlasTexture_13qdw")
+region_rect = Rect2(0, 0, 37, 13)
+patch_margin_left = 9
+patch_margin_top = 4
+patch_margin_right = 12
+patch_margin_bottom = 3
+axis_stretch_horizontal = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2050871986]
+position = Vector2(16, 5)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1167176395]
+position = Vector2(9, -0.56)
+shape = SubResource("RectangleShape2D_xrivr")
+one_way_collision = true

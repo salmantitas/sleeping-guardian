@@ -23,6 +23,7 @@ position = Vector2(2241, 436)
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_ycctd")]
 position = Vector2(1799, 356)
 size = 6
+location = 1
 target_level = "uid://bvbc1u5p8rlfp"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_gl6he")]
@@ -44,7 +45,7 @@ show_quest_popup = false
 wait_frames = 90
 
 [node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("8_sepkw")]
-position = Vector2(2393, 418)
+position = Vector2(2369, 418)
 
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]

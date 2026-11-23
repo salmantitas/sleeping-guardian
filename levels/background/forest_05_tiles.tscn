@@ -89,13 +89,13 @@ tile_set = ExtResource("3_yb6hi")
 [node name="Branches" type="Node2D" parent="ForestLayer/TreeLayer" unique_id=1833746241]
 
 [node name="BranchLeftDown" parent="ForestLayer/TreeLayer/Branches" unique_id=1361799582 instance=ExtResource("5_58ttu")]
-position = Vector2(1077, 114)
+position = Vector2(1077, 115)
 
 [node name="BranchRightDown" parent="ForestLayer/TreeLayer/Branches" unique_id=296157438 instance=ExtResource("7_dryib")]
-position = Vector2(1115, 99)
+position = Vector2(1115, 100)
 
 [node name="BranchLeftUp" parent="ForestLayer/TreeLayer/Branches" unique_id=1075871496 instance=ExtResource("6_8huft")]
-position = Vector2(1070, 59)
+position = Vector2(1070, 60)
 
 [node name="BranchRightUp" parent="ForestLayer/TreeLayer/Branches" unique_id=24361391 instance=ExtResource("8_me5px")]
 position = Vector2(136, 9)

@@ -43,7 +43,13 @@ func _on_hint_changed( hint : String):
 		
 		if hint == "jump over":
 			input_type = "Hold "
-		
+			
+			keys += " and "
+			
+			#hint_map_value = HINT_MAP.get("right".to_lower(), [""])
+			keys += ControlMapping.get_button_map("right")
+			
+			
 		label.text = str(input_type, keys, preposition, " ", hint)
 		
 		if hint == "jump higher":

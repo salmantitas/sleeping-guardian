@@ -107,7 +107,7 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText4" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1687246194]
 script = ExtResource("11_tukpa")
-text = "*sigh*"
+text = "No, something happened."
 npc_info = ExtResource("12_hxa51")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -119,17 +119,17 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText6" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1451108359]
 script = ExtResource("11_tukpa")
-text = "I believe you. I just... don't get it. "
+text = "*sigh*"
 npc_info = ExtResource("12_hxa51")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText11" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1603686388]
+[node name="DialogueText7" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1603686388]
 script = ExtResource("11_tukpa")
-text = "We've been playing here since we were kids!"
+text = "Let's find a way out of here."
 npc_info = ExtResource("12_hxa51")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText7" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1834964121]
+[node name="DialogueText8" type="Node" parent="StartCombatTrigger/DialogueInteractions" unique_id=1834964121]
 script = ExtResource("11_tukpa")
 text = "Umm... There's something there."
 npc_info = ExtResource("4_ggq7o")

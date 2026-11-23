@@ -15,7 +15,7 @@
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_qd5m6")]
 
-[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="4" unique_id=470962096]
+[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="5" unique_id=470962096]
 metadata/_edit_lock_ = true
 
 [node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
@@ -54,16 +54,16 @@ show_quest_popup = false
 wait_frames = 90
 
 [node name="EnemyWoodsBasic" parent="Enemies" unique_id=466991387 instance=ExtResource("8_lqi2f")]
-position = Vector2(1553, 419)
+position = Vector2(1603, 176)
 
 [node name="EnemyWoodsRanged" parent="Enemies" unique_id=1281808291 instance=ExtResource("9_jsicw")]
-position = Vector2(1599, 356)
+position = Vector2(1703, 180)
 
 [node name="EnemyWoodsRanged2" parent="Enemies" unique_id=1840832905 instance=ExtResource("9_jsicw")]
 position = Vector2(1513, 180)
 
 [node name="EnemyWoodsFast" parent="Enemies" unique_id=1835722429 instance=ExtResource("8_1yw2e")]
-position = Vector2(1641, 177)
+position = Vector2(1609, 421)
 
 [editable path="Woods4Tiles"]
 [editable path="Woods4Tiles/LeftTrigger"]

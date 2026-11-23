@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bfe5r7fmp4mj4"]
+
+[ext_resource type="PackedScene" uid="uid://drwud50e1ivnk" path="res://levels/background/woods_6_tiles.tscn" id="1_3j5l8"]
+[ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_chfmw"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_jssfg"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_65s2u"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_52efy"]
+[ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_x3xtw"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="7_31wxv"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_mmqtf"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_iuknc"]
+[ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="10_knaar"]
+[ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="11_31wxv"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="11_mmqtf"]
+[ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="12_mmqtf"]
+[ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="13_3iqwu"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="14_0c5wc"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="15_hi6nl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v67qb"]
+size = Vector2(114, 19)
+
+[node name="20Woods" type="Node2D" unique_id=1029720771]
+
+[node name="Woods6" parent="." unique_id=1593090514 instance=ExtResource("1_3j5l8")]
+
+[node name="RightTrigger" parent="Woods6/RoadLayerMain/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="1" unique_id=1641525605]
+position = Vector2(1426, 270)
+
+[node name="CollisionShape2D" parent="Woods6/RoadLayerMain/LevelEdges/RightTrigger" index="0" unique_id=1783177223]
+position = Vector2(-15, 13)
+rotation = 0.31415927
+
+[node name="CutsceneActionPlayer" parent="Woods6/RoadLayerMain/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(1297, 263)
+
+[node name="LevelBounds" parent="Woods6" index="3" unique_id=1970883879]
+position = Vector2(929, -34)
+width = 472
+height = 280
+
+[node name="PlayerSpawner" parent="Woods6" index="5" unique_id=532627325]
+position = Vector2(1287, 226)
+
+[node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_chfmw")]
+position = Vector2(929, 82)
+size = 5
+target_level = "uid://cgnwrbh8cxm1j"
+
+[node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_jssfg")]
+z_index = 1
+position = Vector2(1311, 233)
+npc_resource = ExtResource("4_65s2u")
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
+script = ExtResource("5_52efy")
+track = ExtResource("6_x3xtw")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="CutsceneTrigger" parent="." unique_id=1663972647 instance=ExtResource("7_31wxv")]
+position = Vector2(1307, 234)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1263124304]
+position = Vector2(-15, 0.5)
+shape = SubResource("RectangleShape2D_v67qb")
+
+[node name="DialogueInteractions" parent="CutsceneTrigger" unique_id=684919507 instance=ExtResource("8_mmqtf")]
+position = Vector2(-118, -575)
+next_quest_index = 70
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=641000329]
+script = ExtResource("9_iuknc")
+playback_mode = 0
+npc_info = ExtResource("10_knaar")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=427019480]
+script = ExtResource("11_mmqtf")
+zoom_duration = 1.0
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1326583087]
+script = ExtResource("13_3iqwu")
+duration = 1.0
+target_offset = Vector2(0, 32)
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
+[node name="DialogueCutscene2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=416079480]
+script = ExtResource("9_iuknc")
+playback_mode = 0
+npc_info = ExtResource("10_knaar")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionPlayerTurn" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=119713840]
+script = ExtResource("11_31wxv")
+finished_direction = "right"
+metadata/_custom_type_script = "uid://buu8e16oscj00"
+
+[node name="CutsceneActionNPCTurn" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=962115532 node_paths=PackedStringArray("npc")]
+script = ExtResource("12_mmqtf")
+npc = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
+
+[node name="DialogueText" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1611080576]
+script = ExtResource("14_0c5wc")
+text = "The camp is just over this hill."
+npc_info = ExtResource("15_hi6nl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=577257848]
+script = ExtResource("14_0c5wc")
+text = "It's quite a long way uphill."
+npc_info = ExtResource("4_65s2u")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1800867705]
+script = ExtResource("14_0c5wc")
+text = "Really?"
+npc_info = ExtResource("15_hi6nl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1002233651]
+script = ExtResource("14_0c5wc")
+text = "You've been jumping over trees and boulders since dawn."
+npc_info = ExtResource("15_hi6nl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1783283194]
+script = ExtResource("14_0c5wc")
+text = "But this is what you complain about?"
+npc_info = ExtResource("15_hi6nl")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1784099867]
+script = ExtResource("14_0c5wc")
+text = "Hehe, that's fair."
+npc_info = ExtResource("4_65s2u")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene3" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=712556419]
+script = ExtResource("9_iuknc")
+playback_mode = 0
+npc_info = ExtResource("10_knaar")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=655026335]
+script = ExtResource("11_mmqtf")
+zoom_duration = 1.0
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1665842791]
+script = ExtResource("13_3iqwu")
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
+[editable path="Woods6"]
+[editable path="Woods6/RoadLayerMain/LevelEdges/LeftTrigger"]
+[editable path="Woods6/RoadLayerMain/LevelEdges/RightTrigger"]

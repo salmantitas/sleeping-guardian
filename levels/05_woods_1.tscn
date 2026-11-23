@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="9_ig2eh"]
 [ext_resource type="Script" uid="uid://ckkgnghsbi3n4" path="res://general/dialogue/cutscene_action_npc_jump.gd" id="11_2jyod"]
 [ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="12_yrceu"]
+[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="13_66n1v"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="20_kpa08"]
 [ext_resource type="AudioStream" uid="uid://q44ffv3wb0xq" path="res://assets/music/guardian_slumber.wav" id="22_esf0g"]
 [ext_resource type="Script" uid="uid://b70rig0i1nwp7" path="res://general/dialogue/cutscene_action_enemy_animation.gd" id="23_xj2mx"]
@@ -29,6 +30,44 @@ size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(64, 64)
+
+[sub_resource type="Animation" id="Animation_66n1v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Bluebell:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_67hjx"]
+resource_name = "bluebell"
+length = 0.19999999999999998
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Bluebell:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_66n1v"]
+_data = {
+&"RESET": SubResource("Animation_66n1v"),
+&"bluebell": SubResource("Animation_67hjx")
+}
 
 [node name="Woods02" type="Node2D" unique_id=1029720771]
 
@@ -69,7 +108,6 @@ quest = 30
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("2_xyqc1")]
 position = Vector2(3023, 578)
-facing_left = false
 npc_resource = ExtResource("3_ewwih")
 
 [node name="DialogueInteractions" parent="Bluebell" unique_id=1596455528 instance=ExtResource("6_5cqhb")]
@@ -350,7 +388,14 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 script = ExtResource("9_ig2eh")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
+[node name="CutsceneActionAnimation" type="Node2D" parent="GuardianCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1019076154 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("13_66n1v")
+animation_player = NodePath("../../../AnimationPlayer")
+animation_name = "bluebell"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
 [node name="CutsceneActionEnemyAnimation" type="Node2D" parent="GuardianCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=979287454 node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -2)
 script = ExtResource("23_xj2mx")
 enemy = NodePath("../../../../WoodsTiles/EnemyWoodsBossCutscene")
 anim_name = "awaken"
@@ -501,6 +546,9 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("20_kpa08")
 target_level = "uid://ch2wlrsrbhpq2"
 metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GuardianCutsceneTrigger" unique_id=137322254]
+libraries/ = SubResource("AnimationLibrary_66n1v")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("28_cqdsj")

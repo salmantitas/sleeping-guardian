@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="11_vxwrr"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="12_0ipjl"]
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="12_qlfgp"]
+[ext_resource type="Script" uid="uid://bo0t0mxv5kv3d" path="res://general/dialogue/cutscene_action_teleport.gd" id="14_qlfgp"]
 [ext_resource type="Script" uid="uid://uh2viuu2vvo4" path="res://general/dialogue/cutscene_action_enemy_jump.gd" id="14_tkc7y"]
 [ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="15_iqypf"]
 [ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="16_ywwr2"]
@@ -203,13 +204,13 @@ size = Vector2(64, 64)
 
 [node name="Woods4Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_wqgq2")]
 
-[node name="RoadLayer2" type="TileMapLayer" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 202734610) index="1" unique_id=498158076]
+[node name="RoadLayer2" type="TileMapLayer" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 1922200622) index="1" unique_id=498158076]
 visible = false
 position = Vector2(-239, -137)
 tile_map_data = PackedByteArray("AAAaAA4AAwACAAIAAAAbAA4AAwACAAIAAAAcAA4AAwACAAIAAAAdAA4AAwACAAIAAAAeAA4AAwACAAIAAAAfAA4AAwACAAIAAAAgAA4AAwACAAIAAAAhAA4AAwACAAIAAAAiAA4AAwACAAIAAAAjAA4AAwACAAIAAAAkAA4AAwACAAIAAAAlAA4AAwACAAIAAAAmAA4AAwACAAIAAAAnAA4AAwACAAIAAAAoAA4AAwACAAIAAAApAA4AAwACAAIAAAAqAA4AAwACAAIAAAArAA4AAwACAAIAAAAsAA4AAwACAAIAAAAtAA4AAwACAAIAAAAvAA0AAwACAAIAAAAwAA0AAwACAAIAAAAxAA0AAwACAAIAAAAyAA0AAwACAAIAAAAzAA0AAwACAAIAAAA0AA0AAwACAAIAAAA1AA0AAwACAAIAAAA2AA0AAwACAAIAAAA3AA0AAwACAAIAAAA8AA0AAwACAAIAAAA9AA0AAwACAAIAAAA/AAwAAwACAAIAAABAAAwAAwACAAIAAABBAAwAAwACAAIAAABCAAwAAwACAAIAAAA=")
 tile_set = ExtResource("2_qlfgp")
 
-[node name="Bluebell" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 202734610) index="2" unique_id=149670502 instance=ExtResource("3_qytib")]
+[node name="Bluebell" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 1922200622) index="2" unique_id=149670502 instance=ExtResource("3_qytib")]
 z_index = 1
 position = Vector2(413, 90)
 facing_left = false
@@ -221,10 +222,10 @@ position = Vector2(175, -19)
 texture = ExtResource("5_6nwql")
 hframes = 4
 
-[node name="EnemyWoodsBossCutscene" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 202734610) index="3" unique_id=466991387 instance=ExtResource("4_r1h4k")]
+[node name="EnemyWoodsBossCutscene" parent="Woods4Tiles/Background/ParallaxLayer95" parent_id_path=PackedInt32Array(1593090514, 1922200622) index="3" unique_id=466991387 instance=ExtResource("4_r1h4k")]
 position = Vector2(799, 48)
 
-[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="4" unique_id=470962096]
+[node name="Darkener" parent="Woods4Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1774445195) index="5" unique_id=470962096]
 metadata/_edit_lock_ = true
 
 [node name="LevelBounds" parent="Woods4Tiles" index="5" unique_id=1970883879]
@@ -268,17 +269,33 @@ show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1411220917]
 script = ExtResource("11_vxwrr")
+npc_info = ExtResource("12_0ipjl")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionTeleport" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1134053494 node_paths=PackedStringArray("object")]
+position = Vector2(1018, 163)
+script = ExtResource("14_qlfgp")
+object = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
+metadata/_custom_type_script = "uid://bo0t0mxv5kv3d"
+
+[node name="DialogueCutscene9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1748595456]
+script = ExtResource("11_vxwrr")
 playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1744093833 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(568, 219)
+[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1972480593]
+position = Vector2(556, 219)
+script = ExtResource("16_ywwr2")
+metadata/_custom_type_script = "uid://dtuyn6dt38or4"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1484416158 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(529, 219)
 script = ExtResource("24_7c488")
 object_to_move = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
-[node name="CutsceneActionEnemyJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1275489211 node_paths=PackedStringArray("enemy")]
+[node name="CutsceneActionEnemyJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1796680189 node_paths=PackedStringArray("enemy")]
 position = Vector2(632, 219)
 script = ExtResource("14_tkc7y")
 enemy = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
@@ -288,11 +305,6 @@ start_anim_name = "relocate"
 loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
-
-[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=208212144]
-position = Vector2(612, 219)
-script = ExtResource("16_ywwr2")
-metadata/_custom_type_script = "uid://dtuyn6dt38or4"
 
 [node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=842429101]
 script = ExtResource("11_vxwrr")
@@ -333,7 +345,6 @@ metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 script = ExtResource("21_r1h4k")
 track = ExtResource("22_qlfgp")
 reset_after_cutscene = false
-loop = null
 metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 
 [node name="DialogueCutscene8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2147130094]
@@ -358,6 +369,7 @@ position = Vector2(2231, 242)
 script = ExtResource("24_7c488")
 timing_method = 0
 object_to_move = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
+move_duration = 1.0
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene4" unique_id=1543570347 node_paths=PackedStringArray("animation_player")]

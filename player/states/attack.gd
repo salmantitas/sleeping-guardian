@@ -74,7 +74,7 @@ func do_attack() -> void:
 		#anim_name = "attack_2"
 	attack_sprite.show()
 	player.animation_player.play(anim_name)
-	player.attack_area.activate(2)
+	player.attack_area.activate(0.3)
 	Audio.play_spatial_sound(audio, player.global_position, pitch_shift)
 
 func _on_animation_finished(_name : String) -> void:

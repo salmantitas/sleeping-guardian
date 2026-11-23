@@ -21,6 +21,8 @@ func re_enter() -> void:
 	pass
 
 func exit() -> void:
+	if timer >= duration:
+		on_cooldown = true
 	blackboard.can_decide = true
 	run_cooldown()
 	
@@ -46,7 +48,7 @@ func start() -> void:
 	duration = enemy.animation.current_animation_length
 	timer = 0
 	blackboard.can_decide = false
-	on_cooldown = true
+	#on_cooldown = true
 	enemy.velocity.x = move_speed * blackboard.dir
 	if attack_area:
 		attack_area.flip(blackboard.dir)

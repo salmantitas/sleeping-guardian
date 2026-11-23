@@ -5,9 +5,16 @@ extends ESAttack
 @export var projectile_to_spawn : PackedScene
 @export var attack_range_circle : CollisionShape2D
 
+func exit() -> void:
+	blackboard.can_decide = true
+	run_cooldown()
+	
+	if attack_sprite:
+		attack_sprite.hide()
+
 func start() -> void:
 	super()
-	
+	on_cooldown = true
 	if attack_range_circle:
 		var shape : CircleShape2D = attack_range_circle.shape as CircleShape2D
 		attack_range = shape.radius

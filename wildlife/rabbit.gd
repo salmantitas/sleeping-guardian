@@ -14,7 +14,7 @@ extends CharacterBody2D
 var state : String = "idle"
 var state_timer : float = 0
 var entering_state : bool = true
-var direction : int
+var direction : float
 var target : Vector2
 var origin_point: Vector2
 
@@ -28,10 +28,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		#print(velocity.y)
 	
-	if direction == 1:
-		sprite_2d.flip_h = false
-	elif direction == -1:
-		sprite_2d.flip_h = true
+	set_direction()
 	
 	if state == "idle":
 		idle_state()
@@ -60,7 +57,6 @@ func move_state(delta : float) -> void:
 	#print("Move " + str(state_timer))
 	if entering_state:
 		direction = randi_range(-1, 1)
-		print(direction)
 		
 		if direction == 0:
 			state = "idle"
@@ -85,4 +81,16 @@ func move_state(delta : float) -> void:
 	#var destination : float = global_position.x + target.x
 	#
 	#if abs(global_position.x - destination) >= 5 :
-		
+
+func update_direction(target : Vector2) -> void:
+	direction = global_position.direction_to(target).x
+	set_direction()
+
+func set_direction() -> void:
+	if direction == 1:
+		sprite_2d.flip_h = false
+	elif direction == -1:
+		sprite_2d.flip_h = true
+
+func update_animation() -> void:
+	animation_player.play(state)
