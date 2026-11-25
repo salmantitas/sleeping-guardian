@@ -12,8 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="13_b0n5m"]
 [ext_resource type="PackedScene" uid="uid://qspge6ii65am" path="res://npc/npc_behavior/patrol_location.tscn" id="13_ddvx5"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="14_4osub"]
-[ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/door.tscn" id="14_ddvx5"]
+[ext_resource type="PackedScene" uid="uid://cfakdu1pybjwj" path="res://levels/background/quest_door.tscn" id="14_ddvx5"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="15_i87bg"]
+
 
 
 [sub_resource type="Gradient" id="Gradient_6idp7"]

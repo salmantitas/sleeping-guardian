@@ -63,7 +63,6 @@ target_level = "uid://cqag48sd73346"
 z_index = 1
 position = Vector2(1368, 170)
 facing_left = false
-npc_resource = ExtResource("4_5bfqm")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("5_fy1ee")
@@ -97,7 +96,7 @@ show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=253090037]
 script = ExtResource("16_swotd")
-text = "Lance, it's coming this way."
+text = "It's coming this way."
 npc_info = ExtResource("4_5bfqm")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -186,7 +185,7 @@ metadata/_custom_type_script = "uid://jkr6vym4230j"
 position = Vector2(1643, 182)
 script = ExtResource("22_30u7n")
 enemy = NodePath("../../../../Enemies/EnemyWoodsBossCutscene")
-jump_velocity = 1400.0
+jump_velocity = 1350.0
 move_duration = 10.0
 move_speed = 200.0
 start_anim_name = "relocate"

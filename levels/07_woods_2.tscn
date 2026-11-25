@@ -40,7 +40,6 @@ target_level = "uid://dk74agc3if2kh"
 z_index = 1
 position = Vector2(69, 276)
 facing_left = false
-npc_resource = ExtResource("4_6hmrk")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("5_lftg0")
@@ -65,7 +64,7 @@ script = ExtResource("10_t4gxi")
 npc = NodePath("../../../../Bluebell")
 move_duration = 0.1
 move_speed = 300.0
-distance_to_player = Vector2(-192, 0)
+distance_to_player = Vector2(192, 0)
 metadata/_custom_type_script = "uid://dlt112pawhr4k"
 
 [node name="CutsceneActionNPCMoveToPlayer2" type="Node2D" parent="QuestEnemies/DialogueInteractions/DialogueCutscene" unique_id=1023006630 node_paths=PackedStringArray("npc")]

@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://drwud50e1ivnk" path="res://levels/background/woods_6_tiles.tscn" id="1_nwpe2"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_feraw"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_qfaip"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_rkbsw"]
 [ext_resource type="PackedScene" uid="uid://i1n42lpp3rcr" path="res://enemies/enemy_woods_basic/enemy_woods_basic.tscn" id="9_r1qlg"]
+[ext_resource type="PackedScene" uid="uid://dko43xt13qhwf" path="res://enemies/enemy_woods_vine/enemy_woods_vine.tscn" id="9_wkbiv"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="15_ini4j"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="16_nefdt"]
 [ext_resource type="PackedScene" uid="uid://c1ep24eae8ssi" path="res://enemies/enemy_woods_fast/enemy_woods_fast.tscn" id="17_gu54m"]
@@ -28,8 +28,7 @@ target_level = "uid://jhwi7aw4blu6"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_qfaip")]
 z_index = 1
-position = Vector2(3636, 617)
-npc_resource = ExtResource("4_rkbsw")
+position = Vector2(3561, 617)
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("15_ini4j")
@@ -39,19 +38,22 @@ metadata/_custom_type_script = "uid://uua0fic4l8c1"
 [node name="Enemies" type="Node2D" parent="." unique_id=256514806]
 
 [node name="EnemyWoodsFast" parent="Enemies" unique_id=466991387 instance=ExtResource("17_gu54m")]
-position = Vector2(3335, 695)
+position = Vector2(3343, 695)
 
 [node name="EnemyWoodsRanged" parent="Enemies" unique_id=1350678346 instance=ExtResource("18_7uhf2")]
-position = Vector2(3131, 700)
+position = Vector2(3139, 700)
 
 [node name="EnemyWoodsRanged2" parent="Enemies" unique_id=290010401 instance=ExtResource("18_7uhf2")]
-position = Vector2(3002, 637)
+position = Vector2(3010, 637)
 
 [node name="EnemyWoodsRanged3" parent="Enemies" unique_id=516203374 instance=ExtResource("18_7uhf2")]
-position = Vector2(2884, 680)
+position = Vector2(2892, 680)
 
 [node name="EnemyWoodsBasic" parent="Enemies" unique_id=631069594 instance=ExtResource("9_r1qlg")]
-position = Vector2(3097, 759)
+position = Vector2(3105, 759)
+
+[node name="EnemyWoodsVine" parent="Enemies" unique_id=1883431716 instance=ExtResource("9_wkbiv")]
+position = Vector2(3123, 924)
 
 [editable path="Woods6"]
 [editable path="Woods6/RoadLayerMain/LevelEdges/LeftTrigger"]

@@ -4,6 +4,8 @@
 [ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="2_a2l40"]
 [ext_resource type="Texture2D" uid="uid://diu2sfmyjwpcc" path="res://npc/bestie_chapter_1.png" id="3_a2l40"]
 [ext_resource type="Texture2D" uid="uid://ba5avld2el5qi" path="res://npc/bluebell_blast.png" id="4_lh73w"]
+[ext_resource type="Texture2D" uid="uid://b45btcs1glsi8" path="res://npc/bluebell_beam.png" id="5_f2nv6"]
+[ext_resource type="Script" uid="uid://dobdbtsh2x61p" path="res://npc/beam.gd" id="6_abt6y"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xrivr"]
 radius = 3.0
@@ -95,6 +97,72 @@ tracks/6/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Beam:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Beam:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_ggdhf"]
+resource_name = "beam"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Beam:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Beam:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beam")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"flip"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_a2l40"]
 resource_name = "blast_1"
@@ -178,6 +246,23 @@ tracks/2/keys = {
 "values": [true, true, false]
 }
 
+[sub_resource type="Animation" id="Animation_owacl"]
+resource_name = "darken"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_lh73w"]
 resource_name = "hide"
 tracks/0/type = "value"
@@ -250,6 +335,9 @@ tracks/2/keys = {
 "values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_t7rf0"]
+resource_name = "sleep"
+
 [sub_resource type="Animation" id="Animation_5ht3y"]
 resource_name = "undarken"
 length = 0.5
@@ -315,11 +403,14 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3i1kj"]
 _data = {
 &"RESET": SubResource("Animation_3i1kj"),
+&"beam": SubResource("Animation_ggdhf"),
 &"blast_1": SubResource("Animation_a2l40"),
 &"blast_2": SubResource("Animation_uqivr"),
+&"darken": SubResource("Animation_owacl"),
 &"hide": SubResource("Animation_lh73w"),
 &"idle": SubResource("Animation_nhy3c"),
 &"levitate": SubResource("Animation_abt6y"),
+&"sleep": SubResource("Animation_t7rf0"),
 &"undarken": SubResource("Animation_5ht3y"),
 &"unhide": SubResource("Animation_f2nv6"),
 &"walk": SubResource("Animation_o6cys")
@@ -352,3 +443,9 @@ libraries/ = SubResource("AnimationLibrary_3i1kj")
 autoplay = &"idle"
 
 [node name="Beam" type="Sprite2D" parent="." unique_id=449520608]
+visible = false
+position = Vector2(0, -10)
+texture = ExtResource("5_f2nv6")
+hframes = 4
+frame = 1
+script = ExtResource("6_abt6y")

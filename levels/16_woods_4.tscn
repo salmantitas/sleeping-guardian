@@ -189,7 +189,7 @@ object_to_move = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bl
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionEnemyJump" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene9" unique_id=1796680189 node_paths=PackedStringArray("enemy")]
-position = Vector2(680, 219)
+position = Vector2(682, 219)
 script = ExtResource("14_tkc7y")
 enemy = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
 jump_velocity = 300.0
@@ -205,6 +205,12 @@ playback_mode = 0
 npc_info = ExtResource("12_0ipjl")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
+[node name="CutsceneActionTeleport" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1178858288 node_paths=PackedStringArray("object")]
+position = Vector2(682, 232)
+script = ExtResource("14_qlfgp")
+object = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/EnemyWoodsBossCutscene")
+metadata/_custom_type_script = "uid://bo0t0mxv5kv3d"
+
 [node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=951801071]
 script = ExtResource("15_iqypf")
 shake_strength = 10.0
@@ -212,8 +218,8 @@ metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
 [node name="CutsceneActionNPCTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=388178642 node_paths=PackedStringArray("npc")]
 script = ExtResource("17_6nwql")
-finished_direction = "right"
 npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
+finished_direction = "right"
 metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
 
 [node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=566600867]

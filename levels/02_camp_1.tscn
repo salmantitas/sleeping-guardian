@@ -346,7 +346,6 @@ metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("7_h8mkr")]
 position = Vector2(816, 244)
-npc_resource = ExtResource("8_xkhrh")
 
 [node name="DialogueInteractions10" parent="NPCs/Bluebell" unique_id=1706726582 instance=ExtResource("3_f88et")]
 position = Vector2(-2, 0)

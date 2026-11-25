@@ -390,7 +390,7 @@ metadata/_custom_type_script = "uid://ci6lp4psnysm"
 [node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=338659454]
 unique_name_in_owner = true
 script = ExtResource("13_25e7b")
-knockback_strength = 2000.0
+knockback_strength = 1500.0
 metadata/_custom_type_script = "uid://ds0qeel5d2g5c"
 
 [node name="Death" type="Node" parent="EnemyStateMachine" unique_id=2057112817]

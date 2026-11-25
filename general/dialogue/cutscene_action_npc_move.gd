@@ -24,7 +24,8 @@ func _ready() -> void:
 
 func play() -> void:
 	if object_to_move:
-		object_to_move.process_mode = Node.PROCESS_MODE_ALWAYS
+		if await_finished:
+			object_to_move.process_mode = Node.PROCESS_MODE_ALWAYS
 		distance_to_target = calculate_distance_to_target()
 		get_move_direction()
 		

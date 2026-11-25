@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c13rktn08fol2" path="res://ui/game_complete_screen/game_complete_screen.gd" id="1_4roxr"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="2_5luf7"]
+[ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="3_uv1vm"]
+[ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/music/main_theme.wav" id="4_e6kw3"]
 
 [sub_resource type="Animation" id="Animation_kp5pb"]
 length = 0.001
@@ -66,20 +68,24 @@ color = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(406, 100)
 custom_maximum_size = Vector2(406, -1)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
 offset_left = -203.0
-offset_top = -68.0
+offset_top = 20.0
 offset_right = 203.0
-offset_bottom = 32.0
+offset_bottom = 188.0
 grow_horizontal = 2
-grow_vertical = 2
-text = "Thank you for playing the demo.
-Any and all feedback would be appreciated."
+theme_override_font_sizes/normal_font_size = 12
+text = "Thank you for playing.
+
+This game is the result of a 60-day challenge to myself. 
+
+While I initially had a grander scope in mind, time constraint humbled me. 
+
+As such, I cut down on a lot and went with a short story instead."
 horizontal_alignment = 1
+visible_characters_behavior = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=473503891]
 root_node = NodePath("../..")
@@ -88,17 +94,17 @@ autoplay = &"default"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=617578885]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -73.0
-offset_top = 16.0
+offset_top = -45.0
 offset_right = 73.0
-offset_bottom = 64.0
+offset_bottom = -21.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 
 [node name="MenuButton" type="Button" parent="Control/VBoxContainer" unique_id=254155713]
 layout_mode = 2
@@ -107,3 +113,8 @@ text = "Main Menu"
 [node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1541192620]
 layout_mode = 2
 text = "Quit"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1756894022]
+script = ExtResource("3_uv1vm")
+track = ExtResource("4_e6kw3")
+metadata/_custom_type_script = "uid://uua0fic4l8c1"

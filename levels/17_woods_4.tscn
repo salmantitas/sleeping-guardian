@@ -242,7 +242,6 @@ metadata/_custom_type_script = "uid://byifdi5023ywa"
 z_index = 1
 position = Vector2(519, 435)
 facing_left = false
-npc_resource = ExtResource("4_a877p")
 
 [node name="Blast" type="Sprite2D" parent="Bluebell" unique_id=125925398]
 visible = false

@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://b0r85emps0thf" path="res://levels/background/village_1_tiles.tscn" id="1_ccc8t"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_di7br"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_ltw2n"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="5_lf2gn"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="6_r0sj4"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="8_k32rt"]
@@ -49,7 +48,6 @@ position = Vector2(3243, 233)
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_di7br")]
 position = Vector2(2339, 260)
 facing_left = false
-npc_resource = ExtResource("4_ltw2n")
 
 [node name="Villager" parent="NPCs" unique_id=931616109 instance=ExtResource("5_lf2gn")]
 position = Vector2(2359, 260)
@@ -143,9 +141,7 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=2041778226 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(3140, 230)
 script = ExtResource("18_1r8tt")
-timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Mother")
-move_speed = 90.0
 anim_name = "run"
 await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
@@ -153,18 +149,14 @@ metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 [node name="CutsceneActionNPCMove2" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=23016523 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(3140, 230)
 script = ExtResource("18_1r8tt")
-timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Villager")
-move_speed = 90.0
 await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 
 [node name="CutsceneActionNPCMove3" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1238957700 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(3140, 230)
 script = ExtResource("18_1r8tt")
-timing_method = 1
 object_to_move = NodePath("../../../../NPCs/Bluebell")
-move_speed = 90.0
 await_finished = false
 metadata/_custom_type_script = "uid://c28n6ydcuccj5"
 

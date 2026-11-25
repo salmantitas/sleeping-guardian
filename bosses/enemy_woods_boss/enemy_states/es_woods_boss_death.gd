@@ -18,5 +18,6 @@ func enter() -> void:
 	blackboard.can_decide = false
 	
 	await enemy.animation.animation_finished
+	enemy.animation.stop()
 	enemy.was_killed.emit()
-	enemy.queue_free()
+	#enemy.queue_free()

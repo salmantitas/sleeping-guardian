@@ -1,8 +1,9 @@
 @tool
 class_name CutsceneActionNPCTurn extends CutsceneAction
 
-@export_enum("left", "right") var finished_direction : String = "left"
 @export var npc : NPC
+@export_enum("left", "right") var finished_direction : String = "left"
+@export var target : Node2D
 @export var duration : float = 0
 
 var timer : float = -1
@@ -10,8 +11,10 @@ var timer : float = -1
 func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
-		npc.direction = get_facing_direction()
-		npc.update_direction(npc.global_position + get_facing_direction())
+		if target:
+			npc.update_direction(target.global_position)
+		else:
+			npc.update_direction(npc.global_position + get_facing_direction())
 		npc.update_animation()
 		if duration != 0:
 			timer = 0

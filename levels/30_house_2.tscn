@@ -5,15 +5,17 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="3_8luj5"]
 [ext_resource type="AudioStream" uid="uid://cajx6ynyjkl3k" path="res://assets/music/village_theme.wav" id="4_gl5kp"]
 [ext_resource type="Script" uid="uid://dok8kuyh3wf8d" path="res://general/level_bounds.gd" id="5_dui88"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="7_vyc86"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="9_4u5np"]
 [ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="10_vw10b"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="11_486yi"]
 [ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="11_ktplf"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="12_mqqdl"]
+[ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="12_wwm7o"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="13_mxcym"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="13_vyxtx"]
-[ext_resource type="Texture2D" uid="uid://b3pbhtyvkjevu" path="res://player/player_ch1.png" id="14_pyj4a"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="14_5wjck"]
 [ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="15_li26h"]
 [ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="16_7n3dm"]
-[ext_resource type="Script" uid="uid://33nhpjehmw6a" path="res://general/dialogue/cutscene_action_player_visibility.gd" id="17_3ib03"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="18_p0r48"]
 [ext_resource type="PackedScene" uid="uid://f2yme88a51d3" path="res://general/player_spawner/player_spawner.tscn" id="19_jfh1s"]
 
@@ -39,6 +41,18 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Animation" id="Animation_qqplp"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPCs/Villager:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_73ro7"]
 resource_name = "aaah"
@@ -59,13 +73,29 @@ resource_name = "jump_in"
 length = 0.8
 step = 0.1
 
+[sub_resource type="Animation" id="Animation_wwm7o"]
+resource_name = "marigold"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPCs/Villager:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.012617188, 0.012617188, 0.012617188, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qqplp"]
 _data = {
 &"RESET": SubResource("Animation_qqplp"),
 &"aaah": SubResource("Animation_73ro7"),
 &"entry": SubResource("Animation_8ag83"),
 &"intro": SubResource("Animation_82y8k"),
-&"jump_in": SubResource("Animation_s55d7")
+&"jump_in": SubResource("Animation_s55d7"),
+&"marigold": SubResource("Animation_wwm7o")
 }
 
 [node name="House" type="Node2D" unique_id=1029720771]
@@ -117,14 +147,6 @@ shape = SubResource("RectangleShape2D_xrivr")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCutscene" unique_id=1853392308]
 libraries/ = SubResource("AnimationLibrary_qqplp")
 
-[node name="RedSprite" type="Sprite2D" parent="IntroCutscene" unique_id=1460341794]
-visible = false
-z_index = 1
-position = Vector2(2, -3)
-texture = ExtResource("14_pyj4a")
-hframes = 8
-vframes = 8
-
 [node name="DialogueInteractions" parent="IntroCutscene" unique_id=962300509 instance=ExtResource("9_4u5np")]
 visible = false
 position = Vector2(-241, -44)
@@ -133,56 +155,113 @@ show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1502300885]
 script = ExtResource("10_vw10b")
-text = "I must have fallen asleep right after coming back."
-npc_info = ExtResource("11_ktplf")
+text = "Lance, are you awake?"
+npc_info = ExtResource("13_mxcym")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="DialogueText2" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1982529910]
 script = ExtResource("10_vw10b")
-text = "Mom left a note."
+text = "Hmm? Marigold?"
 npc_info = ExtResource("11_ktplf")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1591852171]
+[node name="DialogueText3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=2138834224]
 script = ExtResource("10_vw10b")
-text = "\"I'm taking Mina and Bluebell around the village."
-npc_info = ExtResource("11_ktplf")
+text = "Please keep quiet."
+npc_info = ExtResource("13_mxcym")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueText4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=422820545]
+[node name="DialogueText4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1909787041]
 script = ExtResource("10_vw10b")
-text = "Come find us around the well when you're up.\" - Mom"
-npc_info = ExtResource("7_vyc86")
+text = "We will be leaving now."
+npc_info = ExtResource("13_mxcym")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
-[node name="DialogueCutscene4" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1533084739]
+[node name="DialogueText5" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=622693347]
+script = ExtResource("10_vw10b")
+text = "But I must ask you first."
+npc_info = ExtResource("13_mxcym")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=2117234464]
+script = ExtResource("10_vw10b")
+text = "Do you offer yourself to Calamity? "
+npc_info = ExtResource("13_mxcym")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene3" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1770574470]
 script = ExtResource("15_li26h")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="Animation" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene4" unique_id=402071614 node_paths=PackedStringArray("animation_player")]
-position = Vector2(94, 235)
+[node name="CutsceneActionMusic" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene3" unique_id=895804470]
+script = ExtResource("12_wwm7o")
+reset_after_cutscene = false
+metadata/_custom_type_script = "uid://b72n7tfctk6jg"
+
+[node name="DialogueText7" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=252942060]
+script = ExtResource("10_vw10b")
+text = "W... what?"
+npc_info = ExtResource("11_ktplf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=18096479]
+script = ExtResource("10_vw10b")
+text = "No matter. Your services and your discretion is appreciated."
+npc_info = ExtResource("13_mxcym")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=2026330879]
+script = ExtResource("10_vw10b")
+text = "Please ensure the latter is maintained."
+npc_info = ExtResource("13_mxcym")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=120665557]
+script = ExtResource("15_li26h")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene" unique_id=1544896068]
+script = ExtResource("18_p0r48")
+target_zoom = 1.5
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionAnimation" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene" unique_id=1318602983 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("16_7n3dm")
 animation_player = NodePath("../../../AnimationPlayer")
-animation_name = "jump_in"
+animation_name = "marigold"
 metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
-[node name="DialogueCutscene5" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=205986162]
+[node name="DialogueText10" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=478796672]
+script = ExtResource("10_vw10b")
+text = "They... disappeared..."
+npc_info = ExtResource("13_mxcym")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene2" type="Node" parent="IntroCutscene/DialogueInteractions" unique_id=1739997867]
 script = ExtResource("15_li26h")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionPlayerVisibility" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene5" unique_id=1839624075]
-script = ExtResource("17_3ib03")
-metadata/_custom_type_script = "uid://33nhpjehmw6a"
-
-[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene5" unique_id=935793654]
-script = ExtResource("18_p0r48")
-zoom_duration = 1.0
-metadata/_custom_type_script = "uid://jkr6vym4230j"
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutscene/DialogueInteractions/DialogueCutscene2" unique_id=1494075818]
+script = ExtResource("14_5wjck")
+target_level = "uid://c1lydgbujdcs0"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
 
 [node name="PlayerSpawner" parent="." unique_id=532627325 instance=ExtResource("19_jfh1s")]
 position = Vector2(96, 244)
 starting_zoom = 2.0
 quest = 40
 show_quest_popup = false
+
+[node name="NPCs" type="Node2D" parent="." unique_id=925203481]
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("11_486yi")]
+position = Vector2(-5, 325)
+
+[node name="Villager" parent="NPCs" unique_id=512000033 instance=ExtResource("12_mqqdl")]
+position = Vector2(127, 245)
+npc_resource = ExtResource("13_mxcym")
+
+[node name="Mother" parent="NPCs" unique_id=2014693961 instance=ExtResource("12_mqqdl")]
+position = Vector2(258, 324)
 
 [editable path="HouseLayout"]

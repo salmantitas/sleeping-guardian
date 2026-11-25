@@ -40,7 +40,13 @@ scroll_scale = Vector2(0.1, 0.4)
 scroll_offset = Vector2(1560, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer10a" unique_id=1302496333]
-position = Vector2(-1218, -1)
+position = Vector2(-1764, 4)
+texture = ExtResource("1_ysxcc")
+vframes = 13
+frame = 8
+
+[node name="Sprite2D2" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer10a" unique_id=108962414]
+position = Vector2(-1916, -4)
 texture = ExtResource("1_ysxcc")
 vframes = 13
 frame = 8
@@ -50,7 +56,19 @@ z_index = -2
 scroll_scale = Vector2(0.4, 0.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer40a" unique_id=1008964575]
-position = Vector2(1274, -7)
+position = Vector2(-887, -7)
+texture = ExtResource("1_ysxcc")
+vframes = 13
+frame = 10
+
+[node name="Sprite2D2" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer40a" unique_id=1532595858]
+position = Vector2(-1095, -7)
+texture = ExtResource("1_ysxcc")
+vframes = 13
+frame = 10
+
+[node name="Sprite2D3" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer40a" unique_id=469412278]
+position = Vector2(-1343, -7)
 texture = ExtResource("1_ysxcc")
 vframes = 13
 frame = 10
@@ -60,7 +78,19 @@ z_index = -1
 scroll_scale = Vector2(0.6, 0.6)
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer60a" unique_id=992369971]
-position = Vector2(1824, 0)
+position = Vector2(-2095, 0)
+texture = ExtResource("1_ysxcc")
+vframes = 13
+frame = 12
+
+[node name="Sprite2D2" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer60a" unique_id=444301976]
+position = Vector2(-1702, 0)
+texture = ExtResource("1_ysxcc")
+vframes = 13
+frame = 12
+
+[node name="Sprite2D3" type="Sprite2D" parent="BackgroundRoad/ParallaxLayer60a" unique_id=1002664093]
+position = Vector2(-998, 0)
 texture = ExtResource("1_ysxcc")
 vframes = 13
 frame = 12

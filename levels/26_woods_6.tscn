@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://t3o2qc8dyj8b"]
+
+[ext_resource type="PackedScene" uid="uid://drwud50e1ivnk" path="res://levels/background/woods_6_tiles.tscn" id="1_btpfq"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="2_4a30h"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_h6aek"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="3_47b1x"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="4_h6aek"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="5_4a30h"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="5_pbl1l"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="6_8ubqb"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="7_235qf"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="8_47b1x"]
+[ext_resource type="Script" uid="uid://c28n6ydcuccj5" path="res://general/dialogue/cutscene_action_npc_move.gd" id="8_cnfd2"]
+[ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="9_btpfq"]
+[ext_resource type="Script" uid="uid://cnpmb1370a8qg" path="res://general/dialogue/cutscene_action_animation.gd" id="9_pbl1l"]
+[ext_resource type="Script" uid="uid://bo0t0mxv5kv3d" path="res://general/dialogue/cutscene_action_teleport.gd" id="10_8ubqb"]
+[ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="11_cnfd2"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="13_235qf"]
+
+[sub_resource type="Animation" id="Animation_pbl1l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Woods6Tiles/Background/ParallaxLayer95/RoadLayer:collision_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_8ubqb"]
+resource_name = "wall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Woods6Tiles/Background/ParallaxLayer95/RoadLayer:collision_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_235qf"]
+_data = {
+&"RESET": SubResource("Animation_pbl1l"),
+&"wall": SubResource("Animation_8ubqb")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ox21"]
+size = Vector2(58, 237)
+
+[node name="26Woods" type="Node2D" unique_id=271609955]
+
+[node name="Woods6Tiles" parent="." unique_id=1593090514 instance=ExtResource("1_btpfq")]
+
+[node name="BackgroundWoodsTop" parent="Woods6Tiles/Background" parent_id_path=PackedInt32Array(1593090514, 1256838705) index="0" unique_id=2005966681]
+position = Vector2(0, -207)
+
+[node name="Mother" parent="Woods6Tiles/Background/ParallaxLayer95/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 1616813944) index="1" unique_id=149670502 instance=ExtResource("2_h6aek")]
+position = Vector2(-741, -5)
+
+[node name="BranchLLeftUp" parent="Woods6Tiles/RoadLayerMain/BossTreeLayer/Branches" parent_id_path=PackedInt32Array(1593090514, 221629484) index="2" unique_id=850467756]
+metadata/_edit_use_anchors_ = true
+
+[node name="LeftTrigger" parent="Woods6Tiles/RoadLayerMain/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
+position = Vector2(-434, 104)
+
+[node name="DialogueInteractions" parent="Woods6Tiles/RoadLayerMain/LevelEdges/LeftTrigger" index="1" unique_id=684919507]
+position = Vector2(-107, -43)
+
+[node name="CutsceneActionPlayer" parent="Woods6Tiles/RoadLayerMain/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(-469, 75)
+
+[node name="RightTrigger" parent="Woods6Tiles/RoadLayerMain/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="1" unique_id=1641525605]
+position = Vector2(38, 152)
+
+[node name="CutsceneActionPlayer" parent="Woods6Tiles/RoadLayerMain/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(-83, 118)
+
+[node name="LevelBounds" parent="Woods6Tiles" index="3" unique_id=1970883879]
+position = Vector2(-509, -107)
+width = 472
+height = 280
+
+[node name="PlayerSpawner" parent="Woods6Tiles" index="5" unique_id=532627325]
+position = Vector2(-76, 121)
+starting_zoom = 1.5
+facing_right = false
+
+[node name="Bluebell" parent="." unique_id=851563020 instance=ExtResource("2_4a30h")]
+z_index = 1
+position = Vector2(-168, 105)
+
+[node name="DialogueInteractions" parent="Bluebell" unique_id=1399708485 instance=ExtResource("4_h6aek")]
+show_quest_popup = false
+
+[node name="DialogueText" type="Node" parent="Bluebell/DialogueInteractions" unique_id=2096898825]
+script = ExtResource("5_pbl1l")
+text = "I remember."
+npc_info = ExtResource("5_4a30h")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="Bluebell/DialogueInteractions" unique_id=984302192]
+script = ExtResource("5_pbl1l")
+text = "Earlier, when I was asleep..."
+npc_info = ExtResource("5_4a30h")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1635059768]
+script = ExtResource("5_pbl1l")
+text = "I was about to kill you."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="Bluebell/DialogueInteractions" unique_id=25211916]
+script = ExtResource("5_pbl1l")
+text = "..."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1311726502]
+script = ExtResource("5_pbl1l")
+text = "You saw it before too, right?"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1670554789]
+script = ExtResource("5_pbl1l")
+text = "What I am..."
+npc_info = ExtResource("5_4a30h")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1676212942]
+script = ExtResource("5_pbl1l")
+text = "Yeah."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1921591540]
+script = ExtResource("5_pbl1l")
+text = "Why did you try to stop the Guardian?"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1317017314]
+script = ExtResource("5_pbl1l")
+text = "I don't understand what the Guardian wanted."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText10" type="Node" parent="Bluebell/DialogueInteractions" unique_id=260082995]
+script = ExtResource("5_pbl1l")
+text = "And I don't understand what your secret is."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText11" type="Node" parent="Bluebell/DialogueInteractions" unique_id=726363160]
+script = ExtResource("5_pbl1l")
+text = "But that doesn't mean that I can stand by."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText12" type="Node" parent="Bluebell/DialogueInteractions" unique_id=16833942]
+script = ExtResource("5_pbl1l")
+text = "And watch it destroy you."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText13" type="Node" parent="Bluebell/DialogueInteractions" unique_id=66923924]
+script = ExtResource("5_pbl1l")
+text = "Why? You don't even know me!"
+npc_info = ExtResource("5_4a30h")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText14" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1751073536]
+script = ExtResource("5_pbl1l")
+text = "What kind of a stupid question is that?"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText15" type="Node" parent="Bluebell/DialogueInteractions" unique_id=2066944066]
+script = ExtResource("5_pbl1l")
+text = "Why would I need to know anything about you?"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1123834709]
+script = ExtResource("7_235qf")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionAnimation" type="Node2D" parent="Bluebell/DialogueInteractions/DialogueCutscene" unique_id=1837164818 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("9_pbl1l")
+animation_player = NodePath("../../AnimationPlayer2")
+animation_name = "wall"
+metadata/_custom_type_script = "uid://cnpmb1370a8qg"
+
+[node name="CutsceneActionTeleport" type="Node2D" parent="Bluebell/DialogueInteractions/DialogueCutscene" unique_id=542811835 node_paths=PackedStringArray("object")]
+position = Vector2(-18, 29)
+script = ExtResource("10_8ubqb")
+object = NodePath("../../../../Woods6Tiles/Background/ParallaxLayer95/RoadLayer/Mother")
+metadata/_custom_type_script = "uid://bo0t0mxv5kv3d"
+
+[node name="CutsceneActionCameraMove" type="Node2D" parent="Bluebell/DialogueInteractions/DialogueCutscene" unique_id=400810484]
+position = Vector2(-50, 34)
+script = ExtResource("11_cnfd2")
+metadata/_custom_type_script = "uid://dtuyn6dt38or4"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="Bluebell/DialogueInteractions/DialogueCutscene" unique_id=1875115900 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(-50, 35)
+script = ExtResource("8_cnfd2")
+object_to_move = NodePath("../../../../Woods6Tiles/Background/ParallaxLayer95/RoadLayer/Mother")
+anim_name = "run"
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueText16" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1036541685]
+script = ExtResource("5_pbl1l")
+text = "There you are!"
+npc_info = ExtResource("13_235qf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText17" type="Node" parent="Bluebell/DialogueInteractions" unique_id=2009200233]
+script = ExtResource("5_pbl1l")
+text = "I've been looking for you for hours!"
+npc_info = ExtResource("13_235qf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText18" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1750366676]
+script = ExtResource("5_pbl1l")
+text = "Mother!"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText19" type="Node" parent="Bluebell/DialogueInteractions" unique_id=971853153]
+script = ExtResource("5_pbl1l")
+text = "We're okay."
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText20" type="Node" parent="Bluebell/DialogueInteractions" unique_id=1740840249]
+script = ExtResource("5_pbl1l")
+text = "Good. Let's go back to the camp. Marigold is waiting there."
+npc_info = ExtResource("13_235qf")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene_" type="Node" parent="Bluebell/DialogueInteractions" unique_id=541725823]
+script = ExtResource("7_235qf")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="Bluebell/DialogueInteractions/DialogueCutscene_" unique_id=851628713]
+script = ExtResource("8_47b1x")
+target_level = "uid://dtpunsgus7wcm"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Bluebell/DialogueInteractions" unique_id=1021455121]
+libraries/ = SubResource("AnimationLibrary_235qf")
+
+[node name="CutsceneTrigger" parent="." unique_id=307314088 instance=ExtResource("3_47b1x")]
+position = Vector2(-857, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1350479739]
+position = Vector2(759, 59)
+shape = SubResource("RectangleShape2D_5ox21")
+
+[node name="DialogueInteractions" parent="CutsceneTrigger" unique_id=1961770244 instance=ExtResource("4_h6aek")]
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=777901179]
+script = ExtResource("7_235qf")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCMove" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=204539688 node_paths=PackedStringArray("object_to_move")]
+position = Vector2(-252, 96)
+script = ExtResource("8_cnfd2")
+object_to_move = NodePath("../../../../Bluebell")
+metadata/_custom_type_script = "uid://c28n6ydcuccj5"
+
+[node name="DialogueText" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1586834427]
+script = ExtResource("5_pbl1l")
+text = "Bluebell, stop running!"
+npc_info = ExtResource("6_8ubqb")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=905815862]
+script = ExtResource("7_235qf")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionNPCTurn" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1813758941 node_paths=PackedStringArray("npc")]
+script = ExtResource("9_btpfq")
+npc = NodePath("../../../../Bluebell")
+finished_direction = "right"
+duration = 0.5
+metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
+
+[node name="CutsceneActionNPCTurn2" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1061268059 node_paths=PackedStringArray("npc")]
+script = ExtResource("9_btpfq")
+npc = NodePath("../../../../Bluebell")
+duration = 0.5
+metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
+
+[editable path="Woods6Tiles"]
+[editable path="Woods6Tiles/RoadLayerMain/LevelEdges/LeftTrigger"]
+[editable path="Woods6Tiles/RoadLayerMain/LevelEdges/RightTrigger"]
+[editable path="Bluebell"]

@@ -5,6 +5,7 @@ enum Method {DURATION, SPEED, FUNCTION}
 
 @export var timing_method : Method = Method.DURATION
 @export var npc : NPC
+@export var stand_in_front : bool = false
 @export var transition_type : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR
 @export var easing_method : Tween.EaseType = Tween.EaseType.EASE_IN
 @export_range(0, 10, 0.05, "s") var move_duration : float = 0.5
@@ -21,7 +22,13 @@ func play() -> void:
 	if npc:
 		npc.process_mode = Node.PROCESS_MODE_ALWAYS
 		
-		target_location = GameData.player.global_position + distance_to_player
+		var player : Player = GameData.player
+		var multiplier : float = player.direction.x
+		
+		if stand_in_front:
+			multiplier *= -1
+		
+		target_location = GameData.player.global_position - distance_to_player * multiplier
 		distance_to_target = calculate_distance_to_target()
 		get_move_direction()
 		

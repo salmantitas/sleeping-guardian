@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://dtpunsgus7wcm"]
+
+[ext_resource type="PackedScene" uid="uid://b1ir3bb4mktl2" path="res://levels/background/camp_tiles.tscn" id="1_62stb"]
+[ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_jwb8m"]
+[ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="3_c6gqv"]
+[ext_resource type="Script" uid="uid://bam5h0uageyg0" path="res://general/dialogue/dialogue_texts.gd" id="4_g5phd"]
+[ext_resource type="Resource" uid="uid://dhjmfikyfr2lt" path="res://npc/00_npcs_resources/npc_player_ch1.tres" id="5_t3dig"]
+[ext_resource type="Resource" uid="uid://c1dbwavv6f1tp" path="res://npc/00_npcs_resources/npc_mother.tres" id="6_7imdv"]
+[ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="7_nupww"]
+[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="8_sy5sn"]
+[ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="9_6to1b"]
+[ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="11_ejsd5"]
+[ext_resource type="Script" uid="uid://wo6celkqky0c" path="res://general/dialogue/dialogue_cutscene.gd" id="12_1n7yh"]
+[ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="14_b1wmk"]
+[ext_resource type="Script" uid="uid://blbq7irt5ply2" path="res://general/dialogue/cutscene_action_camera_offset.gd" id="15_3wwlt"]
+[ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="20_h8wwu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(32, 32)
+
+[node name="TestCamp1" type="Node2D" unique_id=1029720771]
+
+[node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_62stb")]
+
+[node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1663972647, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(592, 238)
+
+[node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1641525605, 1275905061) index="0" unique_id=1156425342]
+position = Vector2(979, 237)
+
+[node name="CanvasModulate" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="4" unique_id=2047807925]
+color = Color(1, 1, 1, 1)
+
+[node name="PlayerSpawner" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="5" unique_id=532627325]
+position = Vector2(777, 248)
+starting_zoom = 1.0
+
+[node name="TutorialBoxJump3" parent="CampTiles/RoadTiles/Tutorials" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1047833492) index="3" unique_id=1823249480]
+position = Vector2(532, 63)
+
+[node name="TutorialBoxPause" parent="CampTiles/RoadTiles/Tutorials" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1047833492) index="4" unique_id=1131734864]
+position = Vector2(572, 66)
+
+[node name="CameraTriggerImmediate" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="8" unique_id=1827581959]
+position = Vector2(504, 184)
+
+[node name="Campfire" parent="CampTiles/Props" parent_id_path=PackedInt32Array(1593090514, 700158542) index="0" unique_id=1052214143]
+visible = false
+energy = 0.0
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1650384755]
+
+[node name="Mother" parent="NPCs" unique_id=316140892 instance=ExtResource("2_jwb8m")]
+position = Vector2(738, 244)
+facing_left = false
+
+[node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("7_nupww")]
+position = Vector2(816, 244)
+
+[node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_jwb8m")]
+position = Vector2(854, 244)
+npc_resource = ExtResource("9_6to1b")
+
+[node name="IntroCutsceneTrigger" parent="." unique_id=1530154952 instance=ExtResource("11_ejsd5")]
+position = Vector2(774, 229)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroCutsceneTrigger" unique_id=296235177]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=611301443 instance=ExtResource("3_c6gqv")]
+position = Vector2(-13, -327)
+next_quest_index = 10
+show_quest_popup = false
+
+[node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1143931168]
+script = ExtResource("12_1n7yh")
+playback_mode = 0
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=870583142]
+script = ExtResource("14_b1wmk")
+zoom_duration = 2.0
+metadata/_custom_type_script = "uid://jkr6vym4230j"
+
+[node name="CutsceneActionCameraOffset" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=524425621]
+script = ExtResource("15_3wwlt")
+target_offset = Vector2(0, -32)
+metadata/_custom_type_script = "uid://blbq7irt5ply2"
+
+[node name="DialogueText" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=22868739]
+script = ExtResource("4_g5phd")
+text = "Wait, hold on..."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1673100444]
+script = ExtResource("4_g5phd")
+text = "You're saying the Sleeping Guardian woke up?"
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=670775704]
+script = ExtResource("4_g5phd")
+text = "Yeah."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2122784503]
+script = ExtResource("4_g5phd")
+text = "Then the creatures I saw in the woods..."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText5" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=612022106]
+script = ExtResource("4_g5phd")
+text = "...were the Guardian's army? Minions?"
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText6" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1168729174]
+script = ExtResource("4_g5phd")
+text = "He didn't quite explain any of that."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText7" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=737366951]
+script = ExtResource("4_g5phd")
+text = "What happened after that?"
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1100821435]
+script = ExtResource("4_g5phd")
+text = "Well... It was a misunderstanding."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText9" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1082802621]
+script = ExtResource("4_g5phd")
+text = "So he went back to sleep."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText10" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1761765494]
+script = ExtResource("4_g5phd")
+text = "Huh. That's a shame. I'd have loved to see it."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=964625220]
+script = ExtResource("4_g5phd")
+text = "Tell me about it! To be able to write about that..."
+npc_info = ExtResource("9_6to1b")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1346578468]
+script = ExtResource("4_g5phd")
+text = "*mumbles*"
+npc_info = ExtResource("9_6to1b")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText13" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1071504707]
+script = ExtResource("4_g5phd")
+text = "Sorry..."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText14" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2004283241]
+script = ExtResource("4_g5phd")
+text = "Oh well, I'm just glad you two are safe."
+npc_info = ExtResource("9_6to1b")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText15" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=720667258]
+script = ExtResource("4_g5phd")
+text = "I was so scared..."
+npc_info = ExtResource("9_6to1b")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText16" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1290205307]
+script = ExtResource("4_g5phd")
+text = "We've all had a long night. And then some."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText17" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1544549643]
+script = ExtResource("4_g5phd")
+text = "But I don't feel that good about lingering here."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText18" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=880216492]
+script = ExtResource("4_g5phd")
+text = "I think we should head back to the village first."
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText19" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=414520228]
+script = ExtResource("4_g5phd")
+text = "I can't argue with that."
+npc_info = ExtResource("9_6to1b")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText20" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1778017540]
+script = ExtResource("4_g5phd")
+text = "What do you two say?"
+npc_info = ExtResource("6_7imdv")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText21" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1121641697]
+script = ExtResource("4_g5phd")
+text = "Yeah, let's get out of here."
+npc_info = ExtResource("5_t3dig")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueText22" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=67333480]
+script = ExtResource("4_g5phd")
+text = "*nod*"
+npc_info = ExtResource("8_sy5sn")
+metadata/_custom_type_script = "uid://bam5h0uageyg0"
+
+[node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1788366161]
+script = ExtResource("12_1n7yh")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSceneTransition" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1128579054]
+position = Vector2(215, 260)
+script = ExtResource("20_h8wwu")
+target_level = "uid://lpo3pw7ciikt"
+metadata/_custom_type_script = "uid://byifdi5023ywa"
+
+[editable path="CampTiles"]
+[editable path="CampTiles/RoadTiles"]
+[editable path="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger"]
+[editable path="CampTiles/RoadTiles/RoadLayer/LevelEdges/RightTrigger"]

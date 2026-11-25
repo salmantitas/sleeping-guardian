@@ -106,7 +106,6 @@ target_level = "uid://clvoxqes0cpud"
 z_index = 1
 position = Vector2(1441, 196)
 facing_left = false
-npc_resource = ExtResource("4_25par")
 
 [node name="EnemyWoodsBossCutscene" parent="." unique_id=466991387 instance=ExtResource("23_0p68e")]
 z_index = 1

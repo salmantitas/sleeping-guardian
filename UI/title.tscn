@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="4_wtvfu"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="5_2fgto"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
+[ext_resource type="Texture2D" uid="uid://c8c7x51eqv16f" path="res://ui/title.png" id="6_2fgto"]
 
 [sub_resource type="Animation" id="Animation_8lx1x"]
 length = 0.001
@@ -182,15 +183,18 @@ offset_right = 152.0
 offset_bottom = 16.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
-text = "Sleeping Guardian"
+
+[node name="Title" type="Sprite2D" parent="Control/Label" unique_id=518148039]
+position = Vector2(151, 34)
+texture = ExtResource("6_2fgto")
 
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1682348713]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.6
+anchor_top = 0.75
 anchor_right = 0.5
-anchor_bottom = 0.6
+anchor_bottom = 0.8
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0
@@ -229,9 +233,9 @@ visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.6
+anchor_top = 0.65
 anchor_right = 0.5
-anchor_bottom = 0.6
+anchor_bottom = 0.8
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0
@@ -255,9 +259,9 @@ visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.6
+anchor_top = 0.65
 anchor_right = 0.5
-anchor_bottom = 0.6
+anchor_bottom = 0.8
 offset_left = -84.0
 offset_top = -70.0
 offset_right = 84.0

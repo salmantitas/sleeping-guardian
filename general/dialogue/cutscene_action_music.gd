@@ -3,7 +3,7 @@ class_name CutsceneActionMusic extends CutsceneAction
 
 @export var track : AudioStream
 @export var reset_after_cutscene : bool = true
-@export var loop : bool = true
+#@export var loop : bool = true
 
 var original_track : AudioStream
 

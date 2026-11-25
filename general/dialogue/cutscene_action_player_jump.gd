@@ -52,7 +52,8 @@ func play() -> void:
 		# todo: Jump animations
 		player.animation_player.play("jump")
 		player.animation_player.pause()
-		player.set_collision_mask_value(2, false)
+		if mask_reactivation_distance > 0:
+			player.set_collision_mask_value(2, false)
 		#npc.animation_player.speed_scale = move_speed / animation_speed_factor
 		
 		do_jump()

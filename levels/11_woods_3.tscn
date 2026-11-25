@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://ob5x2hq3i5sf" path="res://levels/background/woods_3_tiles.tscn" id="1_3eixw"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_m4on0"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_pixar"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_rplqm"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_6ph4x"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_ttgsw"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_yuw0w"]
@@ -54,7 +53,6 @@ target_level = "uid://clvoxqes0cpud"
 z_index = 1
 position = Vector2(1441, 196)
 facing_left = false
-npc_resource = ExtResource("4_rplqm")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("5_6ph4x")
