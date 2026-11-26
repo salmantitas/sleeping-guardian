@@ -339,18 +339,11 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="Control/CreditsMenu/CreditsContainer" unique_id=373682399]
 layout_mode = 2
-text = "Font:"
+text = "Font: Press Start 
+      by CodeMan38
+SFX:
 
-[node name="Label2" type="Label" parent="Control/CreditsMenu/CreditsContainer" unique_id=915827955]
-layout_mode = 2
-text = "SFX:"
-
-[node name="Label3" type="Label" parent="Control/CreditsMenu/CreditsContainer" unique_id=1772207459]
-layout_mode = 2
-
-[node name="Label4" type="Label" parent="Control/CreditsMenu/CreditsContainer" unique_id=1249201730]
-layout_mode = 2
-text = "All Other Assets By 
+All Other Assets By 
 Monkeys In Distress Studios"
 
 [node name="CreditsBackButton" type="Button" parent="Control/CreditsMenu" unique_id=767446246]
