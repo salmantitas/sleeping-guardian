@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dypvcjc57tj61"]
 
-[ext_resource type="AudioStream" uid="uid://dyx0xnd287r2m" path="res://assets/music/main_theme.wav" id="1_2itqh"]
 [ext_resource type="Script" uid="uid://c1gocq60uwdaq" path="res://ui/title.gd" id="1_8lx1x"]
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_pa5mj"]
 [ext_resource type="PackedScene" uid="uid://derwdcfo88voq" path="res://ui/settings_menu/settings_menu.tscn" id="3_k1m56"]
@@ -9,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="5_2fgto"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
 [ext_resource type="Texture2D" uid="uid://c8c7x51eqv16f" path="res://ui/title.png" id="6_2fgto"]
+[ext_resource type="AudioStream" uid="uid://q44ffv3wb0xq" path="res://assets/music/guardian_slumber.wav" id="9_2fgto"]
 
 [sub_resource type="Animation" id="Animation_8lx1x"]
 length = 0.001
@@ -314,7 +314,7 @@ layout_mode = 1
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1553189976]
 script = ExtResource("5_k1m56")
-track = ExtResource("1_2itqh")
+track = ExtResource("9_2fgto")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
 
 [connection signal="pressed" from="Control/MainButtonsContainer/StartButton" to="Control/MainButtonsContainer/StartButton" method="_on_pressed"]

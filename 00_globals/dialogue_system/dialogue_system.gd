@@ -92,6 +92,7 @@ func show_dialogue( items : Array[DialogueItem] ) -> void:
 		hide_dialogue()		
 	
 func hide_dialogue() -> void:
+	# Why am I getting a reference here that I'm not using
 	var _d : DialogueItem = dialogue_items[dialogue_item_index - 1]
 	is_active = false
 	dialogue_ui.hide()
