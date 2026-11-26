@@ -33,22 +33,20 @@ func setup_quests() -> void:
 	var quest_camp_1_bluebell_marigold : int = 16
 	var quest_camp_1_all : int = 17
 	var quest_camp_2_started : int = 20
-	var quest_woods_2 : int = 30
-	var quest_woods_2_talk : int = 31
-	var quest_woods_3 : int = 40
-	var qu#est_village_2 : int = 40
-	var quest_village_3 : int = 50
-	var quest_woods : int = 60
-	var quest_ground_collapsed : int = 60
-	var quest_first_enemy : int = 70
-	var quest_first_enemy_killed : int = 80
-	var quest_the_way_back : int = 90
-	var quest_defeat_boss_1 : int = 100
+	var quest_woods_1 : int = 30
+	var quest_woods_1_talk : int = 31
+	var quest_woods_2 : int = 40
+	var quest_woods_3 : int = 50
+	var quest_woods_4 : int = 60
+	var quest_woods_6 : int = 70
+	var quest_woods_6_boss : int = 80
+	var quest_woods_6_bluebell : int = 90
+	var quest_village : int = 100
 	
 	main_quests = {
 		quest_not_started: "",
 		quest_road_1_find_camp: "Find a spot to camp",
-		quest_camp_1_start: "",
+		quest_camp_1_start: "Go to sleep or talk to people",
 		quest_camp_1_mom: "Go to sleep or talk to people",
 		quest_camp_1_bluebell: "Go to sleep or talk to people",
 		quest_camp_1_marigold: "Go to sleep or talk to people",
@@ -56,17 +54,15 @@ func setup_quests() -> void:
 		quest_camp_1_mom_marigold: "Go to sleep or talk to people",
 		quest_camp_1_all: "Go to sleep or talk to people",
 		quest_camp_2_started: "Go after Bluebell",
-		quest_woods_2: "Talk to Bluebell",
-		quest_woods_2_talk: "See the Sleeping Guardian",
-		quest_woods_3 : "Defeat the creature",
-		#quest_village_2: "Find Mother by the well",
-		quest_village_3: "Lead Bluebell into the forest", 
-		quest_woods : "Explore the forest",
-		quest_ground_collapsed: "Find a way back",
-		quest_first_enemy: "Defeat the enemy",
-		quest_first_enemy_killed: "Defeat the enemy",
-		quest_the_way_back: "Return to the village",
-		quest_defeat_boss_1: "Defeat the Guardian"
+		quest_woods_1: "Talk to Bluebell",
+		quest_woods_1_talk: "See the Sleeping Guardian",
+		quest_woods_2 : "Defeat the creature",
+		quest_woods_3 : "Find a way out of the woods",
+		quest_woods_4 : "Find Bluebell",
+		quest_woods_6 : "Find a way out of the woods",
+		quest_woods_6_boss: "Defeat the Guardian",
+		quest_woods_6_bluebell: "Go after Bluebell",
+		quest_village: "Return home."
 	}
 
 func update_quest(new_quest_index : int, show_popup : bool) -> void:
