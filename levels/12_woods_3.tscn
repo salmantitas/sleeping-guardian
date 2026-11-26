@@ -187,6 +187,12 @@ metadata/_custom_type_script = "uid://b72n7tfctk6jg"
 script = ExtResource("17_34oyw")
 metadata/_custom_type_script = "uid://buu8e16oscj00"
 
+[node name="CutsceneActionTeleport" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=1848241804 node_paths=PackedStringArray("object")]
+position = Vector2(1922, 276)
+script = ExtResource("16_33k7a")
+object = NodePath("../../../../EnemyWoodsBossCutscene")
+metadata/_custom_type_script = "uid://bo0t0mxv5kv3d"
+
 [node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=343334015]
 script = ExtResource("10_0p68e")
 playback_mode = 0
@@ -339,12 +345,13 @@ npc_info = ExtResource("11_6ckrp")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=120092030]
+position = Vector2(0, 3)
 script = ExtResource("23_hhnhr")
 target_zoom = 1.0
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=190098522 node_paths=PackedStringArray("object_to_move")]
-position = Vector2(1408, 182)
+position = Vector2(1576, 190)
 script = ExtResource("23_6ckrp")
 object_to_move = NodePath("../../../../Bluebell")
 move_speed = 100.0
@@ -361,29 +368,35 @@ loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
 
-[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene7" unique_id=1362689633]
-script = ExtResource("15_qqs55")
-shake_strength = 10.0
-metadata/_custom_type_script = "uid://b2lcu1uppew5u"
-
 [node name="DialogueCutscene8" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=2099914345]
 script = ExtResource("10_0p68e")
 playback_mode = 0
 npc_info = ExtResource("11_6ckrp")
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=808450894]
+[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=1362689633]
+script = ExtResource("15_qqs55")
+shake_strength = 10.0
+metadata/_custom_type_script = "uid://b2lcu1uppew5u"
+
+[node name="DialogueCutscene11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1681342433]
+script = ExtResource("10_0p68e")
+playback_mode = 0
+npc_info = ExtResource("11_6ckrp")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene11" unique_id=609835762]
 script = ExtResource("23_hhnhr")
 target_zoom = 1.5
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
-[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=481438229]
+[node name="CutsceneActionCameraMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene11" unique_id=1318545408]
 position = Vector2(2049, 267)
 script = ExtResource("14_b4qlp")
 hold_duration = 0.01
 metadata/_custom_type_script = "uid://dtuyn6dt38or4"
 
-[node name="CutsceneActionEnemyJump4" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=1519640005 node_paths=PackedStringArray("enemy")]
+[node name="CutsceneActionEnemyJump4" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene11" unique_id=1784708082 node_paths=PackedStringArray("enemy")]
 position = Vector2(1306, 135)
 script = ExtResource("19_2kjny")
 enemy = NodePath("../../../../EnemyWoodsBossCutscene")
@@ -394,7 +407,7 @@ loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
 
-[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=370204827 node_paths=PackedStringArray("object_to_move")]
+[node name="CutsceneActionNPCMove" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene11" unique_id=1160209209 node_paths=PackedStringArray("object_to_move")]
 position = Vector2(1365, 155)
 script = ExtResource("23_6ckrp")
 object_to_move = NodePath("../../../../Bluebell")
