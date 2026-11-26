@@ -118,7 +118,6 @@ metadata/_edit_lock_ = true
 modulate = Color(0.5, 0.5, 0.5, 1)
 position = Vector2(1652, 308)
 facing_left = false
-npc_resource = ExtResource("3_gsldg")
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("4_ddkbw")]
 position = Vector2(2887, 541)
@@ -172,7 +171,7 @@ metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="DialogueText2" type="Node" parent="CutsceneTriggers/IntroCutsceneTrigger/DialogueInteractions" unique_id=364823115]
 script = ExtResource("7_fwl48")
-text = "Something's off."
+text = "That... is a jump."
 npc_info = ExtResource("8_fvwgr")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
@@ -237,13 +236,7 @@ show_quest_popup = false
 
 [node name="DialogueText" type="Node" parent="CutsceneTriggers/CutsceneTrigger2/DialogueInteractions" unique_id=457294752]
 script = ExtResource("7_fwl48")
-text = "I don't think I could jump like her."
-npc_info = ExtResource("8_fvwgr")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
-
-[node name="DialogueText2" type="Node" parent="CutsceneTriggers/CutsceneTrigger2/DialogueInteractions" unique_id=852028274]
-script = ExtResource("7_fwl48")
-text = "Branches it is."
+text = "At least I can climb branches."
 npc_info = ExtResource("8_fvwgr")
 metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
