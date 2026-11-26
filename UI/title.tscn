@@ -348,9 +348,11 @@ Monkeys In Distress Studios"
 
 [node name="CreditsBackButton" type="Button" parent="Control/CreditsMenu" unique_id=767446246]
 layout_mode = 0
+offset_left = 40.0
 offset_top = 62.0
-offset_right = 168.0
-offset_bottom = 77.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 13
 text = "Back"
 
 [node name="SettingsMenu" parent="Control" unique_id=299799846 instance=ExtResource("3_k1m56")]
