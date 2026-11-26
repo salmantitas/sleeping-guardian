@@ -10,16 +10,19 @@ const TEST_ROAD_1 : String = "uid://bi2mbc60g7htw"
 @onready var load_button: Button = %LoadButton
 @onready var chapters_button: Button = %ChaptersButton
 @onready var settings_button: Button = %SettingsButton
+@onready var credits_button: Button = %CreditsButton
 
 @onready var main_buttons_container: VBoxContainer = $Control/MainButtonsContainer
 @onready var start_buttons_container: VBoxContainer = $Control/StartButtonsContainer
 @onready var load_buttons_container: VBoxContainer = $Control/LoadButtonsContainer
 @onready var chapters_buttons_container: VBoxContainer = $Control/ChaptersButtonsContainer
+@onready var credits_menu: Control = $Control/CreditsMenu
 @onready var settings_menu: SettingsMenu = $Control/SettingsMenu
 
 @onready var start_back_button: Button = $Control/StartButtonsContainer/StartBackButton
 @onready var load_back_button: Button = $Control/LoadButtonsContainer/LoadBackButton
 @onready var chapters_back_button: Button = $Control/ChaptersButtonsContainer/ChaptersBackButton
+@onready var credits_back_button: Button = $Control/CreditsMenu/CreditsBackButton
 
 @onready var quit_button: Button = %QuitButton
 
@@ -44,11 +47,13 @@ func _ready() -> void:
 	load_button.pressed.connect(_on_load_button_pressed)
 	chapters_button.pressed.connect(_on_chapters_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
+	credits_button.pressed.connect(_on_credits_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
 
 	start_back_button.pressed.connect(_on_back_button_pressed)
 	load_back_button.pressed.connect(_on_back_button_pressed)
 	chapters_back_button.pressed.connect(_on_back_button_pressed)
+	credits_back_button.pressed.connect(_on_back_button_pressed)
 	settings_menu.back_button.pressed.connect(_on_back_button_pressed)
 	
 	initialize_start_button_container()
@@ -102,6 +107,9 @@ func _on_chapters_button_pressed() -> void:
 func _on_settings_button_pressed() -> void:
 	show_settings_buttons()
 
+func _on_credits_button_pressed() -> void:
+	show_credits()
+
 func _on_back_button_pressed() -> void:
 	show_main_buttons()
 
@@ -116,21 +124,15 @@ func load_game(slot_num : int) -> void:
 
 #region /// Show/Hide Buttons
 func show_main_buttons() -> void:
+	hide_all()
 	main_buttons_container.show()
-	start_buttons_container.hide()
-	load_buttons_container.hide()
-	chapters_buttons_container.hide()
-	settings_menu.hide()
 	title.show()
+	
 	start_button.grab_focus()
 
 func show_start_buttons() -> void:
-	main_buttons_container.hide()
-	load_buttons_container.hide()
+	hide_all()
 	start_buttons_container.show()
-	chapters_buttons_container.hide()
-	settings_menu.hide()
-	title.hide()
 	
 	for i in max_slots:
 		var slot : Button = start_slot_container.get_child(i)
@@ -140,12 +142,8 @@ func show_start_buttons() -> void:
 	start_slot_container.get_child(0).grab_focus()
 	
 func show_load_buttons() -> void:
-	main_buttons_container.hide()
+	hide_all()
 	load_buttons_container.show()
-	start_buttons_container.hide()
-	chapters_buttons_container.hide()
-	settings_menu.hide()
-	title.hide()
 
 	for i in max_slots:
 		var slot : Button = load_slot_container.get_child(i)
@@ -158,12 +156,8 @@ func show_load_buttons() -> void:
 	load_slot_container.get_child(0).grab_focus()
 
 func show_chapters_buttons() -> void:
-	main_buttons_container.hide()
-	load_buttons_container.hide()
-	start_buttons_container.hide()
+	hide_all()
 	chapters_buttons_container.show()
-	settings_menu.hide()
-	title.hide()
 
 	#for i in chapters.size():
 		#var slot : Button = chapters_slot_container.get_child(i)
@@ -174,14 +168,23 @@ func show_chapters_buttons() -> void:
 
 
 func show_settings_buttons() -> void:
+	hide_all()
+	settings_menu.show_menu()
+
+func show_credits() -> void:
+	hide_all()
+	credits_menu.show()
+	credits_back_button.grab_focus()
+#endregion
+
+func hide_all() -> void:
 	main_buttons_container.hide()
 	load_buttons_container.hide()
 	start_buttons_container.hide()
 	chapters_buttons_container.hide()
-	settings_menu.show_menu()
+	credits_menu.hide()
+	settings_menu.hide()
 	title.hide()
-	
-#endregion
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
