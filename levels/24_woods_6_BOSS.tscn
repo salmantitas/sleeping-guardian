@@ -231,6 +231,7 @@ func _ready() -> void:
 
 func _on_boss_killed() -> void:
 	Audio.play_music(boss_battle_orchestrator.post_boss_track)
+	PlayerHud.hide_boss_hud()
 	dialogue_interactions._player_interacted(\"\")
 "
 
@@ -334,7 +335,6 @@ libraries/ = SubResource("AnimationLibrary_fp3lg")
 
 [node name="EnemyWoodsBoss" parent="BossBattleOrchestrator/AnimationPlayer" unique_id=466991387 instance=ExtResource("4_rn0yb")]
 position = Vector2(354, 123)
-health = 1.0
 
 [node name="RelocationMarker" type="Node2D" parent="BossBattleOrchestrator/AnimationPlayer/EnemyWoodsBoss" unique_id=1613458755]
 position = Vector2(146, -23)

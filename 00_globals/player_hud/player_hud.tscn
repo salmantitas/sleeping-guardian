@@ -5,6 +5,16 @@
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="3_0sygu"]
 [ext_resource type="Script" uid="uid://d2cr7vg4uotdv" path="res://00_globals/player_hud/tutorial_hud.gd" id="4_0oeod"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5c7p"]
+bg_color = Color(0, 0, 0, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ivgm3"]
+bg_color = Color(0.6, 0, 0, 1)
+
 [sub_resource type="Gradient" id="Gradient_0oeod"]
 offsets = PackedFloat32Array(0.9709302, 0.9767442, 1)
 colors = PackedColorArray(0, 0, 0, 0.39215687, 0, 0, 0, 0.9583333, 0, 0, 0, 1)
@@ -447,28 +457,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="BossHP" type="ProgressBar" parent="Control/BossHUD" unique_id=1278528338]
-unique_name_in_owner = true
-modulate = Color(1, 0.13550001, 0.089999974, 1)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -27.0
-offset_right = 50.0
-offset_bottom = -17.0
-grow_horizontal = 2
-grow_vertical = 0
-max_value = 1.0
-value = 0.5
-show_percentage = false
-
 [node name="BossHPBack" type="ProgressBar" parent="Control/BossHUD" unique_id=541434034]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -481,8 +471,28 @@ offset_right = 50.0
 offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/fill = SubResource("StyleBoxFlat_k5c7p")
 max_value = 1.0
 value = 1.0
+show_percentage = false
+
+[node name="BossHP" type="ProgressBar" parent="Control/BossHUD" unique_id=1278528338]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -27.0
+offset_right = 50.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/fill = SubResource("StyleBoxFlat_ivgm3")
+max_value = 1.0
+value = 0.5
 show_percentage = false
 
 [node name="TutorialHud" type="Control" parent="." unique_id=1747166623]
