@@ -26,8 +26,8 @@ func enter() -> void:
 	var previous : PlayerState = player.previous_state
 	if previous == jump:# or previous == attack or previous == dash:
 		coyote_timer = 0
-	elif player.previous_state == crouch:
-		coyote_timer = 0
+	#elif player.previous_state == crouch:
+		#coyote_timer = 0
 		#player.jump_count = 1
 	else:
 		coyote_timer = coyote_time

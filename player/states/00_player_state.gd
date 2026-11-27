@@ -13,9 +13,9 @@ var next_state : PlayerState
 @onready var jump_peak: PlayerState = %JumpPeak
 @onready var fall: PlayerState = %Fall
 @onready var wall_jump: PlayerState = %WallJump
-@onready var crouch: PlayerState = %Crouch
+#@onready var crouch: PlayerState = %Crouch
 @onready var ledge_grab: PlayerStateLedgeGrab = %LedgeGrab
-@onready var ledge_climb: PlayerStateLedgeClimb = %LedgeClimb
+#@onready var ledge_climb: PlayerStateLedgeClimb = %LedgeClimb
 @onready var cutscene: PlayerState = %Cutscene
 @onready var attack: PlayerState = %Attack
 @onready var stun: PlayerStateStun = %Stun

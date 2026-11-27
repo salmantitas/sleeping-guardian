@@ -30,8 +30,8 @@ func handle_input( event : InputEvent ) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	if player.direction.x != 0:
 		return move
-	elif player.direction.y > 0.5:
-		return crouch
+	#elif player.direction.y > 0.5:
+		#return crouch
 	return null
 
 func physics_process(_delta: float) -> PlayerState:

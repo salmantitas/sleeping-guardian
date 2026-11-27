@@ -59,8 +59,8 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		player.global_position += Vector2(ledge_release_x_nudge * player.ledge_direction.x * -2, ledge_release_y_nudge)
 		return jump
 	
-	if event.is_action_pressed("up"):
-		return ledge_climb
+	#if event.is_action_pressed("up"):
+		#return ledge_climb
 	
 	#if (event.is_action_pressed("dash")) and player.can_dash():
 		#return dash
