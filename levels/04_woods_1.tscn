@@ -100,12 +100,13 @@ height = 664
 visible = true
 
 [node name="PlayerSpawner" parent="WoodsTiles" index="5" unique_id=532627325]
+position = Vector2(1450, 308)
 quest = 20
 
 [node name="EnemyWoodsBossCutscene" parent="WoodsTiles" index="14" unique_id=466991387]
 metadata/_edit_lock_ = true
 
-[node name="DialogueInteractions" parent="WoodsTiles/EnemyWoodsBossCutscene" index="5" unique_id=684919507]
+[node name="DialogueInteractions" parent="WoodsTiles/EnemyWoodsBossCutscene" index="6" unique_id=684919507]
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" parent="WoodsTiles/EnemyWoodsBossCutscene/DialogueInteractions" index="0" unique_id=1219860174]
@@ -122,7 +123,6 @@ facing_left = false
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("4_ddkbw")]
 position = Vector2(2887, 541)
 size = 8
-location = 1
 target_level = "uid://d2a6l0kvbnd68"
 
 [node name="CutsceneTriggers" type="Node" parent="." unique_id=555251483]
