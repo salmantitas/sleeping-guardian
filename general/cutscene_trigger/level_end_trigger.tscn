@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://mb6joqmkdgrg" path="res://general/dialogue/cutscene_action_player.gd" id="6_4c8ay"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bysv"]
-size = Vector2(64, 32)
+size = Vector2(32, 32)
 
 [node name="LevelEndTrigger" unique_id=1663972647 instance=ExtResource("1_8bysv")]
 repeatable = true
@@ -34,7 +34,6 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 [node name="CutsceneActionPlayer" type="Node2D" parent="DialogueInteractions/DialogueCutscene" index="0" unique_id=1156425342]
 script = ExtResource("6_4c8ay")
 anim_name = "run"
-timing_method = 1
 scale_animation_with_movement = false
 animation_speed_factor = 200.0
 metadata/_custom_type_script = "uid://mb6joqmkdgrg"

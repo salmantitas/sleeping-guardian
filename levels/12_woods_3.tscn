@@ -69,9 +69,8 @@ height = 472
 metadata/_edit_lock_ = true
 
 [node name="PlayerSpawner" parent="Woods3Tiles" index="7" unique_id=532627325]
-position = Vector2(2049, 279)
+position = Vector2(2041, 279)
 camera_offset = Vector2(0, -32)
-metadata/_edit_lock_ = true
 
 [node name="CanvasModulate" parent="Woods3Tiles" index="8" unique_id=1659654378]
 metadata/_edit_lock_ = true

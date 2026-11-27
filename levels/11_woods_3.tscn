@@ -22,11 +22,11 @@ width = 760
 height = 472
 
 [node name="PlayerSpawner" parent="Woods4Tiles" index="7" unique_id=532627325]
-position = Vector2(1473, 200)
+position = Vector2(1473, 196)
 camera_offset = Vector2(0, -32)
 
 [node name="LeftTrigger" parent="Woods4Tiles" index="9" unique_id=1663972647]
-position = Vector2(1408, 203)
+position = Vector2(1424, 203)
 
 [node name="DialogueInteractions" parent="Woods4Tiles/LeftTrigger" index="1" unique_id=684919507]
 position = Vector2(23.758705, -187.16165)
@@ -35,7 +35,7 @@ position = Vector2(23.758705, -187.16165)
 position = Vector2(1451.9999, 208.00006)
 
 [node name="RightTrigger" parent="Woods4Tiles" index="10" unique_id=830291312]
-position = Vector2(2168, 292)
+position = Vector2(2152, 299)
 
 [node name="DialogueText" parent="Woods4Tiles/RightTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 830291312, 684919507) index="3" unique_id=1261611626]
 text = "I need to clear a path for Bluebell first."

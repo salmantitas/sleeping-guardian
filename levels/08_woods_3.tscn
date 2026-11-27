@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://ob5x2hq3i5sf" path="res://levels/background/woods_3_tiles.tscn" id="1_omsrx"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_u2o3g"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_qtjh3"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_ghtqs"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_y7ujg"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_tlw5k"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_nb0n2"]
@@ -20,6 +19,9 @@ position = Vector2(55, 276)
 [node name="LeftTrigger" parent="Woods4Tiles" index="9" unique_id=1663972647]
 position = Vector2(0, 283)
 
+[node name="CollisionShape2D" parent="Woods4Tiles/LeftTrigger" index="0" unique_id=1783177223]
+position = Vector2(16, 8)
+
 [node name="RightTrigger" parent="Woods4Tiles" index="10" unique_id=830291312]
 position = Vector2(833, 479)
 
@@ -33,7 +35,6 @@ target_level = "uid://dfffq163atma0"
 z_index = 1
 position = Vector2(46, 276)
 facing_left = false
-npc_resource = ExtResource("4_ghtqs")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("5_y7ujg")

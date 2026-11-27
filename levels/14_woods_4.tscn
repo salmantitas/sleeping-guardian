@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://b2gfuj7l6kgx4" path="res://levels/background/woods_4_tiles.tscn" id="1_qd5m6"]
 [ext_resource type="PackedScene" uid="uid://cdxbgnmxa1nrb" path="res://general/level_transition/level_transition.tscn" id="2_lqi2f"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_jsicw"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_vy447"]
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_lct0y"]
 [ext_resource type="AudioStream" uid="uid://ddqvtfiwb6s07" path="res://assets/music/woods_combat_theme.wav" id="6_108ng"]
 [ext_resource type="Script" uid="uid://doa2xdd8wfdlm" path="res://general/quest_items/quest_item_enemies.gd" id="7_kb27d"]
@@ -23,13 +22,14 @@ position = Vector2(1441, 102)
 width = 344
 
 [node name="PlayerSpawner" parent="Woods4Tiles" index="6" unique_id=532627325]
-position = Vector2(1755, 402)
+position = Vector2(1749, 404)
+quest = 60
 
 [node name="RightTrigger" parent="Woods4Tiles" index="9" unique_id=830291312]
-position = Vector2(1800, 402)
+position = Vector2(1769, 411)
 
 [node name="CutsceneActionPlayer" parent="Woods4Tiles/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 830291312, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(1730, 428)
+position = Vector2(1748, 398)
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_lqi2f")]
 position = Vector2(1448, 229)
@@ -40,7 +40,6 @@ target_level = "uid://dnljaa5wul25t"
 z_index = 1
 position = Vector2(1403, 435)
 facing_left = false
-npc_resource = ExtResource("4_vy447")
 
 [node name="MusicAutoTrigger" type="Node" parent="." unique_id=1220659932]
 script = ExtResource("5_lct0y")

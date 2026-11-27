@@ -101,6 +101,7 @@ position = Vector2(760, 200)
 
 [node name="InvisibleWall" type="TileMapLayer" parent="RoadLayer" unique_id=1212859726]
 tile_map_data = PackedByteArray("AAAAAAYAAwACAAMAAAAAAAcAAwACAAMAAAAAAAgAAwACAAMAAAAAAAkAAwACAAMAAAAAAAoAAwACAAMAAAAAAAsAAwACAAMAAAAAAAwAAwACAAMAAAAAAA0AAwACAAMAAAAAAA4AAwACAAMAAAAAAA8AAwACAAMAAAAAABAAAwACAAMAAAAAABEAAwACAAMAAAAAABIAAwACAAMAAAA=")
+enabled = false
 tile_set = ExtResource("2_6nb3k")
 
 [node name="LevelEdges" type="Node2D" parent="RoadLayer" unique_id=365657718]

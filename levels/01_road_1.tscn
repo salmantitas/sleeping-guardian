@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://blcrywyqx1hlp" path="res://levels/background/road_1_tiles.tscn" id="1_2w4o2"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_utjku"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_22lpk"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_0tlqk"]
 [ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="5_2w4o2"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_kv6sj"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_ixw3g"]
@@ -30,9 +29,13 @@ size = Vector2(156, 65)
 
 [node name="InvisibleWall" parent="RoadTiles/RoadLayer" parent_id_path=PackedInt32Array(1593090514, 473825488) index="1" unique_id=1212859726]
 visible = false
+collision_enabled = false
 
 [node name="LeftTrigger" parent="RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="0" unique_id=1663972647]
-wait_frames = 300
+position = Vector2(16, 315)
+
+[node name="DialogueInteractions" parent="RoadTiles/RoadLayer/LevelEdges/LeftTrigger" index="1" unique_id=684919507]
+quest_prerequisites = Array[int]([1])
 
 [node name="CanvasModulate" parent="RoadTiles" index="4" unique_id=2047807925]
 visible = true
@@ -45,7 +48,6 @@ position = Vector2(-24, 307)
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_22lpk")]
 position = Vector2(-40, 308)
-npc_resource = ExtResource("4_0tlqk")
 
 [node name="Villager" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_utjku")]
 position = Vector2(-56, 308)
@@ -148,7 +150,7 @@ position = Vector2(757, 277)
 position = Vector2(42, -1.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="DialogueInteractions" parent="EndLevelCutsceneTrigger" unique_id=684919507 instance=ExtResource("7_ixw3g")]
+[node name="DialogueInteractions" parent="EndLevelCutsceneTrigger" unique_id=1782801358 instance=ExtResource("7_ixw3g")]
 position = Vector2(-13, -327)
 
 [node name="DialogueText" type="Node" parent="EndLevelCutsceneTrigger/DialogueInteractions" unique_id=342778201]

@@ -88,11 +88,20 @@ _data = {
 
 [node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_d4y22")]
 
+[node name="LeftTrigger" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 1770940971, 365657718) index="0" unique_id=1663972647]
+position = Vector2(576, 241)
+
 [node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1663972647, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(592, 238)
+position = Vector2(624, 252)
+
+[node name="RightTrigger" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 1770940971, 365657718) index="1" unique_id=1641525605]
+position = Vector2(1024, 251)
 
 [node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1641525605, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(979, 237)
+position = Vector2(996, 237)
+
+[node name="LevelBounds" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="3" unique_id=1970883879]
+position = Vector2(558, 16)
 
 [node name="PlayerSpawner" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="5" unique_id=532627325]
 position = Vector2(777, 248)

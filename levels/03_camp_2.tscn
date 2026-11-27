@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://b1ir3bb4mktl2" path="res://levels/background/camp_tiles.tscn" id="1_j86ic"]
 [ext_resource type="PackedScene" uid="uid://dbdwuy0mijxat" path="res://npc/npc.tscn" id="2_mnbf1"]
 [ext_resource type="PackedScene" uid="uid://tokhcvdw4mpn" path="res://npc/npc_child.tscn" id="3_fjgd8"]
-[ext_resource type="Resource" uid="uid://b0u8fqcu6bba7" path="res://npc/00_npcs_resources/npc_blue_ch_1.tres" id="4_ghakf"]
 [ext_resource type="Resource" uid="uid://b5jjn6u2lye4b" path="res://npc/00_npcs_resources/npc_marigold.tres" id="5_qxsm7"]
 [ext_resource type="PackedScene" uid="uid://ccx1su2kb8vm4" path="res://general/cutscene_trigger/cutscene_trigger.tscn" id="6_bn1po"]
 [ext_resource type="PackedScene" uid="uid://bsyttxwflih" path="res://general/interactible/dialogue_interactions.tscn" id="7_07pmh"]
@@ -123,20 +122,21 @@ _data = {
 [node name="CampTiles" parent="." unique_id=1593090514 instance=ExtResource("1_j86ic")]
 
 [node name="LeftTrigger" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 1770940971, 365657718) index="0" unique_id=1663972647]
-position = Vector2(653, 235)
+position = Vector2(700, 251)
 
 [node name="DialogueText" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1663972647, 684919507) index="3" unique_id=1261611626]
 text = "What are you doing? Go after her!"
 npc_info = ExtResource("17_53sw7")
 
 [node name="CutsceneActionPlayer" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges/LeftTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1770940971, 1663972647, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(697, 236)
+position = Vector2(726, 252)
 
 [node name="RightTrigger" parent="CampTiles/RoadTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 1770940971, 365657718) index="1" unique_id=1641525605]
 position = Vector2(1024, 40)
 
 [node name="LevelBounds" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="3" unique_id=1970883879]
-width = 824
+position = Vector2(631, 16)
+width = 728
 
 [node name="CanvasModulate" parent="CampTiles/RoadTiles" parent_id_path=PackedInt32Array(1593090514, 1770940971) index="4" unique_id=2047807925]
 color = Color(0.2, 0.21176471, 0.4, 1)
@@ -162,7 +162,6 @@ position = Vector2(655, 244)
 
 [node name="Bluebell" parent="NPCs" unique_id=149670502 instance=ExtResource("3_fjgd8")]
 position = Vector2(825, 244)
-npc_resource = ExtResource("4_ghakf")
 
 [node name="Traveler" parent="NPCs" unique_id=2082088811 instance=ExtResource("2_mnbf1")]
 visible = false
@@ -260,8 +259,8 @@ metadata/_custom_type_script = "uid://ckkgnghsbi3n4"
 
 [node name="CutsceneActionNPCTurn" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1752014045 node_paths=PackedStringArray("npc")]
 script = ExtResource("14_cywe4")
-finished_direction = "right"
 npc = NodePath("../../../../NPCs/Mother")
+finished_direction = "right"
 metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
 
 [node name="DialogueCutscene4" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1836457135]
@@ -350,12 +349,6 @@ position = Vector2(1390, 292)
 script = ExtResource("18_mnbf1")
 npc = NodePath("../../../../NPCs/Bluebell")
 metadata/_custom_type_script = "uid://b4hu8frmltqj8"
-
-[node name="DialogueText" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=808951252]
-script = ExtResource("11_ima1u")
-text = "She actually ran off into the woods..."
-npc_info = ExtResource("12_vnqra")
-metadata/_custom_type_script = "uid://bam5h0uageyg0"
 
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("18_niukb")]
 position = Vector2(1359, 299)

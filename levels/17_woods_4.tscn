@@ -38,6 +38,7 @@ width = 536
 position = Vector2(923, 244)
 starting_zoom = 1.0
 camera_offset = Vector2(0, 80)
+quest = 60
 
 [node name="RightTrigger" parent="Woods4Tiles" index="9" unique_id=830291312]
 position = Vector2(968, 251)

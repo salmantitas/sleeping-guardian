@@ -23,9 +23,10 @@
 
 [node name="PlayerSpawner" parent="Woods02Tiles" index="7" unique_id=532627325]
 position = Vector2(89, 276)
+quest = 40
 
 [node name="LeftTrigger" parent="Woods02Tiles" index="9" unique_id=1663972647]
-position = Vector2(-1, 265)
+position = Vector2(16, 283)
 
 [node name="Tutorials" parent="Woods02Tiles" index="11" unique_id=524694270]
 position = Vector2(48, 47)
