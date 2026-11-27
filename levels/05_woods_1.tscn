@@ -86,13 +86,13 @@ text = "I have to talk to Bluebell first."
 position = Vector2(2887, 559)
 
 [node name="RightTrigger" parent="WoodsTiles/RoadLayer/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="1" unique_id=1641525605]
-position = Vector2(3393, 581)
+position = Vector2(3393, 557)
 
 [node name="DialogueText" parent="WoodsTiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions" parent_id_path=PackedInt32Array(1593090514, 1641525605, 684919507) index="3" unique_id=1261611626]
 text = "I can't leave yet."
 
 [node name="CutsceneActionPlayer" parent="WoodsTiles/RoadLayer/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1641525605, 1275905061) index="0" unique_id=1156425342]
-position = Vector2(3335, 575)
+position = Vector2(3373, 575)
 
 [node name="LevelBounds" parent="WoodsTiles" index="3" unique_id=1970883879]
 position = Vector2(2707, 80)
