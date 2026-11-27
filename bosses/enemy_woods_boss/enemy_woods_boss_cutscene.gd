@@ -1,5 +1,5 @@
 class_name EnemyCutscene
-extends Enemy
+extends EnemyWoodsBoss
 
 func setup() -> void:
 	for c in get_children():

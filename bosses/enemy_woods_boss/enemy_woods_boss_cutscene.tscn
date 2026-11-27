@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://janiirrdjfuc"]
 
 [ext_resource type="Script" uid="uid://yndt377yprtk" path="res://bosses/enemy_woods_boss/enemy_woods_boss_cutscene.gd" id="1_dgg35"]
+[ext_resource type="AudioStream" uid="uid://dkhom3vjpxwvk" path="res://assets/audio/guardian_attack.wav" id="2_er0r2"]
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="3_6ma2o"]
+[ext_resource type="AudioStream" uid="uid://cqw67h1o7yvqi" path="res://assets/audio/guardian_jump.wav" id="3_8uw0i"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="4_j6ror"]
 [ext_resource type="Script" uid="uid://c4wpqbqyakpru" path="res://general/hit_component.gd" id="19_deh30"]
 
@@ -453,10 +455,10 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [5.0],
-"method": &"camera_shake"
+"method": &"impact_effect"
 }, {
 "args": [5.0],
-"method": &"camera_shake"
+"method": &"impact_effect"
 }]
 }
 tracks/5/type = "value"
@@ -495,6 +497,25 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(2, 38), Vector2(2, 38), Vector2(2, -5), Vector2(2, -5), Vector2(2.0000038, 97), Vector2(2.0000038, 97)]
 }
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_er0r2")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_er0r2")
+}],
+"times": PackedFloat32Array(2.2, 4.1)
+}
+tracks/8/use_blend = true
 
 [sub_resource type="Animation" id="Animation_qgw4j"]
 resource_name = "attack_2"
@@ -1606,9 +1627,8 @@ size = Vector2(60, 6)
 [node name="EnemyWoodsBossCutscene" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_dgg35")
-health = null
-affected_by_gravity = null
-face_left_on_start = null
+attack_audio = ExtResource("2_er0r2")
+jump_audio = ExtResource("3_8uw0i")
 metadata/_custom_type_script = "uid://n8re0ppw3s51"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239306092]
@@ -1667,3 +1687,5 @@ shape = SubResource("RectangleShape2D_hm135")
 [node name="HitComponent" type="Node" parent="." unique_id=2036939608]
 script = ExtResource("19_deh30")
 duration = 0.4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1127775720]

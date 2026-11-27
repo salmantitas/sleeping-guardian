@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c5sor5bujv85d"]
 
 [ext_resource type="Script" uid="uid://cgwca14y3a2k6" path="res://bosses/enemy_woods_boss/enemy_woods_boss.gd" id="1_hm135"]
+[ext_resource type="AudioStream" uid="uid://dkhom3vjpxwvk" path="res://assets/audio/guardian_attack.wav" id="2_16p5h"]
 [ext_resource type="Resource" uid="uid://cqutx37f1d8qe" path="res://npc/00_npcs_resources/npc_villager.tres" id="2_ry7ds"]
+[ext_resource type="AudioStream" uid="uid://cqw67h1o7yvqi" path="res://assets/audio/guardian_jump.wav" id="3_5yki7"]
 [ext_resource type="Texture2D" uid="uid://cbjsk2uwcjtmx" path="res://bosses/enemy_woods_boss/enemy_woods_boss.png" id="3_lpt34"]
 [ext_resource type="Texture2D" uid="uid://bh4au4cu04r4b" path="res://enemies/icon_alert.png" id="4_2ppxt"]
 [ext_resource type="Texture2D" uid="uid://bc4rynrd1fgx8" path="res://bosses/enemy_woods_boss/enemy_woods_boss_arms.png" id="4_gtiqc"]
@@ -1073,6 +1075,8 @@ size = Vector2(1000, 1000)
 [node name="EnemyWoodsBoss" type="CharacterBody2D" unique_id=466991387]
 collision_layer = 0
 script = ExtResource("1_hm135")
+attack_audio = ExtResource("2_16p5h")
+jump_audio = ExtResource("3_5yki7")
 enemy_resource = ExtResource("2_ry7ds")
 health = 10.0
 metadata/_custom_type_script = "uid://n8re0ppw3s51"

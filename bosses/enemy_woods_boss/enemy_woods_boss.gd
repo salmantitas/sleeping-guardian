@@ -1,6 +1,9 @@
 class_name EnemyWoodsBoss
 extends Enemy
 
+@export var attack_audio : AudioStream
+@export var jump_audio : AudioStream
+
 @onready var arm_pivot: Node2D = $ArmPivot
 
 func intro_jump() -> void:
@@ -25,3 +28,9 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		hazard_area.queue_free()
 		#was_killed.emit()
 	was_hit.emit( a )
+
+func impact_effect(strength : float = 5) -> void:
+	VisualEffects.camera_shake(strength)
+
+func play_impact_audio() -> void:
+	Audio.play_spatial_sound(attack_audio)

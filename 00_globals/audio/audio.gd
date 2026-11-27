@@ -27,6 +27,7 @@ func _ready() -> void:
 	
 	for i in max_audio_streams:
 		var audio_player : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		audio_player.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(audio_player)
 		audio_player.bus = "SFX"
 		audio_pool.append(audio_player)
@@ -91,10 +92,11 @@ func set_reverb ( type : REVERB_TYPE ) -> void:
 	
 
 func play_spatial_sound( 
-	audio : AudioStream, pos : Vector2, pitch_shift : float = 0, was_player : bool = false, volume : float = 0.5, ignore_pool : bool = false
+	audio : AudioStream, pos : Vector2 = Vector2.ZERO, pitch_shift : float = 0, was_player : bool = false, volume : float = 0.5, ignore_pool : bool = false
 	) -> void:
 	if ignore_pool:
 		var audio_player_2d : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		audio_player_2d.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(audio_player_2d)
 		audio_player_2d.bus = "SFX"
 		audio_player_2d.global_position = pos
