@@ -84,7 +84,7 @@ ignore_camera_scroll = true
 scroll_scale = Vector2(0.02, 0.3)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer02" unique_id=412231793]
-position = Vector2(24, 0)
+position = Vector2(-64, 0)
 texture = ExtResource("1_53sfv")
 vframes = 13
 frame = 2
@@ -144,7 +144,7 @@ ignore_camera_scroll = true
 scroll_scale = Vector2(0.04, 0.3)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer04bCastle" unique_id=815976428]
-position = Vector2(65, 14)
+position = Vector2(-55, 14)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_53sfv")
 vframes = 13
