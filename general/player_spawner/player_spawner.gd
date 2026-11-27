@@ -51,15 +51,20 @@ func spawn_player() -> void:
 		
 		get_tree().root.add_child(GameData.player)
 		
-		if not facing_right:
-			player.direction = Vector2.LEFT
-			player.set_direction()
+		
 			
 		if collision_map:
 			player.set_collision_map(collision_map)
 
 	# Position player in the level
 	GameData.player.global_position = self.global_position
+	
+	if facing_right:
+		GameData.player.direction = Vector2.RIGHT
+	else:
+		GameData.player.direction = Vector2.LEFT
+	
+	GameData.player.set_direction()
 	
 	if quest >= 0:
 		QuestManager.update_quest(quest, show_quest_popup)
