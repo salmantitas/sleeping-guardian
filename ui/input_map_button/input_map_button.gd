@@ -45,12 +45,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		InputMap.action_add_event(action, event)
 		action_event_index = InputMap.action_get_events(action).size() - 1
 		button_pressed = false
-		release_focus()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		button_pressed = false
-		release_focus()
 		SaveManager.save_configuration()
 
 const CONTROLLER_LABELS : Dictionary = {
