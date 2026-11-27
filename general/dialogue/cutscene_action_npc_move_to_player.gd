@@ -28,7 +28,7 @@ func play() -> void:
 		if stand_in_front:
 			multiplier *= -1
 		
-		target_location = GameData.player.global_position - distance_to_player * multiplier
+		target_location = Vector2 (player.global_position.x, npc.global_position.y) - distance_to_player * multiplier
 		distance_to_target = calculate_distance_to_target()
 		get_move_direction()
 		

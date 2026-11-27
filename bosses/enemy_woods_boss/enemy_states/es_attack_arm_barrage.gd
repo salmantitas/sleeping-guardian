@@ -1,6 +1,8 @@
 class_name ESAttackArmBarrage
 extends EnemyState
 
+@export var audio : AudioStream
+
 var max_combo : int = 4
 var combo_counter : int = 0
 
@@ -74,7 +76,8 @@ func start() -> void:
 func _on_tween_finished() -> void:
 	
 	if enemy.animation.current_animation_position > 0.9:
-		VisualEffects.camera_shake(2 * (combo_counter + 1))
+		VisualEffects.camera_shake(5)
+		Audio.play_spatial_sound(audio)
 		return
 	
 	var tween : Tween = create_tween()

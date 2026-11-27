@@ -454,10 +454,10 @@ tracks/4/keys = {
 "times": PackedFloat32Array(2.2, 4.1),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
-"args": [5.0],
+"args": [],
 "method": &"impact_effect"
 }, {
-"args": [5.0],
+"args": [],
 "method": &"impact_effect"
 }]
 }
@@ -576,11 +576,11 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.6),
+"times": PackedFloat32Array(0.8),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [5.0],
-"method": &"camera_shake"
+"args": [],
+"method": &"impact_effect"
 }]
 }
 tracks/5/type = "value"
@@ -619,6 +619,21 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(2, 38), Vector2(2, 38), Vector2(0, 18)]
 }
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_er0r2")
+}],
+"times": PackedFloat32Array(0.8)
+}
+tracks/8/use_blend = true
 
 [sub_resource type="Animation" id="Animation_dgg35"]
 resource_name = "awaken"
@@ -1468,11 +1483,11 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(1.4520001),
+"times": PackedFloat32Array(1.5),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [5.0],
-"method": &"camera_shake"
+"args": [],
+"method": &"impact_effect"
 }]
 }
 tracks/5/type = "value"
@@ -1511,6 +1526,21 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(2, 38), Vector2(2, 38)]
 }
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_er0r2")
+}],
+"times": PackedFloat32Array(1.5)
+}
+tracks/8/use_blend = true
 
 [sub_resource type="Animation" id="Animation_pbgbo"]
 resource_name = "threaten_2"
@@ -1689,3 +1719,5 @@ script = ExtResource("19_deh30")
 duration = 0.4
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1127775720]
+volume_db = -10.0
+bus = &"SFX"

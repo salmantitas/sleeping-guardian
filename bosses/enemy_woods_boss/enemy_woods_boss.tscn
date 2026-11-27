@@ -1250,6 +1250,7 @@ one_shot = true
 [node name="ArmBarrage" type="Node" parent="EnemyStateMachine" unique_id=2134988632]
 unique_name_in_owner = true
 script = ExtResource("15_pbgbo")
+audio = ExtResource("2_16p5h")
 anim_name = "attack_1"
 cooldown = 6.0
 metadata/_custom_type_script = "uid://cvxitshwpfphi"

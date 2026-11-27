@@ -10,7 +10,9 @@
 [ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="6_fc4vs"]
 [ext_resource type="Script" uid="uid://jkr6vym4230j" path="res://general/dialogue/cutscene_action_camera_zoom.gd" id="7_t4d1j"]
 [ext_resource type="Script" uid="uid://csb0nesvfqjyy" path="res://general/dialogue/cutscene_action_canvas_modulate.gd" id="8_m7yoo"]
+[ext_resource type="Script" uid="uid://creenvrmkurjo" path="res://general/dialogue/cutscene_action_sfx.gd" id="9_u2qd1"]
 [ext_resource type="Script" uid="uid://c2xyffvw0dgp3" path="res://enemies/relocation_marker.gd" id="10_b5ter"]
+[ext_resource type="AudioStream" uid="uid://cqw67h1o7yvqi" path="res://assets/audio/guardian_jump.wav" id="10_gc58l"]
 [ext_resource type="PackedScene" uid="uid://drwud50e1ivnk" path="res://levels/background/woods_6_tiles.tscn" id="12_m7yoo"]
 [ext_resource type="TileSet" uid="uid://by1btlt8s06ea" path="res://levels/background/tile_set.tres" id="13_4qbws"]
 [ext_resource type="Script" uid="uid://byifdi5023ywa" path="res://general/dialogue/cutscene_action_scene_transition.gd" id="14_4qfj8"]
@@ -280,33 +282,25 @@ shape = SubResource("RectangleShape2D_xrivr")
 next_quest_index = 100
 show_quest_popup = false
 
-[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=848171783]
-script = ExtResource("3_w37lg")
-metadata/_custom_type_script = "uid://wo6celkqky0c"
-
-[node name="CutsceneActionCameraShake" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1439256274]
-script = ExtResource("6_fc4vs")
-shake_strength = 5.0
-metadata/_custom_type_script = "uid://b2lcu1uppew5u"
-
-[node name="DialogueCutscene2" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1470534531]
+[node name="DialogueCutscene" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=1470534531]
 script = ExtResource("3_w37lg")
 playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
-[node name="CutsceneActionAnimation" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=765723619 node_paths=PackedStringArray("animation_player")]
+[node name="CutsceneActionAnimation" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=765723619 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("4_oqebw")
 animation_player = NodePath("../../../../BossBattleOrchestrator/AnimationPlayer")
 animation_name = "enemy_appears"
 metadata/_custom_type_script = "uid://cnpmb1370a8qg"
 
-[node name="CutsceneActionCameraZoom" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=185665338]
+[node name="CutsceneActionCameraZoom" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=185665338]
 script = ExtResource("7_t4d1j")
 target_zoom = 1.0
 metadata/_custom_type_script = "uid://jkr6vym4230j"
 
 [node name="DialogueCutscene3" type="Node" parent="CutsceneTrigger/DialogueInteractions" unique_id=2067832902]
 script = ExtResource("3_w37lg")
+playback_mode = 0
 metadata/_custom_type_script = "uid://wo6celkqky0c"
 
 [node name="CutsceneActionCameraShake2" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=1315510944]
@@ -321,6 +315,11 @@ canvas_modulate = NodePath("../../../../Woods6Tiles/CanvasModulate")
 duration = 60.0
 target_color = Color(1, 1, 1, 1)
 metadata/_custom_type_script = "uid://csb0nesvfqjyy"
+
+[node name="CutsceneActionSFX" type="Node2D" parent="CutsceneTrigger/DialogueInteractions/DialogueCutscene3" unique_id=509402332]
+script = ExtResource("9_u2qd1")
+track = ExtResource("10_gc58l")
+metadata/_custom_type_script = "uid://creenvrmkurjo"
 
 [node name="BossBattleOrchestrator" type="Node" parent="." unique_id=900668642 node_paths=PackedStringArray("boss", "animation")]
 script = ExtResource("3_kghas")

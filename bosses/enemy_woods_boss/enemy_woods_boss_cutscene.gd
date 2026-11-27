@@ -1,6 +1,8 @@
 class_name EnemyCutscene
 extends EnemyWoodsBoss
 
+signal impacted
+
 func setup() -> void:
 	for c in get_children():
 		if c is AnimationPlayer and not animation:
@@ -28,3 +30,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	if not find_children("*", "Sprite2D", false):
 		warnings.append("Requires an Sprite2D")
 	return warnings
+
+func impact_effect() -> void:
+	impacted.emit()
+	super()

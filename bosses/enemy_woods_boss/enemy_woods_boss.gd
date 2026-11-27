@@ -29,8 +29,8 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		#was_killed.emit()
 	was_hit.emit( a )
 
-func impact_effect(strength : float = 5) -> void:
-	VisualEffects.camera_shake(strength)
+func impact_effect() -> void:
+	VisualEffects.camera_shake(5)
 
 func play_impact_audio() -> void:
 	Audio.play_spatial_sound(attack_audio)

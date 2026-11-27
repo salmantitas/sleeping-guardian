@@ -18,7 +18,9 @@
 [ext_resource type="Resource" uid="uid://r1ujdd48xbsn" path="res://npc/00_npcs_resources/npc_tree.tres" id="15_rnsxu"]
 [ext_resource type="Script" uid="uid://bo0t0mxv5kv3d" path="res://general/dialogue/cutscene_action_teleport.gd" id="16_33k7a"]
 [ext_resource type="AudioStream" uid="uid://q44ffv3wb0xq" path="res://assets/music/guardian_slumber.wav" id="16_34oyw"]
+[ext_resource type="Script" uid="uid://creenvrmkurjo" path="res://general/dialogue/cutscene_action_sfx.gd" id="16_ikw0y"]
 [ext_resource type="Script" uid="uid://buu8e16oscj00" path="res://general/dialogue/cutscene_action_player_turn.gd" id="17_34oyw"]
+[ext_resource type="AudioStream" uid="uid://cqw67h1o7yvqi" path="res://assets/audio/guardian_jump.wav" id="17_sktan"]
 [ext_resource type="Script" uid="uid://uh2viuu2vvo4" path="res://general/dialogue/cutscene_action_enemy_jump.gd" id="19_2kjny"]
 [ext_resource type="Script" uid="uid://b70rig0i1nwp7" path="res://general/dialogue/cutscene_action_enemy_animation.gd" id="21_8e5yu"]
 [ext_resource type="Script" uid="uid://b4hu8frmltqj8" path="res://general/dialogue/cutscene_action_npc_teleport.gd" id="22_0p68e"]
@@ -98,7 +100,6 @@ metadata/_edit_lock_ = true
 [node name="LevelTransition" parent="." unique_id=1922093557 instance=ExtResource("2_frims")]
 position = Vector2(2313, 380)
 size = 6
-location = 3
 target_level = "uid://clvoxqes0cpud"
 
 [node name="Bluebell" parent="." unique_id=149670502 instance=ExtResource("3_5ohsw")]
@@ -161,9 +162,19 @@ loop = true
 end_anim_name = "idle"
 metadata/_custom_type_script = "uid://uh2viuu2vvo4"
 
-[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene" unique_id=1989932314]
+[node name="DialogueCutscene12" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=240983618]
+script = ExtResource("10_0p68e")
+npc_info = ExtResource("11_6ckrp")
+metadata/_custom_type_script = "uid://wo6celkqky0c"
+
+[node name="CutsceneActionSFX" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene12" unique_id=624276618]
+script = ExtResource("16_ikw0y")
+track = ExtResource("17_sktan")
+metadata/_custom_type_script = "uid://creenvrmkurjo"
+
+[node name="CutsceneActionCameraShake" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene12" unique_id=2070982585]
 script = ExtResource("15_qqs55")
-shake_strength = 10.0
+shake_strength = 5.0
 metadata/_custom_type_script = "uid://b2lcu1uppew5u"
 
 [node name="DialogueCutscene2" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1153566958]
@@ -377,6 +388,11 @@ metadata/_custom_type_script = "uid://wo6celkqky0c"
 script = ExtResource("15_qqs55")
 shake_strength = 10.0
 metadata/_custom_type_script = "uid://b2lcu1uppew5u"
+
+[node name="CutsceneActionSFX" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene8" unique_id=1392599370]
+script = ExtResource("16_ikw0y")
+track = ExtResource("17_sktan")
+metadata/_custom_type_script = "uid://creenvrmkurjo"
 
 [node name="DialogueCutscene11" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=1681342433]
 script = ExtResource("10_0p68e")

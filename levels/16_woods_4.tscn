@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://b2lcu1uppew5u" path="res://general/dialogue/cutscene_action_camera_shake.gd" id="15_iqypf"]
 [ext_resource type="Script" uid="uid://dtuyn6dt38or4" path="res://general/dialogue/cutscene_action_camera_move.gd" id="16_ywwr2"]
 [ext_resource type="Script" uid="uid://cvdbd65n4kv4l" path="res://general/dialogue/cutscene_action_npc_turn.gd" id="17_6nwql"]
+[ext_resource type="Script" uid="uid://creenvrmkurjo" path="res://general/dialogue/cutscene_action_sfx.gd" id="18_gclqy"]
+[ext_resource type="AudioStream" uid="uid://cqw67h1o7yvqi" path="res://assets/audio/guardian_jump.wav" id="19_vxwrr"]
 [ext_resource type="Script" uid="uid://b70rig0i1nwp7" path="res://general/dialogue/cutscene_action_enemy_animation.gd" id="21_7qjfs"]
 [ext_resource type="Script" uid="uid://b72n7tfctk6jg" path="res://general/dialogue/cutscene_action_music.gd" id="21_r1h4k"]
 [ext_resource type="Script" uid="uid://cii48oeymkejy" path="res://general/dialogue/cutscene_action_npc_animation.gd" id="22_gclqy"]
@@ -222,6 +224,11 @@ script = ExtResource("17_6nwql")
 npc = NodePath("../../../../Woods4Tiles/Background/ParallaxLayer95/Bluebell")
 finished_direction = "right"
 metadata/_custom_type_script = "uid://cvdbd65n4kv4l"
+
+[node name="CutsceneActionSFX" type="Node2D" parent="IntroCutsceneTrigger/DialogueInteractions/DialogueCutscene2" unique_id=591462303]
+script = ExtResource("18_gclqy")
+track = ExtResource("19_vxwrr")
+metadata/_custom_type_script = "uid://creenvrmkurjo"
 
 [node name="DialogueCutscene3" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=566600867]
 script = ExtResource("11_vxwrr")
