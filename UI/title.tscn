@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://uua0fic4l8c1" path="res://general/music_auto_trigger/music_auto_trigger.gd" id="5_k1m56"]
 [ext_resource type="Texture2D" uid="uid://c8c7x51eqv16f" path="res://ui/title.png" id="6_2fgto"]
 [ext_resource type="AudioStream" uid="uid://q44ffv3wb0xq" path="res://assets/music/guardian_slumber.wav" id="9_2fgto"]
+[ext_resource type="Script" uid="uid://bpeysoki7fgjh" path="res://ui/ui_selection_component.gd" id="10_53wdn"]
 
 [sub_resource type="Animation" id="Animation_8lx1x"]
 length = 0.001
@@ -363,6 +364,10 @@ layout_mode = 1
 script = ExtResource("5_k1m56")
 track = ExtResource("9_2fgto")
 metadata/_custom_type_script = "uid://uua0fic4l8c1"
+
+[node name="UISelectionComponent" type="Node" parent="." unique_id=1841572174]
+script = ExtResource("10_53wdn")
+metadata/_custom_type_script = "uid://bpeysoki7fgjh"
 
 [connection signal="pressed" from="Control/MainButtonsContainer/StartButton" to="Control/MainButtonsContainer/StartButton" method="_on_pressed"]
 [connection signal="pressed" from="Control/StartButtonsContainer/StartSlotContainer/StartSlot" to="Control/StartButtonsContainer/StartSlotContainer/StartSlot" method="_on_pressed"]

@@ -17,3 +17,6 @@ signal player_life_changed ( amount : float)
 
 @warning_ignore("unused_signal")
 signal tutorial_hint_changed ( hint : String)
+
+@warning_ignore("unused_signal")
+signal menu_changed ( button : Button)

@@ -31,6 +31,18 @@ func _ready() -> void:
 	show_pause_menu()
 	
 func _unhandled_input(event: InputEvent) -> void:
+	#if event.is_action_pressed(KEY_TAB):
+		#print(ControlMapping.get_button_map("ui_focus_next"))
+		#print(ControlMapping.get_button_map("pause"))
+		#if ControlMapping.get_button_map("ui_focus_next") == ControlMapping.get_button_map("pause"):
+			#print("Same") 
+		#else:
+			#print("Not same")
+		#if not pause_menu.visible:
+			#return
+		#get_viewport().set_input_as_handled()
+		#resume()
+		
 	if event.is_action_pressed("pause") or event.is_action_pressed("attack"):
 		
 		if not pause_menu.visible:
@@ -64,12 +76,16 @@ func show_pause_menu() -> void:
 	controls_scheme.hide()
 	quest_label.show()
 	resume_button.grab_focus()
+	
+	SignalBus.menu_changed.emit(null)
 
 func show_settings_buttons() -> void:
 	pause_menu.hide()
 	settings_menu.show_menu()
 	controls_scheme.hide()
 	quest_label.hide()
+	
+	SignalBus.menu_changed.emit(settings_menu.back_button)
 
 func show_controls_scheme() -> void:
 	pause_menu.hide()

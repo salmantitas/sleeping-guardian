@@ -44,6 +44,8 @@ func show_settings_menu() -> void:
 	audio_menu.hide()
 	controls_menu.hide()
 	audio_button.grab_focus()
+	
+	SignalBus.menu_changed.emit(back_button)
 
 func _on_audio_button_pressed() -> void:
 	buttons_container.hide()
@@ -51,11 +53,16 @@ func _on_audio_button_pressed() -> void:
 	controls_menu.hide()
 	
 	music_slider.grab_focus()
+	
+	SignalBus.menu_changed.emit(audio_back_button)
+	
 
 func _on_controls_button_pressed() -> void:
 	buttons_container.hide()
 	audio_menu.hide()
 	controls_menu.show_menu()
+	
+	SignalBus.menu_changed.emit(controls_menu.back_button)
 
 func _on_music_slider_changed(value : float) -> void:
 	AudioServer.set_bus_volume_linear(2, value)

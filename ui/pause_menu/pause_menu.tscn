@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://beq1vwks4u5cx" path="res://ui/main_theme.tres" id="1_mnjdh"]
 [ext_resource type="PackedScene" uid="uid://bnkq6wjyfssaa" path="res://ui/control_scheme.tscn" id="3_le02u"]
 [ext_resource type="PackedScene" uid="uid://derwdcfo88voq" path="res://ui/settings_menu/settings_menu.tscn" id="4_b4b0p"]
+[ext_resource type="Script" uid="uid://bpeysoki7fgjh" path="res://ui/ui_selection_component.gd" id="5_c3jo5"]
 
 [sub_resource type="Gradient" id="Gradient_jbgdu"]
 offsets = PackedFloat32Array(0, 0.40963852, 0.76506025, 1)
@@ -308,3 +309,7 @@ layout_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2053995679]
 libraries/ = SubResource("AnimationLibrary_mnjdh")
+
+[node name="UISelectionComponent" type="Node" parent="." unique_id=767412749]
+script = ExtResource("5_c3jo5")
+metadata/_custom_type_script = "uid://bpeysoki7fgjh"

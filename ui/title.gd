@@ -129,6 +129,8 @@ func show_main_buttons() -> void:
 	title.show()
 	
 	start_button.grab_focus()
+	
+	SignalBus.menu_changed.emit(null)
 
 func show_start_buttons() -> void:
 	hide_all()
@@ -140,6 +142,7 @@ func show_start_buttons() -> void:
 			slot.text = str("Replace Slot ", i + 1)
 	
 	start_slot_container.get_child(0).grab_focus()
+	SignalBus.menu_changed.emit(start_back_button)
 	
 func show_load_buttons() -> void:
 	hide_all()
@@ -154,6 +157,7 @@ func show_load_buttons() -> void:
 			#slot.text = str("Replace Slot ", i + 1)
 			
 	load_slot_container.get_child(0).grab_focus()
+	SignalBus.menu_changed.emit(start_back_button)
 
 func show_chapters_buttons() -> void:
 	hide_all()
@@ -165,16 +169,18 @@ func show_chapters_buttons() -> void:
 			#slot.text = str("Replace Slot ", i + 1)
 	
 	chapters_slot_container.get_child(0).grab_focus()
-
+	SignalBus.menu_changed.emit(chapters_back_button)
 
 func show_settings_buttons() -> void:
 	hide_all()
 	settings_menu.show_menu()
+	SignalBus.menu_changed.emit(settings_menu.back_button)
 
 func show_credits() -> void:
 	hide_all()
 	credits_menu.show()
 	credits_back_button.grab_focus()
+	SignalBus.menu_changed.emit(credits_back_button)
 #endregion
 
 func hide_all() -> void:
