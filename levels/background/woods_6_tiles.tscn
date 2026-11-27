@@ -26,6 +26,7 @@ metadata/_edit_horizontal_guides_ = [-190.0]
 position = Vector2(239, 137)
 
 [node name="BackgroundWoodsTop" parent="Background" unique_id=2005966681 instance=ExtResource("1_uak8j")]
+position = Vector2(0, -16)
 
 [node name="ParallaxLayer90" type="Parallax2D" parent="Background" unique_id=1312878]
 scroll_scale = Vector2(0.9, 0.9)
@@ -334,7 +335,7 @@ reset_zoom_on_exit = false
 size = 4
 
 [node name="CameraTriggerGradient" parent="." unique_id=1593485030 instance=ExtResource("15_h4how")]
-position = Vector2(1132, 238)
+position = Vector2(1116, 238.00002)
 scale = Vector2(1, 20)
 size = 20
 

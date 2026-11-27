@@ -31,7 +31,7 @@ position = Vector2(174, 20)
 position = Vector2(514, 224)
 
 [node name="RightTrigger" parent="Woods6Tiles/RoadLayerMain/LevelEdges" parent_id_path=PackedInt32Array(1593090514, 365657718) index="1" unique_id=1641525605]
-position = Vector2(510, 152)
+position = Vector2(494, 152)
 
 [node name="CutsceneActionPlayer" parent="Woods6Tiles/RoadLayerMain/LevelEdges/RightTrigger/DialogueInteractions/DialogueCutscene" parent_id_path=PackedInt32Array(1593090514, 1641525605, 1275905061) index="0" unique_id=1156425342]
 position = Vector2(389, 118)

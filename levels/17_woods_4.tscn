@@ -95,7 +95,6 @@ shape = SubResource("RectangleShape2D_fvkwg")
 
 [node name="DialogueInteractions" parent="IntroCutsceneTrigger" unique_id=684919507 instance=ExtResource("10_fvkwg")]
 position = Vector2(-118, -575)
-next_quest_index = 70
 show_quest_popup = false
 
 [node name="DialogueCutscene" type="Node" parent="IntroCutsceneTrigger/DialogueInteractions" unique_id=444743300]
