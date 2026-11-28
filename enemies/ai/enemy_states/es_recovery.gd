@@ -9,13 +9,13 @@ extends ESStun
 # var blackboard : Blackboard
 
 func start() -> void:
+	blackboard.can_decide = false
 	var anim : String = anim_name if anim_name else "recovery"
 	enemy.play_animation( anim )
 	stun_duration = enemy.animation.current_animation_length
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)
 	blackboard.damage_source = null
-	blackboard.can_decide = false
 	
 func _calculate_velocity(a : AttackArea) -> void:
 	vel_x = 1
