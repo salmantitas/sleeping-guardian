@@ -14,8 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://bh7gde478cly6" path="res://levels/platforms/log_small.tscn" id="10_2kivr"]
 [ext_resource type="PackedScene" uid="uid://tpld4c18d2uq" path="res://levels/platforms/branch_m_left_down.tscn" id="10_31336"]
 [ext_resource type="PackedScene" uid="uid://602nqqcvftr6" path="res://levels/platforms/rock_large.tscn" id="11_47y3k"]
-[ext_resource type="PackedScene" uid="uid://c5rajoy52ql37" path="res://levels/platforms/branch_s_left_up.tscn" id="11_dk6iu"]
-[ext_resource type="PackedScene" uid="uid://dhtvo2e5wfdfq" path="res://levels/platforms/branch_s_right_down.tscn" id="12_karr1"]
 [ext_resource type="PackedScene" uid="uid://bs5ww1nftcstw" path="res://general/camera_triggers/camera_trigger_immediate.tscn" id="14_sjjio"]
 [ext_resource type="PackedScene" uid="uid://vrlf27qne7qb" path="res://general/camera_triggers/camera_trigger_gradient.tscn" id="15_h4how"]
 
@@ -183,20 +181,11 @@ position = Vector2(362, 158)
 [node name="BranchLeftUp5" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=985768069 instance=ExtResource("9_h4how")]
 position = Vector2(437, 158)
 
-[node name="BranchRightUp" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=1660187371 instance=ExtResource("8_31336")]
-position = Vector2(58, 141)
-
 [node name="BranchRightUp2" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=1923337790 instance=ExtResource("8_31336")]
 position = Vector2(246, 158)
 
 [node name="BranchRightUp3" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=875402546 instance=ExtResource("8_31336")]
 position = Vector2(406, 142)
-
-[node name="BranchLeftUp6" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=1798488521 instance=ExtResource("11_dk6iu")]
-position = Vector2(297, 157)
-
-[node name="BranchRightDown" parent="RoadLayerMain/BossTreeLayer/Branches" unique_id=308555812 instance=ExtResource("12_karr1")]
-position = Vector2(323, 162)
 
 [node name="TreesLayerMain" type="TileMapLayer" parent="RoadLayerMain" unique_id=1155703228]
 tile_map_data = PackedByteArray("AACWACYAAAAlABUAAACWACcAAAAlABYAAACWACgAAAAlABcAAACWACkAAAAlABgAAACWACoAAAAlABkAAACXACYAAAAmABUAAACXACcAAAAmABYAAACXACgAAAAmABcAAACXACkAAAAmABgAAACXACoAAAAmABkAAACXACwAAAAmABsAAACYACYAAAAnABUAAACYACcAAAAnABYAAACYACgAAAAnABcAAACYACkAAAAnABgAAACYACoAAAAnABkAAACYACsAAAAnABoAAACYACwAAAAnABsAAACZACYAAAAoABUAAACZACcAAAAoABYAAACZACgAAAAoABcAAACZACkAAAAoABgAAACZACoAAAAoABkAAACUACYAAAAjABUAAACUACcAAAAjABYAAACUACgAAAAjABcAAACUACkAAAAjABgAAACUACoAAAAjABkAAACVACYAAAAkABUAAACVACcAAAAkABYAAACVACgAAAAkABcAAACVACkAAAAkABgAAACVACoAAAAkABkAAACVACwAAAAkABsAAACWACsAAAAlABoAAACWACwAAAAlABsAAACXACsAAAAmABoAAAA=")
