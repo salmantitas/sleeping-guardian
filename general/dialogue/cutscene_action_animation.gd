@@ -22,5 +22,6 @@ func play() -> void:
 	end_animation()
 
 func end_animation() -> void:
+	animation_player.process_mode = Node.PROCESS_MODE_INHERIT
 	finished.emit()
 	return
