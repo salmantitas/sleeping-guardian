@@ -112,6 +112,7 @@ offset_bottom = 9.0
 text = "SFX"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="AudioMenu" unique_id=556605487]
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(90, 0)
