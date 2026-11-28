@@ -144,7 +144,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3, 0.5, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(366, 126), Vector2(437, -18), Vector2(498, 121), Vector2(498, 121)]
+"values": [Vector2(366, 126), Vector2(437, -18), Vector2(506, 121), Vector2(506, 121)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -336,12 +336,12 @@ libraries/ = SubResource("AnimationLibrary_fp3lg")
 position = Vector2(354, 123)
 
 [node name="RelocationMarker" type="Node2D" parent="BossBattleOrchestrator/AnimationPlayer/EnemyWoodsBoss" unique_id=1613458755]
-position = Vector2(146, -23)
+position = Vector2(152, 0)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 
 [node name="RelocationMarker5" type="Node2D" parent="BossBattleOrchestrator/AnimationPlayer/EnemyWoodsBoss" unique_id=412472463]
-position = Vector2(479, -21)
+position = Vector2(461, -21)
 script = ExtResource("10_b5ter")
 metadata/_custom_type_script = "uid://c2xyffvw0dgp3"
 

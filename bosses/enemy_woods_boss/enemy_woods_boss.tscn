@@ -1274,6 +1274,7 @@ metadata/_custom_type_script = "uid://d3tksasyj6fjo"
 unique_name_in_owner = true
 script = ExtResource("19_3ka7n")
 knockback_strength = 0.0
+anim_name = "recovery"
 metadata/_custom_type_script = "uid://dhkbyncntgyl7"
 
 [node name="Death" type="Node" parent="EnemyStateMachine" unique_id=693662469]

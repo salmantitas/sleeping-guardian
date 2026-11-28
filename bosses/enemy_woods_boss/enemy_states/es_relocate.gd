@@ -31,8 +31,8 @@ func _ready() -> void:
 	#cooldown_timer.wait_time = cooldown
 	
 func enter() -> void:
-	print("Entering")
-	blackboard.can_decide = false
+	#print("Entering")
+	blackboard.set_can_decide(false)
 	blackboard.damage_source = null
 	
 	#var arm_tween : Tween = create_tween()
@@ -75,8 +75,8 @@ func exit() -> void:
 	#arm_front_pivot.position =  Vector2(10, 9)
 	#arm_back_pivot.position = Vector2(-7, 15)
 	#print(str("Exit pos",$"../../ArmPivot".position))
-	print("Exiting Relocate")
-	blackboard.can_decide = true
+	#print("Exiting Relocate")
+	blackboard.set_can_decide(true)
 	run_cooldown()
 
 func physics_update( delta : float ) -> void:
@@ -123,7 +123,7 @@ func relocate(target_location : Vector2) -> void:
 func landing_effect() -> void:
 	VisualEffects.camera_shake(10)
 	#enemy.animation.seek(1.6, true)
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	#print(blackboard.can_decide)
 	
 func can_enter() -> bool:

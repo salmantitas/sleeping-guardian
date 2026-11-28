@@ -8,7 +8,7 @@ class_name CutsceneActionEnemyTurn extends CutsceneAction
 func play() -> void:
 	if enemy:
 		if enemy.blackboard:
-			enemy.blackboard.can_decide = false
+			enemy.blackboard.set_can_decide(true)
 		enemy.process_mode = Node.PROCESS_MODE_ALWAYS
 		
 		enemy.change_direction(get_facing_direction().x)
@@ -19,7 +19,7 @@ func play() -> void:
 		await get_tree().process_frame
 		
 		if enemy.blackboard:
-			enemy.blackboard.can_decide = true
+			enemy.blackboard.set_can_decide(true)
 		finished.emit()
 		
 	else:

@@ -23,7 +23,7 @@ func enter() -> void:
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)
 	blackboard.damage_source = null
-	blackboard.can_decide = false
+	blackboard.set_can_decide(false)
 	
 	await enemy.animation.animation_finished
 	enemy.queue_free()
@@ -43,7 +43,7 @@ func physics_update( delta : float ) -> void:
 		enemy.velocity.x = 0
 		
 	if timer >= duration:
-		blackboard.can_decide = true
+		blackboard.set_can_decide(true)
 
 func _calculate_velocity(a : AttackArea) -> void:
 	vel_x = 1

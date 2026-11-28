@@ -9,7 +9,7 @@ class_name CutsceneActionEnemyAnimation extends CutsceneAction
 func play() -> void:
 	if enemy:
 		if enemy.blackboard:
-			enemy.blackboard.can_decide = false
+			enemy.blackboard.set_can_decide(false)
 		enemy.process_mode = Node.PROCESS_MODE_ALWAYS
 		enemy.animation.play(anim_name)
 		
@@ -24,4 +24,4 @@ func play() -> void:
 func reset_enemy() -> void:
 	enemy.process_mode = Node.PROCESS_MODE_INHERIT
 	if enemy.blackboard:
-			enemy.blackboard.can_decide = true
+			enemy.blackboard.set_can_decide(true)

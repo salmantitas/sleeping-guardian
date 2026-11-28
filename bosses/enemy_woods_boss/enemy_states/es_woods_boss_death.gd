@@ -15,7 +15,7 @@ func enter() -> void:
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)
 	blackboard.damage_source = null
-	blackboard.can_decide = false
+	blackboard.set_can_decide(false)
 	
 	await enemy.animation.animation_finished
 	enemy.animation.stop()

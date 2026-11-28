@@ -23,7 +23,7 @@ func _ready() -> void:
 
 func play() -> void:
 	if enemy:
-		enemy.blackboard.can_decide = false
+		enemy.blackboard.set_can_decide(false)
 		enemy.process_mode = Node.PROCESS_MODE_ALWAYS
 		distance_to_target = Utility.distance_to_target_x(enemy.global_position, target_location)
 		get_move_direction()
@@ -33,7 +33,7 @@ func play() -> void:
 		else:
 			move_speed = distance_to_target / move_duration
 		
-		enemy.blackboard.can_decide = false
+		enemy.blackboard.set_can_decide(false)
 		#enemy.state_machine.change_state(ESChase)
 		
 		enemy.direction = move_direction.x
@@ -66,5 +66,5 @@ func _on_tween_finished() -> void:
 	enemy.animation.play(end_anim_name if end_anim_name else "idle")
 	enemy.animation_player.speed_scale = 1
 	enemy.process_mode = Node.PROCESS_MODE_INHERIT
-	enemy.blackboard.can_decide = true
+	enemy.blackboard.set_can_decide(true)
 	finished.emit()

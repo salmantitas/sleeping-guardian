@@ -23,7 +23,7 @@ func re_enter() -> void:
 func exit() -> void:
 	if timer >= duration:
 		on_cooldown = true
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	run_cooldown()
 	
 	if attack_sprite:
@@ -32,7 +32,7 @@ func exit() -> void:
 func physics_update( delta : float ) -> void:
 	timer += delta
 	if timer >= duration:
-		blackboard.can_decide = true
+		blackboard.set_can_decide(true)
 	if move_speed_curve:
 		var sample : float = move_speed_curve.sample(timer)
 		enemy.velocity.x = move_speed * sample * blackboard.dir
@@ -47,7 +47,7 @@ func start() -> void:
 		attack_sprite.show()
 	duration = enemy.animation.current_animation_length
 	timer = 0
-	blackboard.can_decide = false
+	blackboard.set_can_decide(false)
 	#on_cooldown = true
 	enemy.velocity.x = move_speed * blackboard.dir
 	if attack_area:

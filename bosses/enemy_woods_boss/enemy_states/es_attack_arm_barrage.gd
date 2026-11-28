@@ -20,7 +20,7 @@ var arm_back_original_position : Vector2
 func enter() -> void:
 	combo_counter = 0
 	
-	blackboard.can_decide = false
+	blackboard.set_can_decide(false)
 	enemy.animation.animation_finished.connect(_on_anim_finished)
 	
 	#var arm_tween : Tween = create_tween()
@@ -54,7 +54,7 @@ func re_enter() -> void:
 
 func exit() -> void:
 	combo_counter = 0
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	arm_pivot.position = Vector2(0, -74)
 	arm_front_pivot.position =  Vector2(-43, -32)
 	arm_back_pivot.position = Vector2(47, -30)
@@ -139,7 +139,7 @@ func tween_return() -> void:
 	
 	await tween_return.finished
 	
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	on_cooldown = true
 
 func can_enter() -> bool:

@@ -6,7 +6,7 @@ extends ESAttack
 @export var attack_range_circle : CollisionShape2D
 
 func exit() -> void:
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	run_cooldown()
 	
 	if attack_sprite:

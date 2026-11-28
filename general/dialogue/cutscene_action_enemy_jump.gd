@@ -28,7 +28,7 @@ func play() -> void:
 	if enemy:
 		enemy.set_collision_mask_value(1, false)
 		if enemy.blackboard:
-			enemy.blackboard.can_decide = false
+			enemy.blackboard.set_can_decide(false)
 		enemy.process_mode = Node.PROCESS_MODE_ALWAYS
 		distance_to_target = Utility.distance_to_target_x(enemy.global_position, target_location)
 		get_move_direction()
@@ -81,5 +81,5 @@ func _on_tween_finished() -> void:
 	enemy.animation.speed_scale = 1
 	enemy.process_mode = Node.PROCESS_MODE_INHERIT
 	if enemy.blackboard:
-		enemy.blackboard.can_decide = true
+		enemy.blackboard.set_can_decide(true)
 	finished.emit()

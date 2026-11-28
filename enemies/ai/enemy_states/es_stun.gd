@@ -21,7 +21,7 @@ func re_enter() -> void:
 	start()
 
 func exit() -> void:
-	blackboard.can_decide = true
+	blackboard.set_can_decide(true)
 	
 	if blackboard.target == null:
 		blackboard.target = GameData.player
@@ -33,7 +33,7 @@ func physics_update( delta : float ) -> void:
 	else:
 		enemy.velocity.x = 0
 	if timer >= stun_duration:
-		blackboard.can_decide = true
+		blackboard.set_can_decide(true)
 		enemy.velocity.x = 0
 
 func start() -> void:
@@ -43,7 +43,7 @@ func start() -> void:
 	timer = 0
 	_calculate_velocity(blackboard.damage_source)
 	blackboard.damage_source = null
-	blackboard.can_decide = false
+	blackboard.set_can_decide(false)
 	
 func _calculate_velocity(a : AttackArea) -> void:
 	vel_x = 1

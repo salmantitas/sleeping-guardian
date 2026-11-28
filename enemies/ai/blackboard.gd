@@ -10,6 +10,10 @@ var edge_detected : bool = false
 var damage_source : AttackArea = null
 var dir : float = 1.0
 
+func set_can_decide(value : bool) -> void:
+	can_decide = value
+	print(value)
+
 func update_distance_to_target ( pos : Vector2 ) -> void:
 	if target:
 		distance_to_target = pos.distance_to( target.global_position )
